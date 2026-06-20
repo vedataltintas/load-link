@@ -14,16 +14,207 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      live_locations: {
+        Row: {
+          carrier_id: string
+          heading: number | null
+          latitude: number
+          longitude: number
+          speed_kmh: number | null
+          updated_at: string
+        }
+        Insert: {
+          carrier_id: string
+          heading?: number | null
+          latitude: number
+          longitude: number
+          speed_kmh?: number | null
+          updated_at?: string
+        }
+        Update: {
+          carrier_id?: string
+          heading?: number | null
+          latitude?: number
+          longitude?: number
+          speed_kmh?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      load_requests: {
+        Row: {
+          assigned_carrier_id: string | null
+          created_at: string
+          customer_id: string
+          delivery_address: string
+          delivery_lat: number | null
+          delivery_lng: number | null
+          description: string | null
+          height_cm: number | null
+          id: string
+          length_cm: number | null
+          pickup_address: string
+          pickup_lat: number | null
+          pickup_lng: number | null
+          status: Database["public"]["Enums"]["load_status"]
+          title: string
+          updated_at: string
+          vehicle_type: string
+          weight_kg: number | null
+          width_cm: number | null
+        }
+        Insert: {
+          assigned_carrier_id?: string | null
+          created_at?: string
+          customer_id: string
+          delivery_address: string
+          delivery_lat?: number | null
+          delivery_lng?: number | null
+          description?: string | null
+          height_cm?: number | null
+          id?: string
+          length_cm?: number | null
+          pickup_address: string
+          pickup_lat?: number | null
+          pickup_lng?: number | null
+          status?: Database["public"]["Enums"]["load_status"]
+          title: string
+          updated_at?: string
+          vehicle_type: string
+          weight_kg?: number | null
+          width_cm?: number | null
+        }
+        Update: {
+          assigned_carrier_id?: string | null
+          created_at?: string
+          customer_id?: string
+          delivery_address?: string
+          delivery_lat?: number | null
+          delivery_lng?: number | null
+          description?: string | null
+          height_cm?: number | null
+          id?: string
+          length_cm?: number | null
+          pickup_address?: string
+          pickup_lat?: number | null
+          pickup_lng?: number | null
+          status?: Database["public"]["Enums"]["load_status"]
+          title?: string
+          updated_at?: string
+          vehicle_type?: string
+          weight_kg?: number | null
+          width_cm?: number | null
+        }
+        Relationships: []
+      }
+      offers: {
+        Row: {
+          carrier_id: string
+          created_at: string
+          id: string
+          message: string | null
+          price: number
+          request_id: string
+          status: Database["public"]["Enums"]["offer_status"]
+          updated_at: string
+        }
+        Insert: {
+          carrier_id: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          price: number
+          request_id: string
+          status?: Database["public"]["Enums"]["offer_status"]
+          updated_at?: string
+        }
+        Update: {
+          carrier_id?: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          price?: number
+          request_id?: string
+          status?: Database["public"]["Enums"]["offer_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "offers_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "load_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          full_name: string | null
+          id: string
+          phone: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          full_name?: string | null
+          id: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "musteri" | "tasiyici" | "admin"
+      load_status:
+        | "open"
+        | "assigned"
+        | "in_transit"
+        | "completed"
+        | "cancelled"
+      offer_status: "pending" | "accepted" | "rejected" | "withdrawn"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +341,10 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["musteri", "tasiyici", "admin"],
+      load_status: ["open", "assigned", "in_transit", "completed", "cancelled"],
+      offer_status: ["pending", "accepted", "rejected", "withdrawn"],
+    },
   },
 } as const

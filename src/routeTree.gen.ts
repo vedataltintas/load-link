@@ -9,38 +9,174 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedYeniIlanRouteImport } from './routes/_authenticated/yeni-ilan'
+import { Route as AuthenticatedTekliflerimRouteImport } from './routes/_authenticated/tekliflerim'
+import { Route as AuthenticatedTaleplerRouteImport } from './routes/_authenticated/talepler'
+import { Route as AuthenticatedPanelRouteImport } from './routes/_authenticated/panel'
+import { Route as AuthenticatedKonumRouteImport } from './routes/_authenticated/konum'
+import { Route as AuthenticatedIlanlarimRouteImport } from './routes/_authenticated/ilanlarim'
+import { Route as AuthenticatedTaleplerIdRouteImport } from './routes/_authenticated/talepler.$id'
+import { Route as AuthenticatedTakipIdRouteImport } from './routes/_authenticated/takip.$id'
 
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedYeniIlanRoute = AuthenticatedYeniIlanRouteImport.update({
+  id: '/yeni-ilan',
+  path: '/yeni-ilan',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTekliflerimRoute =
+  AuthenticatedTekliflerimRouteImport.update({
+    id: '/tekliflerim',
+    path: '/tekliflerim',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTaleplerRoute = AuthenticatedTaleplerRouteImport.update({
+  id: '/talepler',
+  path: '/talepler',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPanelRoute = AuthenticatedPanelRouteImport.update({
+  id: '/panel',
+  path: '/panel',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedKonumRoute = AuthenticatedKonumRouteImport.update({
+  id: '/konum',
+  path: '/konum',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedIlanlarimRoute = AuthenticatedIlanlarimRouteImport.update({
+  id: '/ilanlarim',
+  path: '/ilanlarim',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTaleplerIdRoute = AuthenticatedTaleplerIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AuthenticatedTaleplerRoute,
+} as any)
+const AuthenticatedTakipIdRoute = AuthenticatedTakipIdRouteImport.update({
+  id: '/takip/$id',
+  path: '/takip/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/ilanlarim': typeof AuthenticatedIlanlarimRoute
+  '/konum': typeof AuthenticatedKonumRoute
+  '/panel': typeof AuthenticatedPanelRoute
+  '/talepler': typeof AuthenticatedTaleplerRouteWithChildren
+  '/tekliflerim': typeof AuthenticatedTekliflerimRoute
+  '/yeni-ilan': typeof AuthenticatedYeniIlanRoute
+  '/takip/$id': typeof AuthenticatedTakipIdRoute
+  '/talepler/$id': typeof AuthenticatedTaleplerIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/ilanlarim': typeof AuthenticatedIlanlarimRoute
+  '/konum': typeof AuthenticatedKonumRoute
+  '/panel': typeof AuthenticatedPanelRoute
+  '/talepler': typeof AuthenticatedTaleplerRouteWithChildren
+  '/tekliflerim': typeof AuthenticatedTekliflerimRoute
+  '/yeni-ilan': typeof AuthenticatedYeniIlanRoute
+  '/takip/$id': typeof AuthenticatedTakipIdRoute
+  '/talepler/$id': typeof AuthenticatedTaleplerIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/_authenticated/ilanlarim': typeof AuthenticatedIlanlarimRoute
+  '/_authenticated/konum': typeof AuthenticatedKonumRoute
+  '/_authenticated/panel': typeof AuthenticatedPanelRoute
+  '/_authenticated/talepler': typeof AuthenticatedTaleplerRouteWithChildren
+  '/_authenticated/tekliflerim': typeof AuthenticatedTekliflerimRoute
+  '/_authenticated/yeni-ilan': typeof AuthenticatedYeniIlanRoute
+  '/_authenticated/takip/$id': typeof AuthenticatedTakipIdRoute
+  '/_authenticated/talepler/$id': typeof AuthenticatedTaleplerIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/ilanlarim'
+    | '/konum'
+    | '/panel'
+    | '/talepler'
+    | '/tekliflerim'
+    | '/yeni-ilan'
+    | '/takip/$id'
+    | '/talepler/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/ilanlarim'
+    | '/konum'
+    | '/panel'
+    | '/talepler'
+    | '/tekliflerim'
+    | '/yeni-ilan'
+    | '/takip/$id'
+    | '/talepler/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/_authenticated/ilanlarim'
+    | '/_authenticated/konum'
+    | '/_authenticated/panel'
+    | '/_authenticated/talepler'
+    | '/_authenticated/tekliflerim'
+    | '/_authenticated/yeni-ilan'
+    | '/_authenticated/takip/$id'
+    | '/_authenticated/talepler/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +184,105 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/yeni-ilan': {
+      id: '/_authenticated/yeni-ilan'
+      path: '/yeni-ilan'
+      fullPath: '/yeni-ilan'
+      preLoaderRoute: typeof AuthenticatedYeniIlanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tekliflerim': {
+      id: '/_authenticated/tekliflerim'
+      path: '/tekliflerim'
+      fullPath: '/tekliflerim'
+      preLoaderRoute: typeof AuthenticatedTekliflerimRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/talepler': {
+      id: '/_authenticated/talepler'
+      path: '/talepler'
+      fullPath: '/talepler'
+      preLoaderRoute: typeof AuthenticatedTaleplerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/panel': {
+      id: '/_authenticated/panel'
+      path: '/panel'
+      fullPath: '/panel'
+      preLoaderRoute: typeof AuthenticatedPanelRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/konum': {
+      id: '/_authenticated/konum'
+      path: '/konum'
+      fullPath: '/konum'
+      preLoaderRoute: typeof AuthenticatedKonumRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ilanlarim': {
+      id: '/_authenticated/ilanlarim'
+      path: '/ilanlarim'
+      fullPath: '/ilanlarim'
+      preLoaderRoute: typeof AuthenticatedIlanlarimRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/talepler/$id': {
+      id: '/_authenticated/talepler/$id'
+      path: '/$id'
+      fullPath: '/talepler/$id'
+      preLoaderRoute: typeof AuthenticatedTaleplerIdRouteImport
+      parentRoute: typeof AuthenticatedTaleplerRoute
+    }
+    '/_authenticated/takip/$id': {
+      id: '/_authenticated/takip/$id'
+      path: '/takip/$id'
+      fullPath: '/takip/$id'
+      preLoaderRoute: typeof AuthenticatedTakipIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedTaleplerRouteChildren {
+  AuthenticatedTaleplerIdRoute: typeof AuthenticatedTaleplerIdRoute
+}
+
+const AuthenticatedTaleplerRouteChildren: AuthenticatedTaleplerRouteChildren = {
+  AuthenticatedTaleplerIdRoute: AuthenticatedTaleplerIdRoute,
+}
+
+const AuthenticatedTaleplerRouteWithChildren =
+  AuthenticatedTaleplerRoute._addFileChildren(
+    AuthenticatedTaleplerRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedIlanlarimRoute: typeof AuthenticatedIlanlarimRoute
+  AuthenticatedKonumRoute: typeof AuthenticatedKonumRoute
+  AuthenticatedPanelRoute: typeof AuthenticatedPanelRoute
+  AuthenticatedTaleplerRoute: typeof AuthenticatedTaleplerRouteWithChildren
+  AuthenticatedTekliflerimRoute: typeof AuthenticatedTekliflerimRoute
+  AuthenticatedYeniIlanRoute: typeof AuthenticatedYeniIlanRoute
+  AuthenticatedTakipIdRoute: typeof AuthenticatedTakipIdRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedIlanlarimRoute: AuthenticatedIlanlarimRoute,
+  AuthenticatedKonumRoute: AuthenticatedKonumRoute,
+  AuthenticatedPanelRoute: AuthenticatedPanelRoute,
+  AuthenticatedTaleplerRoute: AuthenticatedTaleplerRouteWithChildren,
+  AuthenticatedTekliflerimRoute: AuthenticatedTekliflerimRoute,
+  AuthenticatedYeniIlanRoute: AuthenticatedYeniIlanRoute,
+  AuthenticatedTakipIdRoute: AuthenticatedTakipIdRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
