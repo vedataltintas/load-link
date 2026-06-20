@@ -21,10 +21,11 @@ export function MapTracker({
   const [hasError, setHasError] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [retryKey, setRetryKey] = useState(0);
+  const loadDoneRef = useRef(false);
 
   const [lat, lng] = center ?? (markers[0] ? [markers[0].lat, markers[0].lng] : [39.92, 32.85]);
   const delta = markers.length ? 0.18 : 4;
-  const bbox = [lng - delta, lat - delta, lng + delta, lat + delta]..join(",");
+  const bbox = [lng - delta, lat - delta, lng + delta, lat + delta].join(",");
   const marker = markers[0] ? `&marker=${markers[0].lat},${markers[0].lng}` : "";
   const src = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik${marker}`;
 
@@ -35,11 +36,12 @@ export function MapTracker({
   }, []);
 
   useEffect(() => {
+    loadDoneRef.current = false;
     setIsLoading(true);
     setHasError(false);
 
     const timeout = setTimeout(() => {
-      if (isLoading) {
+      if (!loadDoneRef.current) {
         setHasError(true);
         setIsLoading(false);
       }
