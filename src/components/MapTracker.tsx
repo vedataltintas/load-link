@@ -87,7 +87,10 @@ export function MapTracker({
         className="h-full min-h-[320px] w-full rounded-lg"
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
-        onLoad={() => setIsLoading(false)}
+        onLoad={() => {
+          loadDoneRef.current = true;
+          setIsLoading(false);
+        }}
         onError={() => {
           setIsLoading(false);
           setHasError(true);
