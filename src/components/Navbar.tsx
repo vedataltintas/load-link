@@ -66,7 +66,7 @@ export function Navbar() {
                 <Link to="/auth">Giriş</Link>
               </Button>
               <Button variant="hero" size="sm" asChild>
-                <Link to="/auth" search={{ mode: "register" } as never}>Kayıt Ol</Link>
+                <Link to="/auth" search={{ mode: "register" }}>Kayıt Ol</Link>
               </Button>
             </>
           )}
