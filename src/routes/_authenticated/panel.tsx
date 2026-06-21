@@ -106,10 +106,10 @@ function Panel() {
     (async () => {
       const { data: ll } = await supabase
         .from("live_locations")
-        .select("latitude,longitude,updated_at")
+        .select("latitude,longitude,updated_at,speed_kmh")
         .eq("carrier_id", carrierId)
         .maybeSingle();
-      if (ll) setLoc({ lat: Number(ll.latitude), lng: Number(ll.longitude), updated_at: ll.updated_at });
+      if (ll) setLoc({ lat: Number(ll.latitude), lng: Number(ll.longitude), updated_at: ll.updated_at, speed: ll.speed_kmh != null ? Number(ll.speed_kmh) : null });
     })();
     const ch = supabase
       .channel(`panel-loc-${carrierId}`)
@@ -117,7 +117,7 @@ function Panel() {
         { event: "*", schema: "public", table: "live_locations", filter: `carrier_id=eq.${carrierId}` },
         (payload: any) => {
           const r = payload.new;
-          if (r) setLoc({ lat: Number(r.latitude), lng: Number(r.longitude), updated_at: r.updated_at });
+          if (r) setLoc({ lat: Number(r.latitude), lng: Number(r.longitude), updated_at: r.updated_at, speed: r.speed_kmh != null ? Number(r.speed_kmh) : null });
         })
       .subscribe();
     return () => { supabase.removeChannel(ch); };
