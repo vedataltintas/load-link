@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Truck, Package, MapPin, LogOut, LayoutGrid, PlusCircle, FileBox, Inbox } from "lucide-react";
+import { Truck, Package, MapPin, LogOut, LayoutGrid, PlusCircle, FileBox, Inbox, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { useEffect } from "react";
@@ -83,6 +83,11 @@ export function Navbar() {
                     <Link to="/konum"><MapPin className="h-4 w-4" /> Konum Paylaş</Link>
                   </Button>
                 </>
+              )}
+              {role === "admin" && (
+                <Button variant="ghost" size="sm" asChild>
+                  <Link to="/admin"><Shield className="h-4 w-4" /> Admin</Link>
+                </Button>
               )}
             </>
           )}
