@@ -42,11 +42,13 @@ type LoadRow = {
   vehicle_type: string;
   pickup_address: string;
   delivery_address: string;
+  delivery_lat: number | null;
+  delivery_lng: number | null;
   assigned_carrier_id: string | null;
   created_at: string;
 };
 
-type LiveLoc = { lat: number; lng: number; updated_at: string };
+type LiveLoc = { lat: number; lng: number; updated_at: string; speed: number | null };
 
 function Panel() {
   const { user, role, fullName } = useAuth();
