@@ -11,7 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { toast } from "sonner";
-import { Truck, Package, Mail } from "lucide-react";
+import { Truck, Package, Mail, Shield as ShieldIcon } from "lucide-react";
 
 const authSearchSchema = z.object({
   mode: z.enum(["login", "register"]).optional(),
