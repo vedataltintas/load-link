@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Truck, Package, MapPin, LogOut, LayoutGrid, PlusCircle, FileBox } from "lucide-react";
+import { Truck, Package, MapPin, LogOut, LayoutGrid, PlusCircle, FileBox, Inbox } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -32,6 +32,9 @@ export function Navbar() {
                   </Button>
                   <Button variant="ghost" size="sm" asChild>
                     <Link to="/ilanlarim"><FileBox className="h-4 w-4" /> İlanlarım</Link>
+                  </Button>
+                  <Button variant="ghost" size="sm" asChild>
+                    <Link to="/gelen-teklifler"><Inbox className="h-4 w-4" /> Gelen Teklifler</Link>
                   </Button>
                 </>
               )}
