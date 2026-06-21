@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -88,6 +89,8 @@ function Panel() {
   const [vehicleStates, setVehicleStates] = useState<Record<string, VehicleState>>({});
   const [filterStatus, setFilterStatus] = useState<"all" | "moving" | "stopped">("all");
   const [sortBy, setSortBy] = useState<"eta-asc" | "eta-desc" | "updated-desc">("eta-asc");
+  const [etaThresholdMin, setEtaThresholdMin] = useState<number>(30);
+  const notifiedRef = useRef<Map<string, number>>(new Map());
 
   useEffect(() => {
     if (!user) return;
@@ -203,6 +206,38 @@ function Panel() {
     });
   }, [activeLoads, vehicleStates, filterStatus, sortBy]);
 
+  // ETA threshold notification
+  useEffect(() => {
+    if (etaThresholdMin <= 0) return;
+    const thresholdH = etaThresholdMin / 60;
+    const now = Date.now();
+    activeLoads.forEach((l) => {
+      const vs = vehicleStates[l.id];
+      if (!vs?.loc || vs.etaHours == null) return;
+      const lastNotified = notifiedRef.current.get(l.id) ?? 0;
+      if (vs.etaHours <= thresholdH) {
+        // Only re-notify after 10 min cooldown per vehicle
+        if (now - lastNotified < 10 * 60 * 1000) return;
+        notifiedRef.current.set(l.id, now);
+        const etaMin = Math.max(1, Math.round(vs.etaHours * 60));
+        const carrier = l.assigned_carrier_id ? carrierNames[l.assigned_carrier_id] : null;
+        toast.success(`${l.title} yaklaşıyor`, {
+          description: `Tahmini varış ${etaMin} dk${carrier ? ` · ${carrier}` : ""}`,
+          action: {
+            label: "Görüntüle",
+            onClick: () => {
+              setTab("tasima");
+              setSelectedLoad(l);
+            },
+          },
+        });
+      } else if (vs.etaHours > thresholdH * 1.5) {
+        // Reset notification when ETA goes well above threshold
+        notifiedRef.current.delete(l.id);
+      }
+    });
+  }, [vehicleStates, activeLoads, etaThresholdMin, carrierNames]);
+
   const selectedState = selectedLoad ? vehicleStates[selectedLoad.id] : null;
 
   return (
@@ -306,6 +341,21 @@ function Panel() {
                       <SelectItem value="eta-asc">ETA: En yakın</SelectItem>
                       <SelectItem value="eta-desc">ETA: En uzak</SelectItem>
                       <SelectItem value="updated-desc">Son güncelleme</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Clock className="h-4 w-4 text-muted-foreground" />
+                  <Select value={String(etaThresholdMin)} onValueChange={(v) => setEtaThresholdMin(Number(v))}>
+                    <SelectTrigger className="w-[180px]">
+                      <SelectValue placeholder="ETA uyarı eşiği" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="0">Uyarı kapalı</SelectItem>
+                      <SelectItem value="10">ETA ≤ 10 dk</SelectItem>
+                      <SelectItem value="15">ETA ≤ 15 dk</SelectItem>
+                      <SelectItem value="30">ETA ≤ 30 dk</SelectItem>
+                      <SelectItem value="60">ETA ≤ 1 sa</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
