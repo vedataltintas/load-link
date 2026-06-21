@@ -89,6 +89,8 @@ function Panel() {
   const [vehicleStates, setVehicleStates] = useState<Record<string, VehicleState>>({});
   const [filterStatus, setFilterStatus] = useState<"all" | "moving" | "stopped">("all");
   const [sortBy, setSortBy] = useState<"eta-asc" | "eta-desc" | "updated-desc">("eta-asc");
+  const [etaThresholdMin, setEtaThresholdMin] = useState<number>(30);
+  const notifiedRef = useRef<Map<string, number>>(new Map());
 
   useEffect(() => {
     if (!user) return;
