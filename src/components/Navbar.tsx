@@ -2,9 +2,34 @@ import { Link } from "@tanstack/react-router";
 import { Truck, Package, MapPin, LogOut, LayoutGrid, PlusCircle, FileBox, Inbox } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
+import { useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 export function Navbar() {
   const { user, role, fullName, signOut } = useAuth();
+
+  useEffect(() => {
+    if (!user) return;
+    const ch = supabase
+      .channel(`notifications-${user.id}`)
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "notifications", filter: `user_id=eq.${user.id}` },
+        (payload) => {
+          const n = payload.new as { title: string; body: string | null; link: string | null };
+          toast(n.title, {
+            description: n.body ?? undefined,
+            action: n.link
+              ? { label: "Aç", onClick: () => { window.location.href = n.link!; } }
+              : undefined,
+          });
+        }
+      )
+      .subscribe();
+    return () => { supabase.removeChannel(ch); };
+  }, [user]);
+
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-card/80 backdrop-blur-md">
