@@ -206,6 +206,38 @@ function Panel() {
     });
   }, [activeLoads, vehicleStates, filterStatus, sortBy]);
 
+  // ETA threshold notification
+  useEffect(() => {
+    if (etaThresholdMin <= 0) return;
+    const thresholdH = etaThresholdMin / 60;
+    const now = Date.now();
+    activeLoads.forEach((l) => {
+      const vs = vehicleStates[l.id];
+      if (!vs?.loc || vs.etaHours == null) return;
+      const lastNotified = notifiedRef.current.get(l.id) ?? 0;
+      if (vs.etaHours <= thresholdH) {
+        // Only re-notify after 10 min cooldown per vehicle
+        if (now - lastNotified < 10 * 60 * 1000) return;
+        notifiedRef.current.set(l.id, now);
+        const etaMin = Math.max(1, Math.round(vs.etaHours * 60));
+        const carrier = l.assigned_carrier_id ? carrierNames[l.assigned_carrier_id] : null;
+        toast.success(`${l.title} yaklaşıyor`, {
+          description: `Tahmini varış ${etaMin} dk${carrier ? ` · ${carrier}` : ""}`,
+          action: {
+            label: "Görüntüle",
+            onClick: () => {
+              setTab("tasima");
+              setSelectedLoad(l);
+            },
+          },
+        });
+      } else if (vs.etaHours > thresholdH * 1.5) {
+        // Reset notification when ETA goes well above threshold
+        notifiedRef.current.delete(l.id);
+      }
+    });
+  }, [vehicleStates, activeLoads, etaThresholdMin, carrierNames]);
+
   const selectedState = selectedLoad ? vehicleStates[selectedLoad.id] : null;
 
   return (
