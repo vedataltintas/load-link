@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-r
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { LayoutDashboard, Users, Truck, Receipt, Wallet, ShieldAlert } from "lucide-react";
+import { LayoutDashboard, Users, Truck, Receipt, Wallet, ShieldAlert, History } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -37,6 +37,7 @@ function AdminLayout() {
     { to: "/admin/musteriler", label: "Müşteriler", icon: Users },
     { to: "/admin/faturalar", label: "Faturalar", icon: Receipt },
     { to: "/admin/kasa", label: "Admin Kasa", icon: Wallet },
+    { to: "/admin/denetim", label: "Denetim Logu", icon: History },
   ];
 
   return (

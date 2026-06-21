@@ -28,6 +28,7 @@ import { Route as AuthenticatedAdminTasiyicilarRouteImport } from './routes/_aut
 import { Route as AuthenticatedAdminMusterilerRouteImport } from './routes/_authenticated/admin/musteriler'
 import { Route as AuthenticatedAdminKasaRouteImport } from './routes/_authenticated/admin/kasa'
 import { Route as AuthenticatedAdminFaturalarRouteImport } from './routes/_authenticated/admin/faturalar'
+import { Route as AuthenticatedAdminDenetimRouteImport } from './routes/_authenticated/admin/denetim'
 import { Route as AuthenticatedAdminTasiyicilarIdRouteImport } from './routes/_authenticated/admin/tasiyicilar.$id'
 
 const AuthRoute = AuthRouteImport.update({
@@ -129,6 +130,12 @@ const AuthenticatedAdminFaturalarRoute =
     path: '/faturalar',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const AuthenticatedAdminDenetimRoute =
+  AuthenticatedAdminDenetimRouteImport.update({
+    id: '/denetim',
+    path: '/denetim',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedAdminTasiyicilarIdRoute =
   AuthenticatedAdminTasiyicilarIdRouteImport.update({
     id: '/$id',
@@ -147,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/talepler': typeof AuthenticatedTaleplerRouteWithChildren
   '/tekliflerim': typeof AuthenticatedTekliflerimRoute
   '/yeni-ilan': typeof AuthenticatedYeniIlanRoute
+  '/admin/denetim': typeof AuthenticatedAdminDenetimRoute
   '/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
   '/admin/kasa': typeof AuthenticatedAdminKasaRoute
   '/admin/musteriler': typeof AuthenticatedAdminMusterilerRoute
@@ -167,6 +175,7 @@ export interface FileRoutesByTo {
   '/talepler': typeof AuthenticatedTaleplerRouteWithChildren
   '/tekliflerim': typeof AuthenticatedTekliflerimRoute
   '/yeni-ilan': typeof AuthenticatedYeniIlanRoute
+  '/admin/denetim': typeof AuthenticatedAdminDenetimRoute
   '/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
   '/admin/kasa': typeof AuthenticatedAdminKasaRoute
   '/admin/musteriler': typeof AuthenticatedAdminMusterilerRoute
@@ -190,6 +199,7 @@ export interface FileRoutesById {
   '/_authenticated/talepler': typeof AuthenticatedTaleplerRouteWithChildren
   '/_authenticated/tekliflerim': typeof AuthenticatedTekliflerimRoute
   '/_authenticated/yeni-ilan': typeof AuthenticatedYeniIlanRoute
+  '/_authenticated/admin/denetim': typeof AuthenticatedAdminDenetimRoute
   '/_authenticated/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
   '/_authenticated/admin/kasa': typeof AuthenticatedAdminKasaRoute
   '/_authenticated/admin/musteriler': typeof AuthenticatedAdminMusterilerRoute
@@ -213,6 +223,7 @@ export interface FileRouteTypes {
     | '/talepler'
     | '/tekliflerim'
     | '/yeni-ilan'
+    | '/admin/denetim'
     | '/admin/faturalar'
     | '/admin/kasa'
     | '/admin/musteriler'
@@ -233,6 +244,7 @@ export interface FileRouteTypes {
     | '/talepler'
     | '/tekliflerim'
     | '/yeni-ilan'
+    | '/admin/denetim'
     | '/admin/faturalar'
     | '/admin/kasa'
     | '/admin/musteriler'
@@ -255,6 +267,7 @@ export interface FileRouteTypes {
     | '/_authenticated/talepler'
     | '/_authenticated/tekliflerim'
     | '/_authenticated/yeni-ilan'
+    | '/_authenticated/admin/denetim'
     | '/_authenticated/admin/faturalar'
     | '/_authenticated/admin/kasa'
     | '/_authenticated/admin/musteriler'
@@ -407,6 +420,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminFaturalarRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/denetim': {
+      id: '/_authenticated/admin/denetim'
+      path: '/denetim'
+      fullPath: '/admin/denetim'
+      preLoaderRoute: typeof AuthenticatedAdminDenetimRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/tasiyicilar/$id': {
       id: '/_authenticated/admin/tasiyicilar/$id'
       path: '/$id'
@@ -432,6 +452,7 @@ const AuthenticatedAdminTasiyicilarRouteWithChildren =
   )
 
 interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminDenetimRoute: typeof AuthenticatedAdminDenetimRoute
   AuthenticatedAdminFaturalarRoute: typeof AuthenticatedAdminFaturalarRoute
   AuthenticatedAdminKasaRoute: typeof AuthenticatedAdminKasaRoute
   AuthenticatedAdminMusterilerRoute: typeof AuthenticatedAdminMusterilerRoute
@@ -441,6 +462,7 @@ interface AuthenticatedAdminRouteRouteChildren {
 
 const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
   {
+    AuthenticatedAdminDenetimRoute: AuthenticatedAdminDenetimRoute,
     AuthenticatedAdminFaturalarRoute: AuthenticatedAdminFaturalarRoute,
     AuthenticatedAdminKasaRoute: AuthenticatedAdminKasaRoute,
     AuthenticatedAdminMusterilerRoute: AuthenticatedAdminMusterilerRoute,
