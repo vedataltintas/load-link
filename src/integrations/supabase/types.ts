@@ -14,6 +14,92 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_ledger: {
+        Row: {
+          amount: number
+          carrier_id: string | null
+          created_at: string
+          id: string
+          invoice_id: string | null
+          request_id: string | null
+        }
+        Insert: {
+          amount: number
+          carrier_id?: string | null
+          created_at?: string
+          id?: string
+          invoice_id?: string | null
+          request_id?: string | null
+        }
+        Update: {
+          amount?: number
+          carrier_id?: string | null
+          created_at?: string
+          id?: string
+          invoice_id?: string | null
+          request_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "admin_ledger_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "admin_ledger_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "load_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invoices: {
+        Row: {
+          amount: number
+          carrier_id: string | null
+          created_at: string
+          customer_id: string | null
+          id: string
+          issued_at: string
+          notes: string | null
+          request_id: string | null
+          source: string
+        }
+        Insert: {
+          amount: number
+          carrier_id?: string | null
+          created_at?: string
+          customer_id?: string | null
+          id?: string
+          issued_at?: string
+          notes?: string | null
+          request_id?: string | null
+          source?: string
+        }
+        Update: {
+          amount?: number
+          carrier_id?: string | null
+          created_at?: string
+          customer_id?: string | null
+          id?: string
+          issued_at?: string
+          notes?: string | null
+          request_id?: string | null
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "load_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       live_locations: {
         Row: {
           carrier_id: string
@@ -184,6 +270,7 @@ export type Database = {
       profiles: {
         Row: {
           created_at: string
+          department: string | null
           full_name: string | null
           id: string
           phone: string | null
@@ -191,6 +278,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          department?: string | null
           full_name?: string | null
           id: string
           phone?: string | null
@@ -198,6 +286,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          department?: string | null
           full_name?: string | null
           id?: string
           phone?: string | null
