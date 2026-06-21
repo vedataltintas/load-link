@@ -249,3 +249,33 @@ export const adminOverview = createServerFn({ method: "GET" })
       cash_month: sumIn(ledger ?? [], "created_at", ym),
     };
   });
+
+export const adminListRoleAudit = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await ensureAdmin(context);
+    const { supabase } = context;
+    const { data: logs, error } = await supabase
+      .from("role_audit_log")
+      .select("id, user_id, action, role, changed_by, changed_at")
+      .order("changed_at", { ascending: false })
+      .limit(500);
+    if (error) throw error;
+    const ids = Array.from(
+      new Set(
+        (logs ?? [])
+          .flatMap((l: any) => [l.user_id, l.changed_by])
+          .filter((x: any) => !!x)
+      )
+    );
+    const { data: profiles } = ids.length
+      ? await supabase.from("profiles").select("id, full_name").in("id", ids)
+      : { data: [] as any[] };
+    const nameOf = (id: string | null) =>
+      (profiles ?? []).find((p: any) => p.id === id)?.full_name ?? null;
+    return (logs ?? []).map((l: any) => ({
+      ...l,
+      user_name: nameOf(l.user_id),
+      changed_by_name: nameOf(l.changed_by),
+    }));
+  });
