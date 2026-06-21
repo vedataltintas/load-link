@@ -138,11 +138,18 @@ function LoadDetail() {
               </div>
               <CardTitle className="text-2xl">{load.title}</CardTitle>
             </div>
-            {load.assigned_carrier_id && (load.customer_id === user?.id || load.assigned_carrier_id === user?.id) && (
-              <Button variant="outline" asChild>
-                <Link to="/takip/$id" params={{ id: load.id }}><Activity className="h-4 w-4" /> Canlı Takip</Link>
-              </Button>
-            )}
+            <div className="flex flex-wrap gap-2">
+              {(isOwner || role === "tasiyici") && load.status === "open" && (
+                <Button variant="hero" asChild>
+                  <Link to="/pazarlik/$id" params={{ id: load.id }}><Activity className="h-4 w-4" /> Anlık Pazarlık</Link>
+                </Button>
+              )}
+              {load.assigned_carrier_id && (load.customer_id === user?.id || load.assigned_carrier_id === user?.id) && (
+                <Button variant="outline" asChild>
+                  <Link to="/takip/$id" params={{ id: load.id }}><Activity className="h-4 w-4" /> Canlı Takip</Link>
+                </Button>
+              )}
+            </div>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">

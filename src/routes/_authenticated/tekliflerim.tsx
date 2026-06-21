@@ -51,6 +51,7 @@ function MyOffers() {
                   </div>
                   <div className="flex flex-col items-end gap-2">
                     <div className="text-2xl font-bold">{o.price.toLocaleString("tr-TR")} ₺</div>
+                    <Button size="sm" variant="hero" asChild><Link to="/pazarlik/$id" params={{ id: o.request_id }}>Pazarlık</Link></Button>
                     <Button size="sm" variant="outline" asChild><Link to="/talepler/$id" params={{ id: o.request_id }}>İlana Git</Link></Button>
                   </div>
                 </div>
