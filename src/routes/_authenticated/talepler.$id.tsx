@@ -151,6 +151,16 @@ function LoadDetail() {
             <div className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 text-primary" /><div><div className="font-medium">Çıkış</div><div className="text-muted-foreground">{load.pickup_address}</div></div></div>
             <div className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 text-success" /><div><div className="font-medium">Varış</div><div className="text-muted-foreground">{load.delivery_address}</div></div></div>
           </div>
+          {(load.pickup_lat !== null && load.pickup_lng !== null) || (load.delivery_lat !== null && load.delivery_lng !== null) ? (
+            <div className="grid gap-2 text-xs text-muted-foreground sm:grid-cols-2">
+              {load.pickup_lat !== null && load.pickup_lng !== null && (
+                <div className="flex items-center gap-1.5"><Navigation className="h-3.5 w-3.5 text-primary" /> Çıkış konumu: {load.pickup_lat.toFixed(5)}, {load.pickup_lng.toFixed(5)}</div>
+              )}
+              {load.delivery_lat !== null && load.delivery_lng !== null && (
+                <div className="flex items-center gap-1.5"><Navigation className="h-3.5 w-3.5 text-success" /> Varış konumu: {load.delivery_lat.toFixed(5)}, {load.delivery_lng.toFixed(5)}</div>
+              )}
+            </div>
+          ) : null}
           <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
             {load.weight_kg && <Info icon={Weight} label="Ağırlık" value={`${load.weight_kg} kg`} />}
             {load.length_cm && <Info icon={Ruler} label="Uzunluk" value={`${load.length_cm} cm`} />}
@@ -159,6 +169,50 @@ function LoadDetail() {
           </div>
         </CardContent>
       </Card>
+
+      {isOwner && load.pickup_lat !== null && load.pickup_lng !== null && (
+        <Card className="shadow-card">
+          <CardHeader>
+            <CardTitle className="text-lg flex items-center gap-2">
+              <Truck className="h-5 w-5 text-primary" />
+              Yakındaki Taşıyıcılar (100 km)
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <MapTracker
+              center={[load.pickup_lat, load.pickup_lng]}
+              markers={[
+                { lat: load.pickup_lat, lng: load.pickup_lng, label: "Çıkış", color: "blue" },
+                ...nearby.map((n) => ({ lat: n.latitude, lng: n.longitude, label: n.full_name, color: "green" as const })),
+              ]}
+            />
+            {nearbyLoading ? (
+              <div className="py-6 text-center text-sm text-muted-foreground">Aranıyor...</div>
+            ) : nearby.length === 0 ? (
+              <div className="rounded-lg border border-dashed border-border bg-muted/30 py-6 text-center text-sm text-muted-foreground">
+                100 km yarıçap içinde aktif konumu paylaşan taşıyıcı bulunamadı.
+              </div>
+            ) : (
+              <div className="divide-y divide-border">
+                {nearby.map((n) => (
+                  <div key={n.carrier_id} className="flex items-center justify-between gap-3 py-3">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <Truck className="h-4 w-4 text-primary" />
+                        <span className="font-medium truncate">{n.full_name}</span>
+                      </div>
+                      <div className="mt-0.5 text-xs text-muted-foreground">
+                        {n.latitude.toFixed(4)}, {n.longitude.toFixed(4)} • güncellendi {new Date(n.updated_at).toLocaleTimeString("tr-TR")}
+                      </div>
+                    </div>
+                    <Badge variant="secondary" className="shrink-0">{n.distance_km} km</Badge>
+                  </div>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       {canOffer && (
         <Card className="shadow-card">
