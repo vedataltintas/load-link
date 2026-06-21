@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Truck, Package, MapPin, LogOut, LayoutGrid, PlusCircle, FileBox, Inbox } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
@@ -8,6 +8,7 @@ import { toast } from "sonner";
 
 export function Navbar() {
   const { user, role, fullName, signOut } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!user) return;
@@ -21,7 +22,17 @@ export function Navbar() {
           toast(n.title, {
             description: n.body ?? undefined,
             action: n.link
-              ? { label: "Aç", onClick: () => { window.location.href = n.link!; } }
+              ? {
+                  label: "Aç",
+                  onClick: () => {
+                    const hashIdx = n.link!.indexOf("#");
+                    const path = hashIdx >= 0 ? n.link!.slice(0, hashIdx) : n.link!;
+                    const hash = hashIdx >= 0 ? n.link!.slice(hashIdx + 1) : undefined;
+                    const requestId = path.split("/").pop();
+                    if (!requestId) return;
+                    navigate({ to: "/pazarlik/$id", params: { id: requestId }, hash });
+                  },
+                }
               : undefined,
           });
         }

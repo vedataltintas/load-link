@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -38,6 +38,9 @@ function Negotiation() {
   const [newMessage, setNewMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [flash, setFlash] = useState<string | null>(null);
+  const [highlightId, setHighlightId] = useState<string | null>(null);
+
+  const location = useLocation();
 
   const fetchAll = async () => {
     const { data: l } = await supabase.from("load_requests").select("*").eq("id", id).maybeSingle();
@@ -72,6 +75,22 @@ function Negotiation() {
     return () => { supabase.removeChannel(ch); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
+
+  useEffect(() => {
+    const hash = location.hash.replace(/^#/, "");
+    if (hash.startsWith("offer-")) {
+      const offerId = hash.slice("offer-".length);
+      setHighlightId(offerId);
+      const clearHighlight = setTimeout(() => setHighlightId(null), 2500);
+      const scrollToOffer = () => {
+        const el = document.getElementById(`offer-${offerId}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+      scrollToOffer();
+      const retry = setTimeout(scrollToOffer, 150);
+      return () => { clearTimeout(clearHighlight); clearTimeout(retry); };
+    }
+  }, [location.hash, offers]);
 
   const isOwner = !!user && load?.customer_id === user.id;
   const isCarrier = role === "tasiyici" && !isOwner;
@@ -241,7 +260,7 @@ function Negotiation() {
               {sortedActive.map((o, idx) => {
                 const mine = o.carrier_id === user?.id;
                 return (
-                  <div key={o.id} className={`flex flex-wrap items-center justify-between gap-3 py-3 ${mine ? "bg-primary/5 rounded-md px-2 -mx-2" : ""}`}>
+                  <div key={o.id} id={`offer-${o.id}`} className={`flex flex-wrap items-center justify-between gap-3 py-3 transition-colors ${mine ? "bg-primary/5 rounded-md px-2 -mx-2" : ""} ${highlightId === o.id ? "ring-2 ring-primary rounded-md bg-primary/10" : ""}`}>
                     <div className="flex items-center gap-3 min-w-0">
                       <div className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${idx === 0 ? "bg-success text-success-foreground" : "bg-secondary text-secondary-foreground"}`}>
                         {idx + 1}
