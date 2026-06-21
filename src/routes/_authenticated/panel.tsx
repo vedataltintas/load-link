@@ -344,6 +344,21 @@ function Panel() {
                     </SelectContent>
                   </Select>
                 </div>
+                <div className="flex items-center gap-2">
+                  <Clock className="h-4 w-4 text-muted-foreground" />
+                  <Select value={String(etaThresholdMin)} onValueChange={(v) => setEtaThresholdMin(Number(v))}>
+                    <SelectTrigger className="w-[180px]">
+                      <SelectValue placeholder="ETA uyarı eşiği" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="0">Uyarı kapalı</SelectItem>
+                      <SelectItem value="10">ETA ≤ 10 dk</SelectItem>
+                      <SelectItem value="15">ETA ≤ 15 dk</SelectItem>
+                      <SelectItem value="30">ETA ≤ 30 dk</SelectItem>
+                      <SelectItem value="60">ETA ≤ 1 sa</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
               </div>
 
               {displayLoads.length === 0 ? (
