@@ -23,6 +23,17 @@ type Load = {
   title: string; description: string | null;
   weight_kg: number | null; width_cm: number | null; height_cm: number | null; length_cm: number | null;
   vehicle_type: string; pickup_address: string; delivery_address: string; status: string; created_at: string;
+  pickup_lat: number | null; pickup_lng: number | null;
+  delivery_lat: number | null; delivery_lng: number | null;
+};
+
+type NearbyCarrier = {
+  carrier_id: string;
+  full_name: string;
+  latitude: number;
+  longitude: number;
+  distance_km: number;
+  updated_at: string;
 };
 
 type Offer = {
