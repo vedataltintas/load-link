@@ -78,6 +78,29 @@ function LoadDetail() {
   }, [id]);
 
   const isOwner = !!user && load?.customer_id === user.id;
+
+  const fetchNearby = async () => {
+    if (!isOwner || !load?.pickup_lat || !load?.pickup_lng) return;
+    setNearbyLoading(true);
+    const { data, error } = await (supabase.rpc as any)("nearby_carriers", {
+      _request_id: id,
+      _radius_km: 100,
+    });
+    setNearbyLoading(false);
+    if (error) { toast.error("Yakındaki taşıyıcılar alınamadı"); return; }
+    setNearby((data ?? []) as NearbyCarrier[]);
+  };
+
+  useEffect(() => {
+    fetchNearby();
+    if (!isOwner) return;
+    const ch = supabase
+      .channel(`nearby-${id}`)
+      .on("postgres_changes", { event: "*", schema: "public", table: "live_locations" }, () => fetchNearby())
+      .subscribe();
+    return () => { supabase.removeChannel(ch); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, isOwner, load?.pickup_lat, load?.pickup_lng]);
   const myOffer = offers.find((o) => o.carrier_id === user?.id);
   const canOffer = role === "tasiyici" && !isOwner && load?.status === "open" && !myOffer;
 
