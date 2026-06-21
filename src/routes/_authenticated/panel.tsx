@@ -8,7 +8,27 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MapTracker } from "@/components/MapTracker";
 import { STATUS_LABEL, vehicleLabel } from "@/lib/constants";
-import { Package, PlusCircle, Truck, MapPin, FileBox, ArrowRight, Radio } from "lucide-react";
+import { Package, PlusCircle, Truck, MapPin, FileBox, ArrowRight, Radio, Gauge, Clock, PauseCircle, PlayCircle } from "lucide-react";
+
+function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(b.lat - a.lat);
+  const dLng = toRad(b.lng - a.lng);
+  const s =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(s)));
+}
+
+function formatEta(hours: number) {
+  if (!isFinite(hours) || hours <= 0) return "—";
+  const totalMin = Math.round(hours * 60);
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  if (h === 0) return `${m} dk`;
+  return `${h} sa ${m} dk`;
+}
 
 export const Route = createFileRoute("/_authenticated/panel")({
   head: () => ({ meta: [{ title: "Panel — elogiai" }] }),
