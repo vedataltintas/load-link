@@ -205,6 +205,17 @@ export type Database = {
         }
         Returns: boolean
       }
+      nearby_carriers: {
+        Args: { _radius_km?: number; _request_id: string }
+        Returns: {
+          carrier_id: string
+          distance_km: number
+          full_name: string
+          latitude: number
+          longitude: number
+          updated_at: string
+        }[]
+      }
     }
     Enums: {
       app_role: "musteri" | "tasiyici" | "admin"

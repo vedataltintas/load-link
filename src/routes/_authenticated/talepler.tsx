@@ -22,6 +22,10 @@ type Load = {
   vehicle_type: string;
   pickup_address: string;
   delivery_address: string;
+  pickup_lat: number | null;
+  pickup_lng: number | null;
+  delivery_lat: number | null;
+  delivery_lng: number | null;
   status: string;
   created_at: string;
 };
@@ -35,7 +39,7 @@ function Requests() {
   const fetchLoads = async () => {
     const { data } = await supabase
       .from("load_requests")
-      .select("id,title,description,weight_kg,vehicle_type,pickup_address,delivery_address,status,created_at")
+      .select("id,title,description,weight_kg,vehicle_type,pickup_address,delivery_address,pickup_lat,pickup_lng,delivery_lat,delivery_lng,status,created_at")
       .eq("status", "open")
       .order("created_at", { ascending: false });
     setLoads((data ?? []) as Load[]);
@@ -106,6 +110,16 @@ function Requests() {
                       {l.weight_kg && <span className="flex items-center gap-1.5 text-muted-foreground"><Weight className="h-4 w-4" /> {l.weight_kg} kg</span>}
                       <span className="flex items-center gap-1.5 text-muted-foreground"><Calendar className="h-4 w-4" /> {new Date(l.created_at).toLocaleDateString("tr-TR")}</span>
                     </div>
+                    {(l.pickup_lat !== null && l.pickup_lng !== null) || (l.delivery_lat !== null && l.delivery_lng !== null) ? (
+                      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                        {l.pickup_lat !== null && l.pickup_lng !== null && (
+                          <span>📍 Çıkış: {l.pickup_lat.toFixed(4)}, {l.pickup_lng.toFixed(4)}</span>
+                        )}
+                        {l.delivery_lat !== null && l.delivery_lng !== null && (
+                          <span>🏁 Varış: {l.delivery_lat.toFixed(4)}, {l.delivery_lng.toFixed(4)}</span>
+                        )}
+                      </div>
+                    ) : null}
                   </div>
                   <Button variant="hero" asChild>
                     <Link to="/talepler/$id" params={{ id: l.id }}>Detay & Teklif</Link>
