@@ -13,7 +13,7 @@ const fmt = (n: number) =>
   new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 }).format(n);
 
 function AdminOverview() {
-  const fn = useSF(adminOverview);
+  const fn = useServerFn(adminOverview);
   const { data, isLoading } = useQuery({ queryKey: ["admin-overview"], queryFn: () => fn() });
 
   if (isLoading || !data) return <div className="text-muted-foreground">Yükleniyor...</div>;
