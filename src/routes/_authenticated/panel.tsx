@@ -8,7 +8,27 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MapTracker } from "@/components/MapTracker";
 import { STATUS_LABEL, vehicleLabel } from "@/lib/constants";
-import { Package, PlusCircle, Truck, MapPin, FileBox, ArrowRight, Radio } from "lucide-react";
+import { Package, PlusCircle, Truck, MapPin, FileBox, ArrowRight, Radio, Gauge, Clock, PauseCircle, PlayCircle } from "lucide-react";
+
+function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(b.lat - a.lat);
+  const dLng = toRad(b.lng - a.lng);
+  const s =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(s)));
+}
+
+function formatEta(hours: number) {
+  if (!isFinite(hours) || hours <= 0) return "—";
+  const totalMin = Math.round(hours * 60);
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  if (h === 0) return `${m} dk`;
+  return `${h} sa ${m} dk`;
+}
 
 export const Route = createFileRoute("/_authenticated/panel")({
   head: () => ({ meta: [{ title: "Panel — elogiai" }] }),
@@ -22,11 +42,13 @@ type LoadRow = {
   vehicle_type: string;
   pickup_address: string;
   delivery_address: string;
+  delivery_lat: number | null;
+  delivery_lng: number | null;
   assigned_carrier_id: string | null;
   created_at: string;
 };
 
-type LiveLoc = { lat: number; lng: number; updated_at: string };
+type LiveLoc = { lat: number; lng: number; updated_at: string; speed: number | null };
 
 function Panel() {
   const { user, role, fullName } = useAuth();
@@ -84,10 +106,10 @@ function Panel() {
     (async () => {
       const { data: ll } = await supabase
         .from("live_locations")
-        .select("latitude,longitude,updated_at")
+        .select("latitude,longitude,updated_at,speed_kmh")
         .eq("carrier_id", carrierId)
         .maybeSingle();
-      if (ll) setLoc({ lat: Number(ll.latitude), lng: Number(ll.longitude), updated_at: ll.updated_at });
+      if (ll) setLoc({ lat: Number(ll.latitude), lng: Number(ll.longitude), updated_at: ll.updated_at, speed: ll.speed_kmh != null ? Number(ll.speed_kmh) : null });
     })();
     const ch = supabase
       .channel(`panel-loc-${carrierId}`)
@@ -95,7 +117,7 @@ function Panel() {
         { event: "*", schema: "public", table: "live_locations", filter: `carrier_id=eq.${carrierId}` },
         (payload: any) => {
           const r = payload.new;
-          if (r) setLoc({ lat: Number(r.latitude), lng: Number(r.longitude), updated_at: r.updated_at });
+          if (r) setLoc({ lat: Number(r.latitude), lng: Number(r.longitude), updated_at: r.updated_at, speed: r.speed_kmh != null ? Number(r.speed_kmh) : null });
         })
       .subscribe();
     return () => { supabase.removeChannel(ch); };
@@ -236,15 +258,65 @@ function Panel() {
                     Haritada görmek için listeden bir taşıma seçin.
                   </div>
                 ) : loc ? (
-                  <>
-                    <MapTracker
-                      markers={[{ lat: loc.lat, lng: loc.lng, label: "🚚 Araç" }]}
-                      className="h-[420px] w-full rounded-lg border border-border"
-                    />
-                    <p className="mt-2 text-xs text-muted-foreground">
-                      Son güncelleme: {new Date(loc.updated_at).toLocaleString("tr-TR")}
-                    </p>
-                  </>
+                  (() => {
+                    const ageSec = (Date.now() - new Date(loc.updated_at).getTime()) / 1000;
+                    const speed = loc.speed ?? 0;
+                    const isFresh = ageSec < 120;
+                    const moving = isFresh && speed > 5;
+                    const hasDest = selectedLoad.delivery_lat != null && selectedLoad.delivery_lng != null;
+                    const distKm = hasDest
+                      ? haversineKm(
+                          { lat: loc.lat, lng: loc.lng },
+                          { lat: Number(selectedLoad.delivery_lat), lng: Number(selectedLoad.delivery_lng) }
+                        )
+                      : null;
+                    const cruiseSpeed = moving ? speed : 50;
+                    const etaHours = distKm != null ? distKm / cruiseSpeed : null;
+                    const etaArrival = etaHours != null
+                      ? new Date(Date.now() + etaHours * 3600 * 1000).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
+                      : null;
+                    return (
+                      <>
+                        <div className="mb-3 grid gap-2 sm:grid-cols-3">
+                          <div className={`flex items-center gap-2 rounded-lg border p-3 ${moving ? "border-success/40 bg-success/10" : "border-warning/40 bg-warning/10"}`}>
+                            {moving ? <PlayCircle className="h-5 w-5 text-success" /> : <PauseCircle className="h-5 w-5 text-warning" />}
+                            <div>
+                              <div className="text-xs text-muted-foreground">Durum</div>
+                              <div className="font-semibold">{!isFresh ? "Bağlantı yok" : moving ? "Yolda" : "Duruyor"}</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 rounded-lg border border-border p-3">
+                            <Gauge className="h-5 w-5 text-primary" />
+                            <div>
+                              <div className="text-xs text-muted-foreground">Hız</div>
+                              <div className="font-semibold">{speed > 0 ? `${Math.round(speed)} km/sa` : "—"}</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 rounded-lg border border-border p-3">
+                            <Clock className="h-5 w-5 text-primary" />
+                            <div>
+                              <div className="text-xs text-muted-foreground">Tahmini Varış</div>
+                              <div className="font-semibold">
+                                {distKm == null
+                                  ? "Hedef bilinmiyor"
+                                  : `${formatEta(etaHours!)}${etaArrival ? ` · ${etaArrival}` : ""}`}
+                              </div>
+                              {distKm != null && (
+                                <div className="text-[11px] text-muted-foreground">{distKm.toFixed(1)} km kaldı</div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                        <MapTracker
+                          markers={[{ lat: loc.lat, lng: loc.lng, label: "🚚 Araç" }]}
+                          className="h-[380px] w-full rounded-lg border border-border"
+                        />
+                        <p className="mt-2 text-xs text-muted-foreground">
+                          Son güncelleme: {new Date(loc.updated_at).toLocaleString("tr-TR")}
+                        </p>
+                      </>
+                    );
+                  })()
                 ) : (
                   <div className="rounded-lg border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
                     Taşıyıcı henüz canlı konum paylaşımına başlamadı.
