@@ -37,6 +37,7 @@ function AdminLayout() {
     { to: "/admin/musteriler", label: "Müşteriler", icon: Users },
     { to: "/admin/faturalar", label: "Faturalar", icon: Receipt },
     { to: "/admin/kasa", label: "Admin Kasa", icon: Wallet },
+    { to: "/admin/denetim", label: "Denetim Logu", icon: History },
   ];
 
   return (
