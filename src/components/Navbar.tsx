@@ -84,6 +84,11 @@ export function Navbar() {
                   </Button>
                 </>
               )}
+              {role === "admin" && (
+                <Button variant="ghost" size="sm" asChild>
+                  <Link to="/admin"><Shield className="h-4 w-4" /> Admin</Link>
+                </Button>
+              )}
             </>
           )}
         </nav>
