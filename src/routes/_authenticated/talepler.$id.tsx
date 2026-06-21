@@ -49,6 +49,8 @@ function LoadDetail() {
   const [price, setPrice] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [nearby, setNearby] = useState<NearbyCarrier[]>([]);
+  const [nearbyLoading, setNearbyLoading] = useState(false);
 
   const fetchAll = async () => {
     const { data: l } = await supabase.from("load_requests").select("*").eq("id", id).maybeSingle();
