@@ -22,6 +22,10 @@ type Load = {
   vehicle_type: string;
   pickup_address: string;
   delivery_address: string;
+  pickup_lat: number | null;
+  pickup_lng: number | null;
+  delivery_lat: number | null;
+  delivery_lng: number | null;
   status: string;
   created_at: string;
 };
