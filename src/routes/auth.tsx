@@ -109,7 +109,8 @@ const registerSchema = z.object({
   email: z.string().trim().email("Geçersiz e-posta").max(255),
   phone: z.string().trim().max(20).optional(),
   password: z.string().min(6, "Şifre en az 6 karakter").max(72),
-  role: z.enum(["musteri", "tasiyici"]),
+  role: z.enum(["musteri", "tasiyici", "admin"]),
+  department: z.enum(["muhasebe", "yazilim", "mudur"]).optional(),
 });
 
 function RegisterForm() {
@@ -117,7 +118,8 @@ function RegisterForm() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState<"musteri" | "tasiyici">("musteri");
+  const [role, setRole] = useState<"musteri" | "tasiyici" | "admin">("musteri");
+  const [department, setDepartment] = useState<"muhasebe" | "yazilim" | "mudur">("muhasebe");
   const [busy, setBusy] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
