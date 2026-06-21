@@ -1,14 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MapTracker } from "@/components/MapTracker";
 import { STATUS_LABEL, vehicleLabel } from "@/lib/constants";
-import { Package, PlusCircle, Truck, MapPin, FileBox, ArrowRight, Radio, Gauge, Clock, PauseCircle, PlayCircle } from "lucide-react";
+import { Package, PlusCircle, Truck, MapPin, FileBox, ArrowRight, Radio, Gauge, Clock, PauseCircle, PlayCircle, Filter, ArrowUpDown } from "lucide-react";
 
 function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
   const toRad = (d: number) => (d * Math.PI) / 180;
@@ -50,6 +51,32 @@ type LoadRow = {
 
 type LiveLoc = { lat: number; lng: number; updated_at: string; speed: number | null };
 
+type VehicleState = {
+  loc: LiveLoc | null;
+  isFresh: boolean;
+  moving: boolean;
+  distKm: number | null;
+  etaHours: number | null;
+};
+
+function computeVehicleState(load: LoadRow, loc: LiveLoc | null): VehicleState {
+  if (!loc) return { loc: null, isFresh: false, moving: false, distKm: null, etaHours: null };
+  const ageSec = (Date.now() - new Date(loc.updated_at).getTime()) / 1000;
+  const isFresh = ageSec < 120;
+  const speed = loc.speed ?? 0;
+  const moving = isFresh && speed > 5;
+  const hasDest = load.delivery_lat != null && load.delivery_lng != null;
+  const distKm = hasDest
+    ? haversineKm(
+        { lat: loc.lat, lng: loc.lng },
+        { lat: Number(load.delivery_lat), lng: Number(load.delivery_lng) }
+      )
+    : null;
+  const cruiseSpeed = moving ? Math.max(speed, 5) : 50;
+  const etaHours = distKm != null && cruiseSpeed > 0 ? distKm / cruiseSpeed : null;
+  return { loc, isFresh, moving, distKm, etaHours };
+}
+
 function Panel() {
   const { user, role, fullName } = useAuth();
   const [stats, setStats] = useState({ ilan: 0, teklif: 0, aktif: 0 });
@@ -58,7 +85,9 @@ function Panel() {
   const [tab, setTab] = useState<string>("ilanlar");
   const [selectedLoad, setSelectedLoad] = useState<LoadRow | null>(null);
   const [carrierNames, setCarrierNames] = useState<Record<string, string>>({});
-  const [loc, setLoc] = useState<LiveLoc | null>(null);
+  const [vehicleStates, setVehicleStates] = useState<Record<string, VehicleState>>({});
+  const [filterStatus, setFilterStatus] = useState<"all" | "moving" | "stopped">("all");
+  const [sortBy, setSortBy] = useState<"eta-asc" | "eta-desc" | "updated-desc">("eta-asc");
 
   useEffect(() => {
     if (!user) return;
@@ -98,30 +127,83 @@ function Panel() {
     })();
   }, [user, role]);
 
-  // load location when selected
+  // Fetch and subscribe live locations for all active vehicles
   useEffect(() => {
-    setLoc(null);
-    if (!selectedLoad?.assigned_carrier_id) return;
-    const carrierId = selectedLoad.assigned_carrier_id;
+    if (activeLoads.length === 0) {
+      setVehicleStates({});
+      return;
+    }
+    const carrierMap: Record<string, string> = {};
+    activeLoads.forEach((l) => {
+      if (l.assigned_carrier_id) carrierMap[l.assigned_carrier_id] = l.id;
+    });
+    const carrierIds = Object.keys(carrierMap);
+
     (async () => {
-      const { data: ll } = await supabase
+      const { data } = await supabase
         .from("live_locations")
-        .select("latitude,longitude,updated_at,speed_kmh")
-        .eq("carrier_id", carrierId)
-        .maybeSingle();
-      if (ll) setLoc({ lat: Number(ll.latitude), lng: Number(ll.longitude), updated_at: ll.updated_at, speed: ll.speed_kmh != null ? Number(ll.speed_kmh) : null });
+        .select("carrier_id,latitude,longitude,updated_at,speed_kmh")
+        .in("carrier_id", carrierIds);
+      const states: Record<string, VehicleState> = {};
+      activeLoads.forEach((l) => {
+        const row = data?.find((r: any) => r.carrier_id === l.assigned_carrier_id);
+        const loc = row
+          ? { lat: Number(row.latitude), lng: Number(row.longitude), updated_at: row.updated_at, speed: row.speed_kmh != null ? Number(row.speed_kmh) : null }
+          : null;
+        states[l.id] = computeVehicleState(l, loc);
+      });
+      setVehicleStates(states);
     })();
-    const ch = supabase
-      .channel(`panel-loc-${carrierId}`)
-      .on("postgres_changes",
-        { event: "*", schema: "public", table: "live_locations", filter: `carrier_id=eq.${carrierId}` },
-        (payload: any) => {
-          const r = payload.new;
-          if (r) setLoc({ lat: Number(r.latitude), lng: Number(r.longitude), updated_at: r.updated_at, speed: r.speed_kmh != null ? Number(r.speed_kmh) : null });
-        })
-      .subscribe();
-    return () => { supabase.removeChannel(ch); };
-  }, [selectedLoad?.assigned_carrier_id]);
+
+    const channels = carrierIds.map((carrierId) =>
+      supabase
+        .channel(`panel-loc-${carrierId}`)
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "live_locations", filter: `carrier_id=eq.${carrierId}` },
+          (payload: any) => {
+            const r = payload.new;
+            const load = activeLoads.find((l) => l.assigned_carrier_id === carrierId);
+            if (!load) return;
+            const loc = r
+              ? { lat: Number(r.latitude), lng: Number(r.longitude), updated_at: r.updated_at, speed: r.speed_kmh != null ? Number(r.speed_kmh) : null }
+              : null;
+            setVehicleStates((prev) => ({ ...prev, [load.id]: computeVehicleState(load, loc) }));
+          }
+        )
+        .subscribe()
+    );
+
+    return () => {
+      channels.forEach((ch) => supabase.removeChannel(ch));
+    };
+  }, [activeLoads]);
+
+  const displayLoads = useMemo(() => {
+    const filtered = activeLoads.filter((l) => {
+      if (filterStatus === "all") return true;
+      const vs = vehicleStates[l.id];
+      if (!vs?.loc) return false;
+      if (filterStatus === "moving") return vs.moving;
+      return !vs.moving;
+    });
+    return [...filtered].sort((a, b) => {
+      const va = vehicleStates[a.id];
+      const vb = vehicleStates[b.id];
+      if (sortBy === "updated-desc") {
+        const ta = va?.loc?.updated_at ? new Date(va.loc.updated_at).getTime() : 0;
+        const tb = vb?.loc?.updated_at ? new Date(vb.loc.updated_at).getTime() : 0;
+        return tb - ta;
+      }
+      const ea = va?.etaHours ?? Infinity;
+      const eb = vb?.etaHours ?? Infinity;
+      if (sortBy === "eta-asc") return ea - eb;
+      if (sortBy === "eta-desc") return eb - ea;
+      return 0;
+    });
+  }, [activeLoads, vehicleStates, filterStatus, sortBy]);
+
+  const selectedState = selectedLoad ? vehicleStates[selectedLoad.id] : null;
 
   return (
     <div className="container mx-auto px-4 py-10">
@@ -200,16 +282,55 @@ function Panel() {
         <TabsContent value="tasima" className="mt-4">
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
             <div className="space-y-3">
-              {activeLoads.length === 0 ? (
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex items-center gap-2">
+                  <Filter className="h-4 w-4 text-muted-foreground" />
+                  <Select value={filterStatus} onValueChange={(v) => setFilterStatus(v as typeof filterStatus)}>
+                    <SelectTrigger className="w-[140px]">
+                      <SelectValue placeholder="Durum" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">Tümü</SelectItem>
+                      <SelectItem value="moving">Yolda</SelectItem>
+                      <SelectItem value="stopped">Duruyor</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="flex items-center gap-2">
+                  <ArrowUpDown className="h-4 w-4 text-muted-foreground" />
+                  <Select value={sortBy} onValueChange={(v) => setSortBy(v as typeof sortBy)}>
+                    <SelectTrigger className="w-[180px]">
+                      <SelectValue placeholder="Sırala" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="eta-asc">ETA: En yakın</SelectItem>
+                      <SelectItem value="eta-desc">ETA: En uzak</SelectItem>
+                      <SelectItem value="updated-desc">Son güncelleme</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              {displayLoads.length === 0 ? (
                 <Card className="shadow-card">
                   <CardContent className="py-12 text-center text-muted-foreground">
                     <Truck className="mx-auto h-10 w-10" />
-                    <p className="mt-3">Aktif taşıma bulunmuyor.</p>
+                    <p className="mt-3">
+                      {activeLoads.length === 0 ? "Aktif taşıma bulunmuyor." : "Seçilen filtreye uygun taşıma bulunmuyor."}
+                    </p>
                   </CardContent>
                 </Card>
               ) : (
-                activeLoads.map((l) => {
+                displayLoads.map((l) => {
                   const isSelected = selectedLoad?.id === l.id;
+                  const vs = vehicleStates[l.id];
+                  const hasLoc = !!vs?.loc;
+                  const statusText = !hasLoc ? "Konum yok" : vs.moving ? "Yolda" : "Duruyor";
+                  const statusClass = !hasLoc
+                    ? "bg-muted text-muted-foreground"
+                    : vs.moving
+                      ? "bg-success/15 text-success border-success/30"
+                      : "bg-warning/15 text-warning border-warning/30";
                   return (
                     <button
                       key={l.id}
@@ -237,6 +358,15 @@ function Panel() {
                             <ArrowRight className="h-3 w-3" />
                             <MapPin className="h-3 w-3 text-success" /> {l.delivery_address}
                           </div>
+                          <div className="mt-2 flex flex-wrap items-center gap-2">
+                            <Badge className={statusClass}>{statusText}</Badge>
+                            {vs?.etaHours != null && (
+                              <Badge variant="outline" className="gap-1">
+                                <Clock className="h-3 w-3" />
+                                {formatEta(vs.etaHours)}
+                              </Badge>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </button>
@@ -248,7 +378,7 @@ function Panel() {
             <Card className="shadow-card">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <Radio className={`h-4 w-4 ${loc ? "text-success animate-pulse" : "text-muted-foreground"}`} />
+                  <Radio className={`h-4 w-4 ${selectedState?.loc ? "text-success animate-pulse" : "text-muted-foreground"}`} />
                   {selectedLoad ? selectedLoad.title : "Canlı Konum"}
                 </CardTitle>
               </CardHeader>
@@ -257,21 +387,10 @@ function Panel() {
                   <div className="rounded-lg border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
                     Haritada görmek için listeden bir taşıma seçin.
                   </div>
-                ) : loc ? (
+                ) : selectedState?.loc ? (
                   (() => {
-                    const ageSec = (Date.now() - new Date(loc.updated_at).getTime()) / 1000;
+                    const { loc, moving, isFresh, distKm, etaHours } = selectedState;
                     const speed = loc.speed ?? 0;
-                    const isFresh = ageSec < 120;
-                    const moving = isFresh && speed > 5;
-                    const hasDest = selectedLoad.delivery_lat != null && selectedLoad.delivery_lng != null;
-                    const distKm = hasDest
-                      ? haversineKm(
-                          { lat: loc.lat, lng: loc.lng },
-                          { lat: Number(selectedLoad.delivery_lat), lng: Number(selectedLoad.delivery_lng) }
-                        )
-                      : null;
-                    const cruiseSpeed = moving ? speed : 50;
-                    const etaHours = distKm != null ? distKm / cruiseSpeed : null;
                     const etaArrival = etaHours != null
                       ? new Date(Date.now() + etaHours * 3600 * 1000).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
                       : null;
