@@ -1,6 +1,6 @@
-import { createFileRoute, useServerFn } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useServerFn as useSF } from "@tanstack/react-start";
+import { useServerFn } from "@tanstack/react-start";
 import { adminOverview } from "@/lib/admin.functions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Truck, Users, Package, TrendingUp, Wallet } from "lucide-react";

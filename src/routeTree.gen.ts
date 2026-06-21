@@ -19,9 +19,16 @@ import { Route as AuthenticatedPanelRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedKonumRouteImport } from './routes/_authenticated/konum'
 import { Route as AuthenticatedIlanlarimRouteImport } from './routes/_authenticated/ilanlarim'
 import { Route as AuthenticatedGelenTekliflerRouteImport } from './routes/_authenticated/gelen-teklifler'
+import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedTaleplerIdRouteImport } from './routes/_authenticated/talepler.$id'
 import { Route as AuthenticatedTakipIdRouteImport } from './routes/_authenticated/takip.$id'
 import { Route as AuthenticatedPazarlikIdRouteImport } from './routes/_authenticated/pazarlik.$id'
+import { Route as AuthenticatedAdminTasiyicilarRouteImport } from './routes/_authenticated/admin/tasiyicilar'
+import { Route as AuthenticatedAdminMusterilerRouteImport } from './routes/_authenticated/admin/musteriler'
+import { Route as AuthenticatedAdminKasaRouteImport } from './routes/_authenticated/admin/kasa'
+import { Route as AuthenticatedAdminFaturalarRouteImport } from './routes/_authenticated/admin/faturalar'
+import { Route as AuthenticatedAdminTasiyicilarIdRouteImport } from './routes/_authenticated/admin/tasiyicilar.$id'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
@@ -74,6 +81,16 @@ const AuthenticatedGelenTekliflerRoute =
     path: '/gelen-teklifler',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
 const AuthenticatedTaleplerIdRoute = AuthenticatedTaleplerIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -89,10 +106,40 @@ const AuthenticatedPazarlikIdRoute = AuthenticatedPazarlikIdRouteImport.update({
   path: '/pazarlik/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAdminTasiyicilarRoute =
+  AuthenticatedAdminTasiyicilarRouteImport.update({
+    id: '/tasiyicilar',
+    path: '/tasiyicilar',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminMusterilerRoute =
+  AuthenticatedAdminMusterilerRouteImport.update({
+    id: '/musteriler',
+    path: '/musteriler',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminKasaRoute = AuthenticatedAdminKasaRouteImport.update({
+  id: '/kasa',
+  path: '/kasa',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedAdminFaturalarRoute =
+  AuthenticatedAdminFaturalarRouteImport.update({
+    id: '/faturalar',
+    path: '/faturalar',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminTasiyicilarIdRoute =
+  AuthenticatedAdminTasiyicilarIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedAdminTasiyicilarRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/gelen-teklifler': typeof AuthenticatedGelenTekliflerRoute
   '/ilanlarim': typeof AuthenticatedIlanlarimRoute
   '/konum': typeof AuthenticatedKonumRoute
@@ -100,9 +147,15 @@ export interface FileRoutesByFullPath {
   '/talepler': typeof AuthenticatedTaleplerRouteWithChildren
   '/tekliflerim': typeof AuthenticatedTekliflerimRoute
   '/yeni-ilan': typeof AuthenticatedYeniIlanRoute
+  '/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
+  '/admin/kasa': typeof AuthenticatedAdminKasaRoute
+  '/admin/musteriler': typeof AuthenticatedAdminMusterilerRoute
+  '/admin/tasiyicilar': typeof AuthenticatedAdminTasiyicilarRouteWithChildren
   '/pazarlik/$id': typeof AuthenticatedPazarlikIdRoute
   '/takip/$id': typeof AuthenticatedTakipIdRoute
   '/talepler/$id': typeof AuthenticatedTaleplerIdRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/admin/tasiyicilar/$id': typeof AuthenticatedAdminTasiyicilarIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -114,15 +167,22 @@ export interface FileRoutesByTo {
   '/talepler': typeof AuthenticatedTaleplerRouteWithChildren
   '/tekliflerim': typeof AuthenticatedTekliflerimRoute
   '/yeni-ilan': typeof AuthenticatedYeniIlanRoute
+  '/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
+  '/admin/kasa': typeof AuthenticatedAdminKasaRoute
+  '/admin/musteriler': typeof AuthenticatedAdminMusterilerRoute
+  '/admin/tasiyicilar': typeof AuthenticatedAdminTasiyicilarRouteWithChildren
   '/pazarlik/$id': typeof AuthenticatedPazarlikIdRoute
   '/takip/$id': typeof AuthenticatedTakipIdRoute
   '/talepler/$id': typeof AuthenticatedTaleplerIdRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
+  '/admin/tasiyicilar/$id': typeof AuthenticatedAdminTasiyicilarIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/gelen-teklifler': typeof AuthenticatedGelenTekliflerRoute
   '/_authenticated/ilanlarim': typeof AuthenticatedIlanlarimRoute
   '/_authenticated/konum': typeof AuthenticatedKonumRoute
@@ -130,15 +190,22 @@ export interface FileRoutesById {
   '/_authenticated/talepler': typeof AuthenticatedTaleplerRouteWithChildren
   '/_authenticated/tekliflerim': typeof AuthenticatedTekliflerimRoute
   '/_authenticated/yeni-ilan': typeof AuthenticatedYeniIlanRoute
+  '/_authenticated/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
+  '/_authenticated/admin/kasa': typeof AuthenticatedAdminKasaRoute
+  '/_authenticated/admin/musteriler': typeof AuthenticatedAdminMusterilerRoute
+  '/_authenticated/admin/tasiyicilar': typeof AuthenticatedAdminTasiyicilarRouteWithChildren
   '/_authenticated/pazarlik/$id': typeof AuthenticatedPazarlikIdRoute
   '/_authenticated/takip/$id': typeof AuthenticatedTakipIdRoute
   '/_authenticated/talepler/$id': typeof AuthenticatedTaleplerIdRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/admin/tasiyicilar/$id': typeof AuthenticatedAdminTasiyicilarIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/auth'
+    | '/admin'
     | '/gelen-teklifler'
     | '/ilanlarim'
     | '/konum'
@@ -146,9 +213,15 @@ export interface FileRouteTypes {
     | '/talepler'
     | '/tekliflerim'
     | '/yeni-ilan'
+    | '/admin/faturalar'
+    | '/admin/kasa'
+    | '/admin/musteriler'
+    | '/admin/tasiyicilar'
     | '/pazarlik/$id'
     | '/takip/$id'
     | '/talepler/$id'
+    | '/admin/'
+    | '/admin/tasiyicilar/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -160,14 +233,21 @@ export interface FileRouteTypes {
     | '/talepler'
     | '/tekliflerim'
     | '/yeni-ilan'
+    | '/admin/faturalar'
+    | '/admin/kasa'
+    | '/admin/musteriler'
+    | '/admin/tasiyicilar'
     | '/pazarlik/$id'
     | '/takip/$id'
     | '/talepler/$id'
+    | '/admin'
+    | '/admin/tasiyicilar/$id'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/_authenticated/admin'
     | '/_authenticated/gelen-teklifler'
     | '/_authenticated/ilanlarim'
     | '/_authenticated/konum'
@@ -175,9 +255,15 @@ export interface FileRouteTypes {
     | '/_authenticated/talepler'
     | '/_authenticated/tekliflerim'
     | '/_authenticated/yeni-ilan'
+    | '/_authenticated/admin/faturalar'
+    | '/_authenticated/admin/kasa'
+    | '/_authenticated/admin/musteriler'
+    | '/_authenticated/admin/tasiyicilar'
     | '/_authenticated/pazarlik/$id'
     | '/_authenticated/takip/$id'
     | '/_authenticated/talepler/$id'
+    | '/_authenticated/admin/'
+    | '/_authenticated/admin/tasiyicilar/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -258,6 +344,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedGelenTekliflerRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/talepler/$id': {
       id: '/_authenticated/talepler/$id'
       path: '/$id'
@@ -279,8 +379,80 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPazarlikIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/tasiyicilar': {
+      id: '/_authenticated/admin/tasiyicilar'
+      path: '/tasiyicilar'
+      fullPath: '/admin/tasiyicilar'
+      preLoaderRoute: typeof AuthenticatedAdminTasiyicilarRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/musteriler': {
+      id: '/_authenticated/admin/musteriler'
+      path: '/musteriler'
+      fullPath: '/admin/musteriler'
+      preLoaderRoute: typeof AuthenticatedAdminMusterilerRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/kasa': {
+      id: '/_authenticated/admin/kasa'
+      path: '/kasa'
+      fullPath: '/admin/kasa'
+      preLoaderRoute: typeof AuthenticatedAdminKasaRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/faturalar': {
+      id: '/_authenticated/admin/faturalar'
+      path: '/faturalar'
+      fullPath: '/admin/faturalar'
+      preLoaderRoute: typeof AuthenticatedAdminFaturalarRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/tasiyicilar/$id': {
+      id: '/_authenticated/admin/tasiyicilar/$id'
+      path: '/$id'
+      fullPath: '/admin/tasiyicilar/$id'
+      preLoaderRoute: typeof AuthenticatedAdminTasiyicilarIdRouteImport
+      parentRoute: typeof AuthenticatedAdminTasiyicilarRoute
+    }
   }
 }
+
+interface AuthenticatedAdminTasiyicilarRouteChildren {
+  AuthenticatedAdminTasiyicilarIdRoute: typeof AuthenticatedAdminTasiyicilarIdRoute
+}
+
+const AuthenticatedAdminTasiyicilarRouteChildren: AuthenticatedAdminTasiyicilarRouteChildren =
+  {
+    AuthenticatedAdminTasiyicilarIdRoute: AuthenticatedAdminTasiyicilarIdRoute,
+  }
+
+const AuthenticatedAdminTasiyicilarRouteWithChildren =
+  AuthenticatedAdminTasiyicilarRoute._addFileChildren(
+    AuthenticatedAdminTasiyicilarRouteChildren,
+  )
+
+interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminFaturalarRoute: typeof AuthenticatedAdminFaturalarRoute
+  AuthenticatedAdminKasaRoute: typeof AuthenticatedAdminKasaRoute
+  AuthenticatedAdminMusterilerRoute: typeof AuthenticatedAdminMusterilerRoute
+  AuthenticatedAdminTasiyicilarRoute: typeof AuthenticatedAdminTasiyicilarRouteWithChildren
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
+  {
+    AuthenticatedAdminFaturalarRoute: AuthenticatedAdminFaturalarRoute,
+    AuthenticatedAdminKasaRoute: AuthenticatedAdminKasaRoute,
+    AuthenticatedAdminMusterilerRoute: AuthenticatedAdminMusterilerRoute,
+    AuthenticatedAdminTasiyicilarRoute:
+      AuthenticatedAdminTasiyicilarRouteWithChildren,
+    AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  }
+
+const AuthenticatedAdminRouteRouteWithChildren =
+  AuthenticatedAdminRouteRoute._addFileChildren(
+    AuthenticatedAdminRouteRouteChildren,
+  )
 
 interface AuthenticatedTaleplerRouteChildren {
   AuthenticatedTaleplerIdRoute: typeof AuthenticatedTaleplerIdRoute
@@ -296,6 +468,7 @@ const AuthenticatedTaleplerRouteWithChildren =
   )
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
   AuthenticatedGelenTekliflerRoute: typeof AuthenticatedGelenTekliflerRoute
   AuthenticatedIlanlarimRoute: typeof AuthenticatedIlanlarimRoute
   AuthenticatedKonumRoute: typeof AuthenticatedKonumRoute
@@ -308,6 +481,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
   AuthenticatedGelenTekliflerRoute: AuthenticatedGelenTekliflerRoute,
   AuthenticatedIlanlarimRoute: AuthenticatedIlanlarimRoute,
   AuthenticatedKonumRoute: AuthenticatedKonumRoute,
