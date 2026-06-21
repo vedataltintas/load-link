@@ -10,7 +10,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { STATUS_LABEL, OFFER_STATUS_LABEL, vehicleLabel } from "@/lib/constants";
 import { toast } from "sonner";
-import { MapPin, ArrowRight, Weight, Ruler, Truck, MessageSquare, Check, X, Activity } from "lucide-react";
+import { MapPin, ArrowRight, Weight, Ruler, Truck, MessageSquare, Check, X, Activity, Navigation } from "lucide-react";
+import { MapTracker } from "@/components/MapTracker";
 
 export const Route = createFileRoute("/_authenticated/talepler/$id")({
   head: () => ({ meta: [{ title: "İlan Detayı — elogiai" }] }),
