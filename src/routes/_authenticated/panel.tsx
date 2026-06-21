@@ -258,15 +258,65 @@ function Panel() {
                     Haritada görmek için listeden bir taşıma seçin.
                   </div>
                 ) : loc ? (
-                  <>
-                    <MapTracker
-                      markers={[{ lat: loc.lat, lng: loc.lng, label: "🚚 Araç" }]}
-                      className="h-[420px] w-full rounded-lg border border-border"
-                    />
-                    <p className="mt-2 text-xs text-muted-foreground">
-                      Son güncelleme: {new Date(loc.updated_at).toLocaleString("tr-TR")}
-                    </p>
-                  </>
+                  (() => {
+                    const ageSec = (Date.now() - new Date(loc.updated_at).getTime()) / 1000;
+                    const speed = loc.speed ?? 0;
+                    const isFresh = ageSec < 120;
+                    const moving = isFresh && speed > 5;
+                    const hasDest = selectedLoad.delivery_lat != null && selectedLoad.delivery_lng != null;
+                    const distKm = hasDest
+                      ? haversineKm(
+                          { lat: loc.lat, lng: loc.lng },
+                          { lat: Number(selectedLoad.delivery_lat), lng: Number(selectedLoad.delivery_lng) }
+                        )
+                      : null;
+                    const cruiseSpeed = moving ? speed : 50;
+                    const etaHours = distKm != null ? distKm / cruiseSpeed : null;
+                    const etaArrival = etaHours != null
+                      ? new Date(Date.now() + etaHours * 3600 * 1000).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
+                      : null;
+                    return (
+                      <>
+                        <div className="mb-3 grid gap-2 sm:grid-cols-3">
+                          <div className={`flex items-center gap-2 rounded-lg border p-3 ${moving ? "border-success/40 bg-success/10" : "border-warning/40 bg-warning/10"}`}>
+                            {moving ? <PlayCircle className="h-5 w-5 text-success" /> : <PauseCircle className="h-5 w-5 text-warning" />}
+                            <div>
+                              <div className="text-xs text-muted-foreground">Durum</div>
+                              <div className="font-semibold">{!isFresh ? "Bağlantı yok" : moving ? "Yolda" : "Duruyor"}</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 rounded-lg border border-border p-3">
+                            <Gauge className="h-5 w-5 text-primary" />
+                            <div>
+                              <div className="text-xs text-muted-foreground">Hız</div>
+                              <div className="font-semibold">{speed > 0 ? `${Math.round(speed)} km/sa` : "—"}</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 rounded-lg border border-border p-3">
+                            <Clock className="h-5 w-5 text-primary" />
+                            <div>
+                              <div className="text-xs text-muted-foreground">Tahmini Varış</div>
+                              <div className="font-semibold">
+                                {distKm == null
+                                  ? "Hedef bilinmiyor"
+                                  : `${formatEta(etaHours!)}${etaArrival ? ` · ${etaArrival}` : ""}`}
+                              </div>
+                              {distKm != null && (
+                                <div className="text-[11px] text-muted-foreground">{distKm.toFixed(1)} km kaldı</div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                        <MapTracker
+                          markers={[{ lat: loc.lat, lng: loc.lng, label: "🚚 Araç" }]}
+                          className="h-[380px] w-full rounded-lg border border-border"
+                        />
+                        <p className="mt-2 text-xs text-muted-foreground">
+                          Son güncelleme: {new Date(loc.updated_at).toLocaleString("tr-TR")}
+                        </p>
+                      </>
+                    );
+                  })()
                 ) : (
                   <div className="rounded-lg border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
                     Taşıyıcı henüz canlı konum paylaşımına başlamadı.
