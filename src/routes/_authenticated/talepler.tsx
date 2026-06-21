@@ -39,7 +39,7 @@ function Requests() {
   const fetchLoads = async () => {
     const { data } = await supabase
       .from("load_requests")
-      .select("id,title,description,weight_kg,vehicle_type,pickup_address,delivery_address,status,created_at")
+      .select("id,title,description,weight_kg,vehicle_type,pickup_address,delivery_address,pickup_lat,pickup_lng,delivery_lat,delivery_lng,status,created_at")
       .eq("status", "open")
       .order("created_at", { ascending: false });
     setLoads((data ?? []) as Load[]);
