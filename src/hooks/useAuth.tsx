@@ -3,11 +3,13 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Session, User } from "@supabase/supabase-js";
 
 export type AppRole = "musteri" | "tasiyici" | "admin";
+export type AdminDepartment = "mudur" | "muhasebe" | "yazilim" | "pazarlama" | "satis";
 
 interface AuthContextValue {
   user: User | null;
   session: Session | null;
   role: AppRole | null;
+  department: AdminDepartment | null;
   fullName: string | null;
   loading: boolean;
   signOut: () => Promise<void>;
@@ -20,15 +22,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [role, setRole] = useState<AppRole | null>(null);
+  const [department, setDepartment] = useState<AdminDepartment | null>(null);
   const [fullName, setFullName] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   const loadProfile = async (uid: string) => {
     const [{ data: profile }, { data: roles }] = await Promise.all([
-      supabase.from("profiles").select("full_name").eq("id", uid).maybeSingle(),
+      supabase.from("profiles").select("full_name, department").eq("id", uid).maybeSingle(),
       supabase.from("user_roles").select("role").eq("user_id", uid),
     ]);
     setFullName(profile?.full_name ?? null);
+    setDepartment((profile?.department as AdminDepartment | null) ?? null);
     const r = roles?.[0]?.role as AppRole | undefined;
     setRole(r ?? null);
   };
@@ -69,7 +73,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, session, role, fullName, loading, signOut, refreshProfile }}>
+    <AuthContext.Provider value={{ user, session, role, department, fullName, loading, signOut, refreshProfile }}>
       {children}
     </AuthContext.Provider>
   );

@@ -1,16 +1,17 @@
-import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState, Navigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { LayoutDashboard, Users, Truck, Receipt, Wallet, ShieldAlert, History } from "lucide-react";
+import { LayoutDashboard, Users, Truck, Receipt, Wallet, ShieldAlert, History, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { canAccess, departmentLabels, type AdminSection } from "@/lib/admin-permissions";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminLayout,
 });
 
 function AdminLayout() {
-  const { user } = useAuth();
+  const { user, department } = useAuth();
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
@@ -31,21 +32,57 @@ function AdminLayout() {
       </div>
     );
 
-  const items = [
-    { to: "/admin", label: "Genel Bakış", icon: LayoutDashboard, exact: true },
-    { to: "/admin/tasiyicilar", label: "Taşıyıcılar", icon: Truck },
-    { to: "/admin/musteriler", label: "Müşteriler", icon: Users },
-    { to: "/admin/faturalar", label: "Faturalar", icon: Receipt },
-    { to: "/admin/kasa", label: "Admin Kasa", icon: Wallet },
-    { to: "/admin/denetim", label: "Denetim Logu", icon: History },
+  const items: { to: string; label: string; icon: typeof LayoutDashboard; section: AdminSection; exact?: boolean }[] = [
+    { to: "/admin", label: "Genel Bakış", icon: LayoutDashboard, section: "overview", exact: true },
+    { to: "/admin/tasiyicilar", label: "Taşıyıcılar", icon: Truck, section: "carriers" },
+    { to: "/admin/musteriler", label: "Müşteriler", icon: Users, section: "customers" },
+    { to: "/admin/faturalar", label: "Faturalar", icon: Receipt, section: "invoices" },
+    { to: "/admin/kasa", label: "Admin Kasa", icon: Wallet, section: "ledger" },
+    { to: "/admin/denetim", label: "Denetim Logu", icon: History, section: "audit" },
   ];
 
+  // Per-route department gating
+  const currentItem = items.find((it) => (it.exact ? pathname === it.to : pathname.startsWith(it.to)));
+  if (currentItem && !canAccess(department, currentItem.section)) {
+    // Redirect muhasebe (and others without overview) to their first allowed section
+    const firstAllowed = items.find((it) => canAccess(department, it.section));
+    if (firstAllowed && firstAllowed.to !== pathname) {
+      return <Navigate to={firstAllowed.to} />;
+    }
+    return (
+      <div className="container mx-auto flex flex-col items-center gap-3 p-12 text-center">
+        <Lock className="h-10 w-10 text-destructive" />
+        <h1 className="text-2xl font-semibold">Departman Yetkiniz Yok</h1>
+        <p className="text-muted-foreground">Bu bölüm "{currentItem.label}" sizin departmanınızın erişim alanı dışında.</p>
+      </div>
+    );
+  }
+
   return (
-    <div className="container mx-auto grid gap-6 px-4 py-6 md:grid-cols-[220px_1fr]">
+    <div className="container mx-auto grid gap-6 px-4 py-6 md:grid-cols-[240px_1fr]">
       <aside className="space-y-1">
-        <h2 className="mb-3 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Admin Paneli</h2>
+        <div className="mb-3 px-2">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Admin Paneli</h2>
+          {department && (
+            <p className="mt-1 text-xs text-muted-foreground">
+              Departman: <span className="font-semibold text-foreground">{departmentLabels[department]}</span>
+            </p>
+          )}
+        </div>
         {items.map((it) => {
+          const allowed = canAccess(department, it.section);
           const active = it.exact ? pathname === it.to : pathname.startsWith(it.to);
+          if (!allowed) {
+            return (
+              <div
+                key={it.to}
+                title="Departmanınızın erişim alanı dışında"
+                className="flex cursor-not-allowed items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground/50"
+              >
+                <Lock className="h-4 w-4" /> {it.label}
+              </div>
+            );
+          }
           return (
             <Link
               key={it.to}
