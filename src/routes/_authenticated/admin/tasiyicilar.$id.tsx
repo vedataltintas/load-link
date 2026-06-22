@@ -19,6 +19,7 @@ import {
 import { ArrowLeft, Building2, Pencil, FileText, MapPin } from "lucide-react";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
+import { VehiclesSection } from "@/components/admin/VehiclesSection";
 
 export const Route = createFileRoute("/_authenticated/admin/tasiyicilar/$id")({
   component: CarrierDetail,
@@ -144,6 +145,10 @@ function CarrierDetail() {
           </div>
         </CardContent>
       </Card>
+
+      <VehiclesSection carrierId={id} />
+
+
 
       <div className="grid gap-4 md:grid-cols-2">
         <Card>

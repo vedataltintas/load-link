@@ -311,3 +311,147 @@ export const adminUpdateCarrierInfo = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     return { ok: true };
   });
+
+// ============= Vehicles =============
+
+export const adminListVehicles = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: { carrierId: string }) =>
+    z.object({ carrierId: z.string().uuid() }).parse(d)
+  )
+  .handler(async ({ data, context }) => {
+    await ensureAdmin(context);
+    const { data: vehicles, error } = await context.supabase
+      .from("vehicles")
+      .select("*")
+      .eq("carrier_id", data.carrierId)
+      .order("created_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    const ids = (vehicles ?? []).map((v: any) => v.id);
+    const { data: drivers } = ids.length
+      ? await context.supabase.from("drivers").select("*").in("vehicle_id", ids)
+      : { data: [] as any[] };
+    return (vehicles ?? []).map((v: any) => ({
+      ...v,
+      drivers: (drivers ?? []).filter((d: any) => d.vehicle_id === v.id),
+    }));
+  });
+
+export const adminCreateVehicle = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: {
+    carrierId: string;
+    plate: string;
+    brand_model?: string | null;
+    load_length_cm?: number | null;
+    load_width_cm?: number | null;
+    load_height_cm?: number | null;
+    load_capacity_kg?: number | null;
+  }) =>
+    z.object({
+      carrierId: z.string().uuid(),
+      plate: z.string().trim().min(1).max(20),
+      brand_model: z.string().max(120).nullable().optional(),
+      load_length_cm: z.number().nonnegative().nullable().optional(),
+      load_width_cm: z.number().nonnegative().nullable().optional(),
+      load_height_cm: z.number().nonnegative().nullable().optional(),
+      load_capacity_kg: z.number().nonnegative().nullable().optional(),
+    }).parse(d)
+  )
+  .handler(async ({ data, context }) => {
+    await ensureAdmin(context);
+    const { error } = await context.supabase.from("vehicles").insert({
+      carrier_id: data.carrierId,
+      plate: data.plate,
+      brand_model: data.brand_model ?? null,
+      load_length_cm: data.load_length_cm ?? null,
+      load_width_cm: data.load_width_cm ?? null,
+      load_height_cm: data.load_height_cm ?? null,
+      load_capacity_kg: data.load_capacity_kg ?? null,
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const adminDeleteVehicle = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: { vehicleId: string }) =>
+    z.object({ vehicleId: z.string().uuid() }).parse(d)
+  )
+  .handler(async ({ data, context }) => {
+    await ensureAdmin(context);
+    const { error } = await context.supabase
+      .from("vehicles")
+      .delete()
+      .eq("id", data.vehicleId);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+// ============= Drivers =============
+
+export const adminCreateDriver = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: {
+    vehicleId: string;
+    full_name: string;
+    phone?: string | null;
+    license_no?: string | null;
+    license_image_url?: string | null;
+  }) =>
+    z.object({
+      vehicleId: z.string().uuid(),
+      full_name: z.string().trim().min(1).max(120),
+      phone: z.string().max(40).nullable().optional(),
+      license_no: z.string().max(60).nullable().optional(),
+      license_image_url: z.string().max(500).nullable().optional(),
+    }).parse(d)
+  )
+  .handler(async ({ data, context }) => {
+    await ensureAdmin(context);
+    const { data: vehicle, error: vErr } = await context.supabase
+      .from("vehicles")
+      .select("id, carrier_id")
+      .eq("id", data.vehicleId)
+      .maybeSingle();
+    if (vErr || !vehicle) throw new Error("Araç bulunamadı");
+    const { error } = await context.supabase.from("drivers").insert({
+      vehicle_id: vehicle.id,
+      carrier_id: vehicle.carrier_id,
+      full_name: data.full_name,
+      phone: data.phone ?? null,
+      license_no: data.license_no ?? null,
+      license_image_url: data.license_image_url ?? null,
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const adminDeleteDriver = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: { driverId: string }) =>
+    z.object({ driverId: z.string().uuid() }).parse(d)
+  )
+  .handler(async ({ data, context }) => {
+    await ensureAdmin(context);
+    const { error } = await context.supabase
+      .from("drivers")
+      .delete()
+      .eq("id", data.driverId);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const adminGetDriverLicenseUrl = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: { path: string }) =>
+    z.object({ path: z.string().min(1).max(500) }).parse(d)
+  )
+  .handler(async ({ data, context }) => {
+    await ensureAdmin(context);
+    const { data: signed, error } = await context.supabase.storage
+      .from("driver-licenses")
+      .createSignedUrl(data.path, 60 * 10);
+    if (error) throw new Error(error.message);
+    return { url: signed?.signedUrl ?? null };
+  });
