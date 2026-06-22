@@ -117,8 +117,7 @@ const registerSchema = z.object({
   email: z.string().trim().email("Geçersiz e-posta").max(255),
   phone: z.string().trim().max(20).optional(),
   password: z.string().min(6, "Şifre en az 6 karakter").max(72),
-  role: z.enum(["musteri", "tasiyici", "admin"]),
-  department: z.enum(["muhasebe", "yazilim", "mudur"]).optional(),
+  role: z.enum(["musteri", "tasiyici"]),
 });
 
 function RegisterForm() {
@@ -126,16 +125,12 @@ function RegisterForm() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState<"musteri" | "tasiyici" | "admin">("musteri");
-  const [department, setDepartment] = useState<"muhasebe" | "yazilim" | "mudur">("muhasebe");
+  const [role, setRole] = useState<"musteri" | "tasiyici">("musteri");
   const [busy, setBusy] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = registerSchema.safeParse({
-      fullName, email, phone, password, role,
-      department: role === "admin" ? department : undefined,
-    });
+    const parsed = registerSchema.safeParse({ fullName, email, phone, password, role });
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]?.message ?? "Form geçersiz");
       return;
@@ -146,12 +141,7 @@ function RegisterForm() {
       password,
       options: {
         emailRedirectTo: `${window.location.origin}/panel`,
-        data: {
-          full_name: fullName,
-          phone,
-          role,
-          department: role === "admin" ? department : null,
-        },
+        data: { full_name: fullName, phone, role },
       },
     });
     setBusy(false);
@@ -163,7 +153,7 @@ function RegisterForm() {
     <form onSubmit={submit} className="mt-6 space-y-4">
       <div className="space-y-2">
         <Label>Rol Seçin</Label>
-        <RadioGroup value={role} onValueChange={(v) => setRole(v as "musteri" | "tasiyici" | "admin")} className="grid grid-cols-3 gap-2">
+        <RadioGroup value={role} onValueChange={(v) => setRole(v as "musteri" | "tasiyici")} className="grid grid-cols-2 gap-2">
           <label className={`flex cursor-pointer items-center gap-2 rounded-lg border-2 p-2 transition ${role === "musteri" ? "border-primary bg-primary/5" : "border-border"}`}>
             <RadioGroupItem value="musteri" id="r-musteri" />
             <Package className="h-4 w-4 text-primary" />
@@ -174,29 +164,7 @@ function RegisterForm() {
             <Truck className="h-4 w-4 text-primary" />
             <span className="text-sm font-medium">Taşıyıcı</span>
           </label>
-          <label className={`flex cursor-pointer items-center gap-2 rounded-lg border-2 p-2 transition ${role === "admin" ? "border-primary bg-primary/5" : "border-border"}`}>
-            <RadioGroupItem value="admin" id="r-admin" />
-            <ShieldIcon className="h-4 w-4 text-primary" />
-            <span className="text-sm font-medium">Admin</span>
-          </label>
         </RadioGroup>
-        {role === "admin" && (
-          <div className="space-y-2 rounded-md border border-dashed border-primary/40 bg-primary/5 p-3">
-            <Label className="text-xs">Departman</Label>
-            <RadioGroup value={department} onValueChange={(v) => setDepartment(v as "muhasebe" | "yazilim" | "mudur")} className="grid grid-cols-3 gap-2">
-              {([
-                { v: "muhasebe", l: "Muhasebe" },
-                { v: "yazilim", l: "Yazılım" },
-                { v: "mudur", l: "Müdür" },
-              ] as const).map((d) => (
-                <label key={d.v} className={`flex cursor-pointer items-center gap-2 rounded-md border px-2 py-1.5 text-sm ${department === d.v ? "border-primary bg-background" : "border-border"}`}>
-                  <RadioGroupItem value={d.v} id={`d-${d.v}`} />
-                  {d.l}
-                </label>
-              ))}
-            </RadioGroup>
-          </div>
-        )}
       </div>
       <div className="space-y-2">
         <Label htmlFor="reg-name">Ad Soyad</Label>
