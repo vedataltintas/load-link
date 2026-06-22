@@ -56,6 +56,57 @@ export type Database = {
           },
         ]
       }
+      drivers: {
+        Row: {
+          carrier_id: string
+          created_at: string
+          full_name: string
+          id: string
+          license_image_url: string | null
+          license_no: string | null
+          phone: string | null
+          updated_at: string
+          vehicle_id: string
+        }
+        Insert: {
+          carrier_id: string
+          created_at?: string
+          full_name: string
+          id?: string
+          license_image_url?: string | null
+          license_no?: string | null
+          phone?: string | null
+          updated_at?: string
+          vehicle_id: string
+        }
+        Update: {
+          carrier_id?: string
+          created_at?: string
+          full_name?: string
+          id?: string
+          license_image_url?: string | null
+          license_no?: string | null
+          phone?: string | null
+          updated_at?: string
+          vehicle_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "drivers_carrier_id_fkey"
+            columns: ["carrier_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "drivers_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       invoices: {
         Row: {
           amount: number
@@ -356,6 +407,53 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      vehicles: {
+        Row: {
+          brand_model: string | null
+          carrier_id: string
+          created_at: string
+          id: string
+          load_capacity_kg: number | null
+          load_height_cm: number | null
+          load_length_cm: number | null
+          load_width_cm: number | null
+          plate: string
+          updated_at: string
+        }
+        Insert: {
+          brand_model?: string | null
+          carrier_id: string
+          created_at?: string
+          id?: string
+          load_capacity_kg?: number | null
+          load_height_cm?: number | null
+          load_length_cm?: number | null
+          load_width_cm?: number | null
+          plate: string
+          updated_at?: string
+        }
+        Update: {
+          brand_model?: string | null
+          carrier_id?: string
+          created_at?: string
+          id?: string
+          load_capacity_kg?: number | null
+          load_height_cm?: number | null
+          load_length_cm?: number | null
+          load_width_cm?: number | null
+          plate?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vehicles_carrier_id_fkey"
+            columns: ["carrier_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
