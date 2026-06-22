@@ -67,6 +67,14 @@ function AuthPage() {
           }}>
             <Mail className="h-4 w-4" /> Google ile devam et
           </Button>
+
+          {tab === "register" && (
+            <Button variant="secondary" className="mt-3 w-full" asChild>
+              <Link to="/auth/admin">
+                <ShieldIcon className="h-4 w-4" /> Admin olarak kayıt ol
+              </Link>
+            </Button>
+          )}
         </CardContent>
       </Card>
     </div>
