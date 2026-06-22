@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthAdminRouteImport } from './routes/auth.admin'
 import { Route as AuthenticatedYeniIlanRouteImport } from './routes/_authenticated/yeni-ilan'
 import { Route as AuthenticatedTekliflerimRouteImport } from './routes/_authenticated/tekliflerim'
 import { Route as AuthenticatedTaleplerRouteImport } from './routes/_authenticated/talepler'
@@ -44,6 +45,11 @@ const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthAdminRoute = AuthAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthRoute,
 } as any)
 const AuthenticatedYeniIlanRoute = AuthenticatedYeniIlanRouteImport.update({
   id: '/yeni-ilan',
@@ -145,7 +151,7 @@ const AuthenticatedAdminTasiyicilarIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
+  '/auth': typeof AuthRouteWithChildren
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/gelen-teklifler': typeof AuthenticatedGelenTekliflerRoute
   '/ilanlarim': typeof AuthenticatedIlanlarimRoute
@@ -154,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/talepler': typeof AuthenticatedTaleplerRouteWithChildren
   '/tekliflerim': typeof AuthenticatedTekliflerimRoute
   '/yeni-ilan': typeof AuthenticatedYeniIlanRoute
+  '/auth/admin': typeof AuthAdminRoute
   '/admin/denetim': typeof AuthenticatedAdminDenetimRoute
   '/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
   '/admin/kasa': typeof AuthenticatedAdminKasaRoute
@@ -167,7 +174,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
+  '/auth': typeof AuthRouteWithChildren
   '/gelen-teklifler': typeof AuthenticatedGelenTekliflerRoute
   '/ilanlarim': typeof AuthenticatedIlanlarimRoute
   '/konum': typeof AuthenticatedKonumRoute
@@ -175,6 +182,7 @@ export interface FileRoutesByTo {
   '/talepler': typeof AuthenticatedTaleplerRouteWithChildren
   '/tekliflerim': typeof AuthenticatedTekliflerimRoute
   '/yeni-ilan': typeof AuthenticatedYeniIlanRoute
+  '/auth/admin': typeof AuthAdminRoute
   '/admin/denetim': typeof AuthenticatedAdminDenetimRoute
   '/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
   '/admin/kasa': typeof AuthenticatedAdminKasaRoute
@@ -190,7 +198,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/auth': typeof AuthRoute
+  '/auth': typeof AuthRouteWithChildren
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/gelen-teklifler': typeof AuthenticatedGelenTekliflerRoute
   '/_authenticated/ilanlarim': typeof AuthenticatedIlanlarimRoute
@@ -199,6 +207,7 @@ export interface FileRoutesById {
   '/_authenticated/talepler': typeof AuthenticatedTaleplerRouteWithChildren
   '/_authenticated/tekliflerim': typeof AuthenticatedTekliflerimRoute
   '/_authenticated/yeni-ilan': typeof AuthenticatedYeniIlanRoute
+  '/auth/admin': typeof AuthAdminRoute
   '/_authenticated/admin/denetim': typeof AuthenticatedAdminDenetimRoute
   '/_authenticated/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
   '/_authenticated/admin/kasa': typeof AuthenticatedAdminKasaRoute
@@ -223,6 +232,7 @@ export interface FileRouteTypes {
     | '/talepler'
     | '/tekliflerim'
     | '/yeni-ilan'
+    | '/auth/admin'
     | '/admin/denetim'
     | '/admin/faturalar'
     | '/admin/kasa'
@@ -244,6 +254,7 @@ export interface FileRouteTypes {
     | '/talepler'
     | '/tekliflerim'
     | '/yeni-ilan'
+    | '/auth/admin'
     | '/admin/denetim'
     | '/admin/faturalar'
     | '/admin/kasa'
@@ -267,6 +278,7 @@ export interface FileRouteTypes {
     | '/_authenticated/talepler'
     | '/_authenticated/tekliflerim'
     | '/_authenticated/yeni-ilan'
+    | '/auth/admin'
     | '/_authenticated/admin/denetim'
     | '/_authenticated/admin/faturalar'
     | '/_authenticated/admin/kasa'
@@ -282,7 +294,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  AuthRoute: typeof AuthRoute
+  AuthRoute: typeof AuthRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -307,6 +319,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/auth/admin': {
+      id: '/auth/admin'
+      path: '/admin'
+      fullPath: '/auth/admin'
+      preLoaderRoute: typeof AuthAdminRouteImport
+      parentRoute: typeof AuthRoute
     }
     '/_authenticated/yeni-ilan': {
       id: '/_authenticated/yeni-ilan'
@@ -518,21 +537,21 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface AuthRouteChildren {
+  AuthAdminRoute: typeof AuthAdminRoute
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthAdminRoute: AuthAdminRoute,
+}
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  AuthRoute: AuthRoute,
+  AuthRoute: AuthRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
