@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
@@ -54,6 +54,25 @@ export function VehiclesSection({ carrierId }: { carrierId: string }) {
     queryKey: ["admin-vehicles", carrierId],
     queryFn: () => listFn({ data: { carrierId } }) as Promise<Vehicle[]>,
   });
+
+  useEffect(() => {
+    const channel = supabase
+      .channel(`admin-vehicles-${carrierId}`)
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "vehicles", filter: `carrier_id=eq.${carrierId}` },
+        () => qc.invalidateQueries({ queryKey: ["admin-vehicles", carrierId] })
+      )
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "drivers", filter: `carrier_id=eq.${carrierId}` },
+        () => qc.invalidateQueries({ queryKey: ["admin-vehicles", carrierId] })
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [carrierId, qc]);
 
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({
