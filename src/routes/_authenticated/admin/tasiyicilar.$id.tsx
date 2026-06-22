@@ -146,6 +146,10 @@ function CarrierDetail() {
         </CardContent>
       </Card>
 
+      <VehiclesSection carrierId={id} />
+
+
+
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
           <CardHeader><CardTitle className="text-base">Aylık Toplam</CardTitle></CardHeader>
