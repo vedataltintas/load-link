@@ -57,7 +57,7 @@ export const adminGetCarrierStats = createServerFn({ method: "GET" })
     const [{ data: profile }, { data: invoices }] = await Promise.all([
       supabase
         .from("profiles")
-        .select("id, full_name, phone, created_at")
+        .select("id, full_name, phone, created_at, company_name, tax_no, tax_office, address")
         .eq("id", data.carrierId)
         .maybeSingle(),
       supabase
