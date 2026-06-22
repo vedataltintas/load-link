@@ -57,7 +57,7 @@ export const adminGetCarrierStats = createServerFn({ method: "GET" })
     const [{ data: profile }, { data: invoices }] = await Promise.all([
       supabase
         .from("profiles")
-        .select("id, full_name, phone, created_at")
+        .select("id, full_name, phone, created_at, company_name, tax_no, tax_office, address")
         .eq("id", data.carrierId)
         .maybeSingle(),
       supabase
@@ -278,4 +278,36 @@ export const adminListRoleAudit = createServerFn({ method: "GET" })
       user_name: nameOf(l.user_id),
       changed_by_name: nameOf(l.changed_by),
     }));
+  });
+
+export const adminUpdateCarrierInfo = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: {
+    carrierId: string;
+    company_name?: string | null;
+    tax_no?: string | null;
+    tax_office?: string | null;
+    address?: string | null;
+  }) =>
+    z.object({
+      carrierId: z.string().uuid(),
+      company_name: z.string().max(200).nullable().optional(),
+      tax_no: z.string().max(50).nullable().optional(),
+      tax_office: z.string().max(200).nullable().optional(),
+      address: z.string().max(1000).nullable().optional(),
+    }).parse(d)
+  )
+  .handler(async ({ data, context }) => {
+    await ensureAdmin(context);
+    const { error } = await context.supabase
+      .from("profiles")
+      .update({
+        company_name: data.company_name ?? null,
+        tax_no: data.tax_no ?? null,
+        tax_office: data.tax_office ?? null,
+        address: data.address ?? null,
+      })
+      .eq("id", data.carrierId);
+    if (error) throw new Error(error.message);
+    return { ok: true };
   });

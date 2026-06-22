@@ -269,27 +269,39 @@ export type Database = {
       }
       profiles: {
         Row: {
+          address: string | null
+          company_name: string | null
           created_at: string
           department: string | null
           full_name: string | null
           id: string
           phone: string | null
+          tax_no: string | null
+          tax_office: string | null
           updated_at: string
         }
         Insert: {
+          address?: string | null
+          company_name?: string | null
           created_at?: string
           department?: string | null
           full_name?: string | null
           id: string
           phone?: string | null
+          tax_no?: string | null
+          tax_office?: string | null
           updated_at?: string
         }
         Update: {
+          address?: string | null
+          company_name?: string | null
           created_at?: string
           department?: string | null
           full_name?: string | null
           id?: string
           phone?: string | null
+          tax_no?: string | null
+          tax_office?: string | null
           updated_at?: string
         }
         Relationships: []
