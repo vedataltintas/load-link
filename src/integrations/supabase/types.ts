@@ -121,7 +121,7 @@ export type Database = {
           license_no: string | null
           phone: string | null
           updated_at: string
-          vehicle_id: string
+          vehicle_id: string | null
         }
         Insert: {
           carrier_id: string
@@ -132,7 +132,7 @@ export type Database = {
           license_no?: string | null
           phone?: string | null
           updated_at?: string
-          vehicle_id: string
+          vehicle_id?: string | null
         }
         Update: {
           carrier_id?: string
@@ -143,7 +143,7 @@ export type Database = {
           license_no?: string | null
           phone?: string | null
           updated_at?: string
-          vehicle_id?: string
+          vehicle_id?: string | null
         }
         Relationships: [
           {
