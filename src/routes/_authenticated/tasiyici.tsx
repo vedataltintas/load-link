@@ -431,14 +431,12 @@ function TasksCard({ tasks, vehicles, drivers, assignments, carrierId, onChange 
   const setAssignment = async (request_id: string, field: "vehicle_id" | "driver_id", value: string | null) => {
     const current = assignMap.get(request_id);
     if (current) {
-      const { error } = await supabase.from("assignments").update({ [field]: value }).eq("id", current.id);
+      const patch: any = { [field]: value };
+      const { error } = await supabase.from("assignments").update(patch).eq("id", current.id);
       if (error) return toast.error(error.message);
     } else {
-      const { error } = await supabase.from("assignments").insert({
-        request_id,
-        carrier_id: carrierId,
-        [field]: value,
-      });
+      const row: any = { request_id, carrier_id: carrierId, [field]: value };
+      const { error } = await supabase.from("assignments").insert(row);
       if (error) return toast.error(error.message);
     }
     toast.success("Atama güncellendi");
