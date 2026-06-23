@@ -77,6 +77,9 @@ export function Navbar() {
               {role === "tasiyici" && (
                 <>
                   <Button variant="ghost" size="sm" asChild>
+                    <Link to="/tasiyici"><LayoutGrid className="h-4 w-4" /> Taşıyıcı Kartım</Link>
+                  </Button>
+                  <Button variant="ghost" size="sm" asChild>
                     <Link to="/tekliflerim"><FileBox className="h-4 w-4" /> Tekliflerim</Link>
                   </Button>
                   <Button variant="ghost" size="sm" asChild>

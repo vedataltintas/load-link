@@ -56,6 +56,61 @@ export type Database = {
           },
         ]
       }
+      assignments: {
+        Row: {
+          carrier_id: string
+          created_at: string
+          driver_id: string | null
+          id: string
+          notes: string | null
+          request_id: string
+          updated_at: string
+          vehicle_id: string | null
+        }
+        Insert: {
+          carrier_id: string
+          created_at?: string
+          driver_id?: string | null
+          id?: string
+          notes?: string | null
+          request_id: string
+          updated_at?: string
+          vehicle_id?: string | null
+        }
+        Update: {
+          carrier_id?: string
+          created_at?: string
+          driver_id?: string | null
+          id?: string
+          notes?: string | null
+          request_id?: string
+          updated_at?: string
+          vehicle_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assignments_driver_id_fkey"
+            columns: ["driver_id"]
+            isOneToOne: false
+            referencedRelation: "drivers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "assignments_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: true
+            referencedRelation: "load_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "assignments_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       drivers: {
         Row: {
           carrier_id: string
