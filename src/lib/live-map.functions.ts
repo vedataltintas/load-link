@@ -3,9 +3,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 export type CarrierVehicle = {
   plate: string | null;
-  brand: string | null;
-  model: string | null;
-  vehicle_type: string | null;
+  brand_model: string | null;
   capacity_kg: number | null;
 };
 
@@ -22,7 +20,7 @@ export type CarrierLocation = {
   full_name: string;
   company_name: string | null;
   phone: string | null;
-  city: string | null;
+  address: string | null;
   latitude: number;
   longitude: number;
   speed_kmh: number | null;
@@ -42,14 +40,14 @@ export const listCarrierLocations = createServerFn({ method: "GET" })
     const ids = (data ?? []).map((l) => l.carrier_id);
     if (ids.length === 0) return [];
 
-    const [{ data: profiles }, { data: vehicles }, { data: jobs }] = await Promise.all([
+    const [profilesRes, vehiclesRes, jobsRes] = await Promise.all([
       context.supabase
         .from("profiles")
-        .select("id, full_name, company_name, phone, city")
+        .select("id, full_name, company_name, phone, address")
         .in("id", ids),
       context.supabase
         .from("vehicles")
-        .select("carrier_id, plate, brand, model, vehicle_type, capacity_kg")
+        .select("carrier_id, plate, brand_model, load_capacity_kg")
         .in("carrier_id", ids),
       context.supabase
         .from("load_requests")
@@ -58,21 +56,29 @@ export const listCarrierLocations = createServerFn({ method: "GET" })
         .in("status", ["assigned", "in_transit"]),
     ]);
 
-    const profileMap = new Map((profiles ?? []).map((p) => [p.id, p]));
+    const profiles = (profilesRes.data ?? []) as Array<{
+      id: string; full_name: string | null; company_name: string | null; phone: string | null; address: string | null;
+    }>;
+    const vehicles = (vehiclesRes.data ?? []) as Array<{
+      carrier_id: string; plate: string | null; brand_model: string | null; load_capacity_kg: number | null;
+    }>;
+    const jobs = (jobsRes.data ?? []) as Array<{
+      id: string; title: string; pickup_address: string; delivery_address: string; status: string; assigned_carrier_id: string | null;
+    }>;
+
+    const profileMap = new Map(profiles.map((p) => [p.id, p]));
     const vehicleMap = new Map<string, CarrierVehicle>();
-    (vehicles ?? []).forEach((v) => {
+    vehicles.forEach((v) => {
       if (!vehicleMap.has(v.carrier_id)) {
         vehicleMap.set(v.carrier_id, {
-          plate: v.plate ?? null,
-          brand: v.brand ?? null,
-          model: v.model ?? null,
-          vehicle_type: v.vehicle_type ?? null,
-          capacity_kg: v.capacity_kg ?? null,
+          plate: v.plate,
+          brand_model: v.brand_model,
+          capacity_kg: v.load_capacity_kg,
         });
       }
     });
     const jobMap = new Map<string, CarrierActiveJob>();
-    (jobs ?? []).forEach((j) => {
+    jobs.forEach((j) => {
       if (j.assigned_carrier_id && !jobMap.has(j.assigned_carrier_id)) {
         jobMap.set(j.assigned_carrier_id, {
           request_id: j.id,
@@ -88,10 +94,10 @@ export const listCarrierLocations = createServerFn({ method: "GET" })
       const p = profileMap.get(l.carrier_id);
       return {
         carrier_id: l.carrier_id,
-        full_name: (p as { full_name?: string } | undefined)?.full_name ?? "Taşıyıcı",
-        company_name: (p as { company_name?: string } | undefined)?.company_name ?? null,
-        phone: (p as { phone?: string } | undefined)?.phone ?? null,
-        city: (p as { city?: string } | undefined)?.city ?? null,
+        full_name: p?.full_name ?? "Taşıyıcı",
+        company_name: p?.company_name ?? null,
+        phone: p?.phone ?? null,
+        address: p?.address ?? null,
         latitude: Number(l.latitude),
         longitude: Number(l.longitude),
         speed_kmh: l.speed_kmh,
