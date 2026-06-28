@@ -105,12 +105,15 @@ function LoginForm() {
   );
 }
 
+const ADMIN_DEPARTMENTS = ["Genel Müdür", "Müdür", "Muhasebe", "Yazılım", "Eleman"] as const;
+
 const registerSchema = z.object({
   fullName: z.string().trim().min(2, "Ad soyad en az 2 karakter").max(100),
   email: z.string().trim().email("Geçersiz e-posta").max(255),
   phone: z.string().trim().max(20).optional(),
   password: z.string().min(6, "Şifre en az 6 karakter").max(72),
-  role: z.enum(["musteri", "tasiyici"]),
+  role: z.enum(["musteri", "tasiyici", "admin"]),
+  department: z.string().optional(),
 });
 
 function RegisterForm() {
@@ -119,11 +122,18 @@ function RegisterForm() {
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState<"musteri" | "tasiyici">("musteri");
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [department, setDepartment] = useState<string>(ADMIN_DEPARTMENTS[0]);
   const [busy, setBusy] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = registerSchema.safeParse({ fullName, email, phone, password, role });
+    const finalRole = isAdmin ? "admin" : role;
+    const parsed = registerSchema.safeParse({
+      fullName, email, phone, password,
+      role: finalRole,
+      department: isAdmin ? department : undefined,
+    });
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]?.message ?? "Form geçersiz");
       return;
@@ -134,7 +144,12 @@ function RegisterForm() {
       password,
       options: {
         emailRedirectTo: `${window.location.origin}/panel`,
-        data: { full_name: fullName, phone, role },
+        data: {
+          full_name: fullName,
+          phone,
+          role: finalRole,
+          ...(isAdmin ? { department } : {}),
+        },
       },
     });
     setBusy(false);
@@ -144,31 +159,23 @@ function RegisterForm() {
 
   return (
     <form onSubmit={submit} className="mt-6 space-y-4">
-      <Button type="button" variant="hero" className="h-14 w-full text-base shadow-brand" asChild>
-        <Link to="/auth/admin">
-          <ShieldIcon className="h-5 w-5" /> Admin olarak kayıt ol
-        </Link>
-      </Button>
-      <div className="flex items-center gap-3 text-xs text-muted-foreground">
-        <div className="h-px flex-1 bg-border" />
-        <span>ya da bir taraf seçin</span>
-        <div className="h-px flex-1 bg-border" />
-      </div>
-      <div className="space-y-2">
-        <Label>Rol Seçin</Label>
-        <RadioGroup value={role} onValueChange={(v) => setRole(v as "musteri" | "tasiyici")} className="grid grid-cols-2 gap-2">
-          <label className={`flex cursor-pointer items-center gap-2 rounded-lg border-2 p-2 transition ${role === "musteri" ? "border-primary bg-primary/5" : "border-border"}`}>
-            <RadioGroupItem value="musteri" id="r-musteri" />
-            <Package className="h-4 w-4 text-primary" />
-            <span className="text-sm font-medium">Müşteri</span>
-          </label>
-          <label className={`flex cursor-pointer items-center gap-2 rounded-lg border-2 p-2 transition ${role === "tasiyici" ? "border-primary bg-primary/5" : "border-border"}`}>
-            <RadioGroupItem value="tasiyici" id="r-tasiyici" />
-            <Truck className="h-4 w-4 text-primary" />
-            <span className="text-sm font-medium">Taşıyıcı</span>
-          </label>
-        </RadioGroup>
-      </div>
+      {!isAdmin && (
+        <div className="space-y-2">
+          <Label>Rol Seçin</Label>
+          <RadioGroup value={role} onValueChange={(v) => setRole(v as "musteri" | "tasiyici")} className="grid grid-cols-2 gap-2">
+            <label className={`flex cursor-pointer items-center gap-2 rounded-lg border-2 p-2 transition ${role === "musteri" ? "border-primary bg-primary/5" : "border-border"}`}>
+              <RadioGroupItem value="musteri" id="r-musteri" />
+              <Package className="h-4 w-4 text-primary" />
+              <span className="text-sm font-medium">Müşteri</span>
+            </label>
+            <label className={`flex cursor-pointer items-center gap-2 rounded-lg border-2 p-2 transition ${role === "tasiyici" ? "border-primary bg-primary/5" : "border-border"}`}>
+              <RadioGroupItem value="tasiyici" id="r-tasiyici" />
+              <Truck className="h-4 w-4 text-primary" />
+              <span className="text-sm font-medium">Taşıyıcı</span>
+            </label>
+          </RadioGroup>
+        </div>
+      )}
 
       <div className="space-y-2">
         <Label htmlFor="reg-name">Ad Soyad</Label>
@@ -186,9 +193,38 @@ function RegisterForm() {
         <Label htmlFor="reg-pass">Şifre</Label>
         <Input id="reg-pass" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} />
       </div>
+
+      {isAdmin && (
+        <div className="space-y-2 rounded-lg border-2 border-primary/40 bg-primary/5 p-3">
+          <Label className="flex items-center gap-2">
+            <ShieldIcon className="h-4 w-4 text-primary" /> Admin Departmanı
+          </Label>
+          <RadioGroup value={department} onValueChange={setDepartment} className="grid grid-cols-2 gap-2">
+            {ADMIN_DEPARTMENTS.map((d) => (
+              <label key={d} className={`flex cursor-pointer items-center gap-2 rounded-lg border-2 p-2 text-sm transition ${department === d ? "border-primary bg-background" : "border-border bg-background/60"}`}>
+                <RadioGroupItem value={d} id={`d-${d}`} />
+                <span className="font-medium">{d}</span>
+              </label>
+            ))}
+          </RadioGroup>
+        </div>
+      )}
+
       <Button type="submit" variant="hero" className="w-full" disabled={busy}>
         {busy ? "Oluşturuluyor..." : "Hesap Oluştur"}
+      </Button>
+
+      <Button
+        type="button"
+        variant={isAdmin ? "secondary" : "outline"}
+        size="sm"
+        className="w-full"
+        onClick={() => setIsAdmin((v) => !v)}
+      >
+        <ShieldIcon className="h-4 w-4" />
+        {isAdmin ? "Admin kaydını iptal et" : "Admin olarak kayıt ol"}
       </Button>
     </form>
   );
 }
+
