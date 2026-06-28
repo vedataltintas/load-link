@@ -7,9 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
-import { Shield, Briefcase, Calculator, Code2, Megaphone, TrendingUp, ArrowLeft, Check } from "lucide-react";
-import { departmentScopes } from "@/lib/admin-permissions";
+import { Shield, Briefcase, Calculator, Code2, Megaphone, TrendingUp, ArrowLeft, Check, Plus, Sparkles } from "lucide-react";
+import { ALL_SECTIONS, SECTION_LABELS, departmentScopes, type AdminSection } from "@/lib/admin-permissions";
 
 export const Route = createFileRoute("/auth/admin")({
   head: () => ({
@@ -21,23 +22,38 @@ export const Route = createFileRoute("/auth/admin")({
   component: AdminRegisterPage,
 });
 
-const departments = [
-  { v: "mudur", l: "Müdür", icon: Briefcase, color: "text-amber-600" },
-  { v: "muhasebe", l: "Muhasebe", icon: Calculator, color: "text-emerald-600" },
-  { v: "yazilim", l: "Yazılım", icon: Code2, color: "text-blue-600" },
-  { v: "pazarlama", l: "Pazarlama", icon: Megaphone, color: "text-pink-600" },
-  { v: "satis", l: "Satış", icon: TrendingUp, color: "text-orange-600" },
-] as const;
+const BUILTIN_ICONS: Record<string, { icon: typeof Briefcase; color: string }> = {
+  mudur: { icon: Briefcase, color: "text-amber-600" },
+  muhasebe: { icon: Calculator, color: "text-emerald-600" },
+  yazilim: { icon: Code2, color: "text-blue-600" },
+  pazarlama: { icon: Megaphone, color: "text-pink-600" },
+  satis: { icon: TrendingUp, color: "text-orange-600" },
+};
 
-type Department = typeof departments[number]["v"];
+type DeptOption = {
+  key: string;
+  label: string;
+  sections: AdminSection[];
+  custom: boolean;
+};
 
 const schema = z.object({
   fullName: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(255),
   phone: z.string().trim().max(20).optional(),
   password: z.string().min(6).max(72),
-  department: z.enum(["mudur", "muhasebe", "yazilim", "pazarlama", "satis"]),
+  department: z.string().min(1),
 });
+
+function slugify(s: string) {
+  return s
+    .toLocaleLowerCase("tr")
+    .replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i")
+    .replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u")
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 40);
+}
 
 function AdminRegisterPage() {
   const navigate = useNavigate();
@@ -46,16 +62,57 @@ function AdminRegisterPage() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
-  const [department, setDepartment] = useState<Department | null>(null);
+  const [departmentKey, setDepartmentKey] = useState<string | null>(null);
+  const [options, setOptions] = useState<DeptOption[]>([]);
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
-    if (!loading && user) navigate({ to: "/panel" });
-  }, [user, loading, navigate]);
+  // New-department mini form
+  const [showNew, setShowNew] = useState(false);
+  const [newLabel, setNewLabel] = useState("");
+  const [newSections, setNewSections] = useState<Set<AdminSection>>(new Set(["overview"]));
+  const [creating, setCreating] = useState(false);
+
+  const loadDepartments = async () => {
+    const { data } = await supabase
+      .from("custom_departments")
+      .select("key,label,sections")
+      .order("created_at", { ascending: true });
+    const opts: DeptOption[] = (data ?? []).map((d) => ({
+      key: d.key,
+      label: d.label,
+      sections: (d.sections ?? []) as AdminSection[],
+      custom: !BUILTIN_ICONS[d.key],
+    }));
+    setOptions(opts);
+  };
+
+  useEffect(() => { loadDepartments(); }, []);
+  useEffect(() => { if (!loading && user) navigate({ to: "/panel" }); }, [user, loading, navigate]);
+
+  const createDepartment = async () => {
+    if (newLabel.trim().length < 2) return toast.error("Görev adı en az 2 karakter olmalı");
+    if (newSections.size === 0) return toast.error("En az bir yetki alanı seçin");
+    const key = slugify(newLabel);
+    if (!key) return toast.error("Geçerli bir görev adı girin");
+    setCreating(true);
+    const { error } = await supabase.from("custom_departments").insert({
+      key,
+      label: newLabel.trim(),
+      sections: Array.from(newSections),
+    });
+    setCreating(false);
+    if (error) return toast.error(error.message);
+    toast.success(`'${newLabel}' görev tanımı eklendi`);
+    setNewLabel("");
+    setNewSections(new Set(["overview"]));
+    setShowNew(false);
+    await loadDepartments();
+    setDepartmentKey(key);
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = schema.safeParse({ fullName, email, phone, password, department });
+    const parsed = schema.safeParse({ fullName, email, phone, password, department: departmentKey });
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]?.message ?? "Lütfen bir departman seçin");
       return;
@@ -74,7 +131,7 @@ function AdminRegisterPage() {
     else toast.success("Admin hesabı oluşturuldu!");
   };
 
-  const selectedScope = department ? departmentScopes[department] : null;
+  const selected = options.find((o) => o.key === departmentKey);
 
   return (
     <div className="container mx-auto flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 py-12">
@@ -91,15 +148,18 @@ function AdminRegisterPage() {
             <div className="space-y-3">
               <Label className="text-sm font-semibold">Departman / Ünvan</Label>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {departments.map((d) => {
-                  const Icon = d.icon;
-                  const active = department === d.v;
-                  const scope = departmentScopes[d.v];
+                {options.map((d) => {
+                  const meta = BUILTIN_ICONS[d.key] ?? { icon: Sparkles, color: "text-violet-600" };
+                  const Icon = meta.icon;
+                  const active = departmentKey === d.key;
+                  const scope = departmentScopes[d.key];
+                  const sectionLabels = scope?.items ?? d.sections.map((s) => SECTION_LABELS[s]);
+                  const title = scope?.title ?? (d.custom ? "Özel görev tanımı" : "Yetki alanı");
                   return (
                     <button
                       type="button"
-                      key={d.v}
-                      onClick={() => setDepartment(d.v)}
+                      key={d.key}
+                      onClick={() => setDepartmentKey(d.key)}
                       className={`group flex h-full flex-col gap-2 rounded-xl border-2 p-4 text-left transition ${
                         active
                           ? "border-primary bg-primary/5 shadow-brand"
@@ -107,15 +167,15 @@ function AdminRegisterPage() {
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <div className={`flex h-9 w-9 items-center justify-center rounded-lg bg-background ${d.color}`}>
+                        <div className={`flex h-9 w-9 items-center justify-center rounded-lg bg-background ${meta.color}`}>
                           <Icon className="h-5 w-5" />
                         </div>
                         {active && <Check className="h-4 w-4 text-primary" />}
                       </div>
-                      <div className="text-base font-semibold">{d.l}</div>
-                      <div className="text-xs font-medium text-muted-foreground">{scope.title}</div>
+                      <div className="text-base font-semibold">{d.label}</div>
+                      <div className="text-xs font-medium text-muted-foreground">{title}</div>
                       <ul className="mt-1 space-y-1">
-                        {scope.items.map((it) => (
+                        {sectionLabels.map((it) => (
                           <li key={it} className="flex items-start gap-1.5 text-xs text-muted-foreground">
                             <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-current" />
                             <span>{it}</span>
@@ -125,10 +185,71 @@ function AdminRegisterPage() {
                     </button>
                   );
                 })}
+
+                {/* New role definition card */}
+                <button
+                  type="button"
+                  onClick={() => setShowNew((v) => !v)}
+                  className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-primary/40 bg-primary/[0.03] p-4 text-center transition hover:border-primary hover:bg-primary/10"
+                >
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <Plus className="h-5 w-5" />
+                  </div>
+                  <div className="text-base font-semibold">Yeni Görev Tanımı</div>
+                  <div className="text-xs text-muted-foreground">Listede olmayan bir görev ekleyin</div>
+                </button>
               </div>
-              {selectedScope && (
+
+              {showNew && (
+                <div className="rounded-xl border border-primary/30 bg-card p-4 space-y-3">
+                  <div className="flex items-center gap-2 text-sm font-semibold">
+                    <Sparkles className="h-4 w-4 text-primary" /> Yeni Görev Tanımı
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="new-label">Görev Adı</Label>
+                    <Input
+                      id="new-label"
+                      value={newLabel}
+                      onChange={(e) => setNewLabel(e.target.value)}
+                      placeholder="örn. Operasyon Müdürü"
+                      maxLength={60}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label className="text-xs">Erişebileceği Bölümler</Label>
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                      {ALL_SECTIONS.map((s) => (
+                        <label key={s} className="flex items-center gap-2 rounded-md border px-2 py-1.5 text-xs cursor-pointer hover:bg-muted/50">
+                          <Checkbox
+                            checked={newSections.has(s)}
+                            onCheckedChange={(v) => {
+                              setNewSections((prev) => {
+                                const next = new Set(prev);
+                                if (v) next.add(s); else next.delete(s);
+                                return next;
+                              });
+                            }}
+                          />
+                          {SECTION_LABELS[s]}
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button type="button" size="sm" onClick={createDepartment} disabled={creating}>
+                      {creating ? "Ekleniyor..." : "Görevi Ekle"}
+                    </Button>
+                    <Button type="button" size="sm" variant="ghost" onClick={() => setShowNew(false)}>
+                      Vazgeç
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {selected && (
                 <div className="rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-xs text-foreground">
-                  Seçilen yetki alanı: <span className="font-semibold">{selectedScope.title}</span>
+                  Seçilen yetki alanı: <span className="font-semibold">{selected.label}</span> ·{" "}
+                  {selected.sections.map((s) => SECTION_LABELS[s]).join(", ") || "—"}
                 </div>
               )}
             </div>
@@ -153,7 +274,7 @@ function AdminRegisterPage() {
             </div>
 
             <div className="flex flex-col gap-2 sm:flex-row">
-              <Button type="submit" variant="hero" className="flex-1" disabled={busy || !department}>
+              <Button type="submit" variant="hero" className="flex-1" disabled={busy || !departmentKey}>
                 {busy ? "Oluşturuluyor..." : "Admin Hesabı Oluştur"}
               </Button>
               <Button type="button" variant="ghost" asChild>

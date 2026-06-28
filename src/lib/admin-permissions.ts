@@ -9,9 +9,12 @@ export type AdminSection =
   | "audit"
   | "livemap";
 
-// Müdür: full access. Yazılım: full technical access. Muhasebe: only finance (invoices + ledger).
-// Pazarlama & Satış: people-facing (customers + carriers + overview), no audit log, no finance edits.
-export const departmentPermissions: Record<AdminDepartment, AdminSection[]> = {
+export const ALL_SECTIONS: AdminSection[] = [
+  "overview", "carriers", "customers", "invoices", "ledger", "audit", "livemap",
+];
+
+// Built-in fallback when DB-backed custom_departments is not yet loaded.
+export const departmentPermissions: Record<string, AdminSection[]> = {
   mudur: ["overview", "carriers", "customers", "invoices", "ledger", "audit", "livemap"],
   yazilim: ["overview", "carriers", "customers", "invoices", "ledger", "audit", "livemap"],
   muhasebe: ["invoices", "ledger"],
@@ -19,12 +22,24 @@ export const departmentPermissions: Record<AdminDepartment, AdminSection[]> = {
   satis: ["overview", "customers", "carriers", "livemap"],
 };
 
-export function canAccess(dept: AdminDepartment | null, section: AdminSection): boolean {
-  if (!dept) return true; // legacy admins without department: full access
-  return departmentPermissions[dept]?.includes(section) ?? false;
+export function getDepartmentSections(
+  dept: AdminDepartment | null,
+  custom?: Map<string, AdminSection[]> | null,
+): AdminSection[] {
+  if (!dept) return ALL_SECTIONS;
+  return custom?.get(dept) ?? departmentPermissions[dept] ?? [];
 }
 
-export const departmentLabels: Record<AdminDepartment, string> = {
+export function canAccess(
+  dept: AdminDepartment | null,
+  section: AdminSection,
+  custom?: Map<string, AdminSection[]> | null,
+): boolean {
+  if (!dept) return true; // legacy admins without department: full access
+  return getDepartmentSections(dept, custom).includes(section);
+}
+
+export const departmentLabels: Record<string, string> = {
   mudur: "Müdür",
   muhasebe: "Muhasebe",
   yazilim: "Yazılım",
@@ -32,7 +47,7 @@ export const departmentLabels: Record<AdminDepartment, string> = {
   satis: "Satış",
 };
 
-export const departmentScopes: Record<AdminDepartment, { title: string; items: string[] }> = {
+export const departmentScopes: Record<string, { title: string; items: string[] }> = {
   mudur: {
     title: "Tüm yetkiler",
     items: ["Genel bakış", "Taşıyıcılar", "Müşteriler", "Faturalar", "Admin kasa", "Denetim logu"],
@@ -53,4 +68,14 @@ export const departmentScopes: Record<AdminDepartment, { title: string; items: s
     title: "Satış operasyonu",
     items: ["Genel bakış", "Müşteriler", "Taşıyıcılar", "Finansa erişimi yok"],
   },
+};
+
+export const SECTION_LABELS: Record<AdminSection, string> = {
+  overview: "Genel Bakış",
+  carriers: "Taşıyıcılar",
+  customers: "Müşteriler",
+  invoices: "Faturalar",
+  ledger: "Admin Kasa",
+  audit: "Denetim Logu",
+  livemap: "Canlı Harita",
 };

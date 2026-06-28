@@ -68,13 +68,6 @@ function AuthPage() {
             <Mail className="h-4 w-4" /> Google ile devam et
           </Button>
 
-          {tab === "register" && (
-            <Button variant="secondary" className="mt-3 w-full" asChild>
-              <Link to="/auth/admin">
-                <ShieldIcon className="h-4 w-4" /> Admin olarak kayıt ol
-              </Link>
-            </Button>
-          )}
         </CardContent>
       </Card>
     </div>
@@ -151,6 +144,16 @@ function RegisterForm() {
 
   return (
     <form onSubmit={submit} className="mt-6 space-y-4">
+      <Button type="button" variant="hero" className="h-14 w-full text-base shadow-brand" asChild>
+        <Link to="/auth/admin">
+          <ShieldIcon className="h-5 w-5" /> Admin olarak kayıt ol
+        </Link>
+      </Button>
+      <div className="flex items-center gap-3 text-xs text-muted-foreground">
+        <div className="h-px flex-1 bg-border" />
+        <span>ya da bir taraf seçin</span>
+        <div className="h-px flex-1 bg-border" />
+      </div>
       <div className="space-y-2">
         <Label>Rol Seçin</Label>
         <RadioGroup value={role} onValueChange={(v) => setRole(v as "musteri" | "tasiyici")} className="grid grid-cols-2 gap-2">
@@ -166,6 +169,7 @@ function RegisterForm() {
           </label>
         </RadioGroup>
       </div>
+
       <div className="space-y-2">
         <Label htmlFor="reg-name">Ad Soyad</Label>
         <Input id="reg-name" required value={fullName} onChange={(e) => setFullName(e.target.value)} maxLength={100} />

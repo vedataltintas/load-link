@@ -189,6 +189,10 @@ function Negotiation() {
         </CardHeader>
       </Card>
 
+      <StatusTimeline status={load.status} offerCount={sortedActive.length} acceptedAt={offers.find((o) => o.status === "accepted")?.updated_at ?? null} />
+
+
+
       {isCarrier && (
         <Card className={`shadow-card border-2 ${myRank === 1 ? "border-success/60" : "border-primary/30"}`}>
           <CardHeader>
@@ -327,3 +331,52 @@ function Stat({ label, value, hint, highlight }: { label: string; value: string;
     </div>
   );
 }
+
+function StatusTimeline({ status, offerCount, acceptedAt }: { status: string; offerCount: number; acceptedAt: string | null }) {
+  const steps = [
+    { key: "open", label: "İlan Açıldı" },
+    { key: "tender", label: offerCount >= 2 ? `İhale (${offerCount} teklif)` : offerCount === 1 ? "1 Teklif Alındı" : "Teklif Bekleniyor" },
+    { key: "assigned", label: "Taşıyıcı Atandı" },
+    { key: "in_transit", label: "Yolda" },
+    { key: "completed", label: "Tamamlandı" },
+  ];
+  const order = ["open", "assigned", "in_transit", "completed"];
+  const currentIdx = Math.max(0, order.indexOf(status));
+  const isAt = (key: string) => {
+    if (key === "open") return true;
+    if (key === "tender") return offerCount > 0 || currentIdx >= 1;
+    return order.indexOf(key) <= currentIdx;
+  };
+  return (
+    <Card className="shadow-card">
+      <CardContent className="p-4">
+        <div className="flex items-center justify-between gap-1 overflow-x-auto">
+          {steps.map((s, i) => {
+            const done = isAt(s.key);
+            const isCurrent =
+              (s.key === "tender" && status === "open" && offerCount > 0) ||
+              (s.key === status) ||
+              (s.key === "open" && status === "open" && offerCount === 0);
+            return (
+              <div key={s.key} className="flex flex-1 items-center gap-1 min-w-fit">
+                <div className="flex flex-col items-center gap-1">
+                  <div className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${done ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"} ${isCurrent ? "ring-2 ring-primary/40 animate-pulse" : ""}`}>
+                    {done ? "✓" : i + 1}
+                  </div>
+                  <div className={`whitespace-nowrap text-[10px] ${done ? "font-semibold text-foreground" : "text-muted-foreground"}`}>{s.label}</div>
+                  {s.key === "assigned" && acceptedAt && (
+                    <div className="text-[9px] text-muted-foreground">{new Date(acceptedAt).toLocaleString("tr-TR")}</div>
+                  )}
+                </div>
+                {i < steps.length - 1 && (
+                  <div className={`mx-1 h-0.5 flex-1 min-w-[18px] ${isAt(steps[i + 1].key) ? "bg-primary" : "bg-muted"}`} />
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+

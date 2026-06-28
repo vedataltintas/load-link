@@ -13,6 +13,8 @@ export const Route = createFileRoute("/_authenticated/admin")({
 function AdminLayout() {
   const { user, department } = useAuth();
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const [customMap, setCustomMap] = useState<Map<string, AdminSection[]>>(new Map());
+  const [customLabels, setCustomLabels] = useState<Record<string, string>>({});
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
@@ -21,6 +23,22 @@ function AdminLayout() {
       .rpc("has_role", { _user_id: user.id, _role: "admin" })
       .then(({ data }) => setIsAdmin(!!data));
   }, [user]);
+
+  useEffect(() => {
+    supabase
+      .from("custom_departments")
+      .select("key,label,sections")
+      .then(({ data }) => {
+        const m = new Map<string, AdminSection[]>();
+        const labels: Record<string, string> = {};
+        (data ?? []).forEach((d) => {
+          m.set(d.key, (d.sections ?? []) as AdminSection[]);
+          labels[d.key] = d.label;
+        });
+        setCustomMap(m);
+        setCustomLabels(labels);
+      });
+  }, []);
 
   if (isAdmin === null) return <div className="container mx-auto p-8 text-muted-foreground">Yükleniyor...</div>;
   if (!isAdmin)
@@ -42,11 +60,14 @@ function AdminLayout() {
     { to: "/admin/denetim", label: "Denetim Logu", icon: History, section: "audit" },
   ];
 
+  const deptLabel = department
+    ? departmentLabels[department] ?? customLabels[department] ?? department
+    : null;
+
   // Per-route department gating
   const currentItem = items.find((it) => (it.exact ? pathname === it.to : pathname.startsWith(it.to)));
-  if (currentItem && !canAccess(department, currentItem.section)) {
-    // Redirect muhasebe (and others without overview) to their first allowed section
-    const firstAllowed = items.find((it) => canAccess(department, it.section));
+  if (currentItem && !canAccess(department, currentItem.section, customMap)) {
+    const firstAllowed = items.find((it) => canAccess(department, it.section, customMap));
     if (firstAllowed && firstAllowed.to !== pathname) {
       return <Navigate to={firstAllowed.to} />;
     }
@@ -64,14 +85,14 @@ function AdminLayout() {
       <aside className="space-y-1">
         <div className="mb-3 px-2">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Admin Paneli</h2>
-          {department && (
+          {deptLabel && (
             <p className="mt-1 text-xs text-muted-foreground">
-              Departman: <span className="font-semibold text-foreground">{departmentLabels[department]}</span>
+              Departman: <span className="font-semibold text-foreground">{deptLabel}</span>
             </p>
           )}
         </div>
         {items.map((it) => {
-          const allowed = canAccess(department, it.section);
+          const allowed = canAccess(department, it.section, customMap);
           const active = it.exact ? pathname === it.to : pathname.startsWith(it.to);
           if (!allowed) {
             return (
