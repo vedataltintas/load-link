@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
-import { Shield, Briefcase, Calculator, Code2, Megaphone, TrendingUp, ArrowLeft, Check, Plus, Sparkles } from "lucide-react";
+import { Shield, Briefcase, Calculator, Code2, Megaphone, TrendingUp, ArrowLeft, Check, Sparkles } from "lucide-react";
 import { ALL_SECTIONS, SECTION_LABELS, departmentScopes, type AdminSection } from "@/lib/admin-permissions";
 
 export const Route = createFileRoute("/auth/admin")({
