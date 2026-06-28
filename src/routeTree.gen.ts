@@ -31,6 +31,7 @@ import { Route as AuthenticatedAdminMusterilerRouteImport } from './routes/_auth
 import { Route as AuthenticatedAdminKasaRouteImport } from './routes/_authenticated/admin/kasa'
 import { Route as AuthenticatedAdminFaturalarRouteImport } from './routes/_authenticated/admin/faturalar'
 import { Route as AuthenticatedAdminDenetimRouteImport } from './routes/_authenticated/admin/denetim'
+import { Route as AuthenticatedAdminCanliHaritaRouteImport } from './routes/_authenticated/admin/canli-harita'
 import { Route as AuthenticatedAdminTasiyicilarIdRouteImport } from './routes/_authenticated/admin/tasiyicilar.$id'
 
 const AuthRoute = AuthRouteImport.update({
@@ -148,6 +149,12 @@ const AuthenticatedAdminDenetimRoute =
     path: '/denetim',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const AuthenticatedAdminCanliHaritaRoute =
+  AuthenticatedAdminCanliHaritaRouteImport.update({
+    id: '/canli-harita',
+    path: '/canli-harita',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedAdminTasiyicilarIdRoute =
   AuthenticatedAdminTasiyicilarIdRouteImport.update({
     id: '/$id',
@@ -168,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/tekliflerim': typeof AuthenticatedTekliflerimRoute
   '/yeni-ilan': typeof AuthenticatedYeniIlanRoute
   '/auth/admin': typeof AuthAdminRoute
+  '/admin/canli-harita': typeof AuthenticatedAdminCanliHaritaRoute
   '/admin/denetim': typeof AuthenticatedAdminDenetimRoute
   '/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
   '/admin/kasa': typeof AuthenticatedAdminKasaRoute
@@ -191,6 +199,7 @@ export interface FileRoutesByTo {
   '/tekliflerim': typeof AuthenticatedTekliflerimRoute
   '/yeni-ilan': typeof AuthenticatedYeniIlanRoute
   '/auth/admin': typeof AuthAdminRoute
+  '/admin/canli-harita': typeof AuthenticatedAdminCanliHaritaRoute
   '/admin/denetim': typeof AuthenticatedAdminDenetimRoute
   '/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
   '/admin/kasa': typeof AuthenticatedAdminKasaRoute
@@ -217,6 +226,7 @@ export interface FileRoutesById {
   '/_authenticated/tekliflerim': typeof AuthenticatedTekliflerimRoute
   '/_authenticated/yeni-ilan': typeof AuthenticatedYeniIlanRoute
   '/auth/admin': typeof AuthAdminRoute
+  '/_authenticated/admin/canli-harita': typeof AuthenticatedAdminCanliHaritaRoute
   '/_authenticated/admin/denetim': typeof AuthenticatedAdminDenetimRoute
   '/_authenticated/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
   '/_authenticated/admin/kasa': typeof AuthenticatedAdminKasaRoute
@@ -243,6 +253,7 @@ export interface FileRouteTypes {
     | '/tekliflerim'
     | '/yeni-ilan'
     | '/auth/admin'
+    | '/admin/canli-harita'
     | '/admin/denetim'
     | '/admin/faturalar'
     | '/admin/kasa'
@@ -266,6 +277,7 @@ export interface FileRouteTypes {
     | '/tekliflerim'
     | '/yeni-ilan'
     | '/auth/admin'
+    | '/admin/canli-harita'
     | '/admin/denetim'
     | '/admin/faturalar'
     | '/admin/kasa'
@@ -291,6 +303,7 @@ export interface FileRouteTypes {
     | '/_authenticated/tekliflerim'
     | '/_authenticated/yeni-ilan'
     | '/auth/admin'
+    | '/_authenticated/admin/canli-harita'
     | '/_authenticated/admin/denetim'
     | '/_authenticated/admin/faturalar'
     | '/_authenticated/admin/kasa'
@@ -465,6 +478,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminDenetimRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/canli-harita': {
+      id: '/_authenticated/admin/canli-harita'
+      path: '/canli-harita'
+      fullPath: '/admin/canli-harita'
+      preLoaderRoute: typeof AuthenticatedAdminCanliHaritaRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/tasiyicilar/$id': {
       id: '/_authenticated/admin/tasiyicilar/$id'
       path: '/$id'
@@ -490,6 +510,7 @@ const AuthenticatedAdminTasiyicilarRouteWithChildren =
   )
 
 interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminCanliHaritaRoute: typeof AuthenticatedAdminCanliHaritaRoute
   AuthenticatedAdminDenetimRoute: typeof AuthenticatedAdminDenetimRoute
   AuthenticatedAdminFaturalarRoute: typeof AuthenticatedAdminFaturalarRoute
   AuthenticatedAdminKasaRoute: typeof AuthenticatedAdminKasaRoute
@@ -500,6 +521,7 @@ interface AuthenticatedAdminRouteRouteChildren {
 
 const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
   {
+    AuthenticatedAdminCanliHaritaRoute: AuthenticatedAdminCanliHaritaRoute,
     AuthenticatedAdminDenetimRoute: AuthenticatedAdminDenetimRoute,
     AuthenticatedAdminFaturalarRoute: AuthenticatedAdminFaturalarRoute,
     AuthenticatedAdminKasaRoute: AuthenticatedAdminKasaRoute,
