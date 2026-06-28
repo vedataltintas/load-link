@@ -4,6 +4,8 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { useAuth } from "@/hooks/useAuth";
+import { useServerFn } from "@tanstack/react-start";
+import { requestAdminSignupCode, verifyAdminSignupCode } from "@/lib/admin-signup.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,7 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { toast } from "sonner";
-import { Truck, Package, Mail, Shield as ShieldIcon } from "lucide-react";
+import { Truck, Package, Mail, Shield as ShieldIcon, KeyRound, CheckCircle2 } from "lucide-react";
 
 const authSearchSchema = z.object({
   mode: z.enum(["login", "register"]).optional(),
@@ -105,15 +107,12 @@ function LoginForm() {
   );
 }
 
-const ADMIN_DEPARTMENTS = ["Genel Müdür", "Müdür", "Muhasebe", "Yazılım", "Eleman"] as const;
-
 const registerSchema = z.object({
   fullName: z.string().trim().min(2, "Ad soyad en az 2 karakter").max(100),
   email: z.string().trim().email("Geçersiz e-posta").max(255),
   phone: z.string().trim().max(20).optional(),
   password: z.string().min(6, "Şifre en az 6 karakter").max(72),
   role: z.enum(["musteri", "tasiyici", "admin"]),
-  department: z.string().optional(),
 });
 
 function RegisterForm() {
@@ -123,17 +122,75 @@ function RegisterForm() {
   const [password, setPassword] = useState("");
   const [role, setRole] = useState<"musteri" | "tasiyici">("musteri");
   const [isAdmin, setIsAdmin] = useState(false);
-  const [department, setDepartment] = useState<string>(ADMIN_DEPARTMENTS[0]);
   const [busy, setBusy] = useState(false);
+
+  // Admin approval flow
+  const [codeRequested, setCodeRequested] = useState(false);
+  const [code, setCode] = useState("");
+  const [codeVerified, setCodeVerified] = useState(false);
+  const [codeBusy, setCodeBusy] = useState(false);
+
+  const requestCode = useServerFn(requestAdminSignupCode);
+  const verifyCode = useServerFn(verifyAdminSignupCode);
+
+  const handleToggleAdmin = () => {
+    setIsAdmin((v) => {
+      const next = !v;
+      if (!next) {
+        setCodeRequested(false);
+        setCode("");
+        setCodeVerified(false);
+      }
+      return next;
+    });
+  };
+
+  const handleRequestCode = async () => {
+    if (!z.string().email().safeParse(email).success) {
+      toast.error("Önce geçerli bir e-posta girin");
+      return;
+    }
+    setCodeBusy(true);
+    try {
+      await requestCode({ data: { email } });
+      setCodeRequested(true);
+      toast.success("Onay kodu müdüre gönderildi. Kodu müdürünüzden alın.");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Kod gönderilemedi");
+    } finally {
+      setCodeBusy(false);
+    }
+  };
+
+  const handleVerifyCode = async () => {
+    if (!/^\d{6}$/.test(code)) {
+      toast.error("Kod 6 rakam olmalı");
+      return;
+    }
+    setCodeBusy(true);
+    try {
+      const res = await verifyCode({ data: { email, code } });
+      if (res.ok) {
+        setCodeVerified(true);
+        toast.success("Kod doğrulandı. Şimdi hesabınızı oluşturabilirsiniz.");
+      } else {
+        toast.error(res.reason === "expired" ? "Kodun süresi doldu" : "Kod hatalı");
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Doğrulama başarısız");
+    } finally {
+      setCodeBusy(false);
+    }
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const finalRole = isAdmin ? "admin" : role;
-    const parsed = registerSchema.safeParse({
-      fullName, email, phone, password,
-      role: finalRole,
-      department: isAdmin ? department : undefined,
-    });
+    if (isAdmin && !codeVerified) {
+      toast.error("Önce müdür onay kodunu doğrulayın");
+      return;
+    }
+    const parsed = registerSchema.safeParse({ fullName, email, phone, password, role: finalRole });
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]?.message ?? "Form geçersiz");
       return;
@@ -148,7 +205,7 @@ function RegisterForm() {
           full_name: fullName,
           phone,
           role: finalRole,
-          ...(isAdmin ? { department } : {}),
+          // Departman kasıtlı olarak boş — başka bir admin daha sonra atayacak.
         },
       },
     });
@@ -183,7 +240,15 @@ function RegisterForm() {
       </div>
       <div className="space-y-2">
         <Label htmlFor="reg-email">E-posta</Label>
-        <Input id="reg-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+        <Input id="reg-email" type="email" required value={email} onChange={(e) => {
+          setEmail(e.target.value);
+          // Reset admin verification if email changes
+          if (codeRequested || codeVerified) {
+            setCodeRequested(false);
+            setCode("");
+            setCodeVerified(false);
+          }
+        }} />
       </div>
       <div className="space-y-2">
         <Label htmlFor="reg-phone">Telefon (opsiyonel)</Label>
@@ -195,22 +260,54 @@ function RegisterForm() {
       </div>
 
       {isAdmin && (
-        <div className="space-y-2 rounded-lg border-2 border-primary/40 bg-primary/5 p-3">
-          <Label className="flex items-center gap-2">
-            <ShieldIcon className="h-4 w-4 text-primary" /> Admin Departmanı
-          </Label>
-          <RadioGroup value={department} onValueChange={setDepartment} className="grid grid-cols-2 gap-2">
-            {ADMIN_DEPARTMENTS.map((d) => (
-              <label key={d} className={`flex cursor-pointer items-center gap-2 rounded-lg border-2 p-2 text-sm transition ${department === d ? "border-primary bg-background" : "border-border bg-background/60"}`}>
-                <RadioGroupItem value={d} id={`d-${d}`} />
-                <span className="font-medium">{d}</span>
-              </label>
-            ))}
-          </RadioGroup>
+        <div className="space-y-3 rounded-lg border-2 border-primary/40 bg-primary/5 p-3">
+          <div className="flex items-center gap-2 text-sm font-semibold">
+            <ShieldIcon className="h-4 w-4 text-primary" />
+            Müdür Onayı
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Admin kaydı için müdürünüze 6 haneli bir onay kodu gönderilir.
+            Görev tanımınızı kayıt sonrası başka bir admin atayacaktır.
+          </p>
+
+          {!codeRequested ? (
+            <Button type="button" variant="secondary" size="sm" className="w-full" onClick={handleRequestCode} disabled={codeBusy}>
+              <Mail className="h-4 w-4" />
+              {codeBusy ? "Gönderiliyor..." : "Müdüre onay kodu gönder"}
+            </Button>
+          ) : codeVerified ? (
+            <div className="flex items-center gap-2 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700">
+              <CheckCircle2 className="h-4 w-4" />
+              Kod doğrulandı. Hesabınızı oluşturabilirsiniz.
+            </div>
+          ) : (
+            <div className="space-y-2">
+              <Label htmlFor="reg-code" className="text-xs">6 Haneli Onay Kodu</Label>
+              <div className="flex gap-2">
+                <Input
+                  id="reg-code"
+                  inputMode="numeric"
+                  pattern="\d{6}"
+                  maxLength={6}
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                  placeholder="••••••"
+                  className="tracking-[0.5em] text-center font-mono"
+                />
+                <Button type="button" size="sm" variant="hero" onClick={handleVerifyCode} disabled={codeBusy || code.length !== 6}>
+                  <KeyRound className="h-4 w-4" />
+                  Doğrula
+                </Button>
+              </div>
+              <button type="button" onClick={handleRequestCode} disabled={codeBusy} className="text-xs text-primary underline-offset-2 hover:underline disabled:opacity-50">
+                Kodu tekrar gönder
+              </button>
+            </div>
+          )}
         </div>
       )}
 
-      <Button type="submit" variant="hero" className="w-full" disabled={busy}>
+      <Button type="submit" variant="hero" className="w-full" disabled={busy || (isAdmin && !codeVerified)}>
         {busy ? "Oluşturuluyor..." : "Hesap Oluştur"}
       </Button>
 
@@ -219,7 +316,7 @@ function RegisterForm() {
         variant={isAdmin ? "secondary" : "outline"}
         size="sm"
         className="w-full"
-        onClick={() => setIsAdmin((v) => !v)}
+        onClick={handleToggleAdmin}
       >
         <ShieldIcon className="h-4 w-4" />
         {isAdmin ? "Admin kaydını iptal et" : "Admin olarak kayıt ol"}
@@ -227,4 +324,3 @@ function RegisterForm() {
     </form>
   );
 }
-
