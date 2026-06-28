@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Session, User } from "@supabase/supabase-js";
 
 export type AppRole = "musteri" | "tasiyici" | "admin";
-export type AdminDepartment = "mudur" | "muhasebe" | "yazilim" | "pazarlama" | "satis";
+export type AdminDepartment = string; // built-in: mudur|muhasebe|yazilim|pazarlama|satis + custom slugs from custom_departments
 
 interface AuthContextValue {
   user: User | null;
