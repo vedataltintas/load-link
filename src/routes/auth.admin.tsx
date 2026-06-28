@@ -7,10 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 import { Shield, Briefcase, Calculator, Code2, Megaphone, TrendingUp, ArrowLeft, Check, Sparkles } from "lucide-react";
-import { ALL_SECTIONS, SECTION_LABELS, departmentScopes, type AdminSection } from "@/lib/admin-permissions";
+import { SECTION_LABELS, departmentScopes, type AdminSection } from "@/lib/admin-permissions";
 
 export const Route = createFileRoute("/auth/admin")({
   head: () => ({
@@ -44,16 +43,6 @@ const schema = z.object({
   password: z.string().min(6).max(72),
   department: z.string().min(1),
 });
-
-function slugify(s: string) {
-  return s
-    .toLocaleLowerCase("tr")
-    .replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i")
-    .replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u")
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "")
-    .slice(0, 40);
-}
 
 function AdminRegisterPage() {
   const navigate = useNavigate();
