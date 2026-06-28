@@ -6,16 +6,17 @@ export type AdminSection =
   | "customers"
   | "invoices"
   | "ledger"
-  | "audit";
+  | "audit"
+  | "livemap";
 
 // Müdür: full access. Yazılım: full technical access. Muhasebe: only finance (invoices + ledger).
 // Pazarlama & Satış: people-facing (customers + carriers + overview), no audit log, no finance edits.
 export const departmentPermissions: Record<AdminDepartment, AdminSection[]> = {
-  mudur: ["overview", "carriers", "customers", "invoices", "ledger", "audit"],
-  yazilim: ["overview", "carriers", "customers", "invoices", "ledger", "audit"],
+  mudur: ["overview", "carriers", "customers", "invoices", "ledger", "audit", "livemap"],
+  yazilim: ["overview", "carriers", "customers", "invoices", "ledger", "audit", "livemap"],
   muhasebe: ["invoices", "ledger"],
-  pazarlama: ["overview", "customers", "carriers"],
-  satis: ["overview", "customers", "carriers"],
+  pazarlama: ["overview", "customers", "carriers", "livemap"],
+  satis: ["overview", "customers", "carriers", "livemap"],
 };
 
 export function canAccess(dept: AdminDepartment | null, section: AdminSection): boolean {

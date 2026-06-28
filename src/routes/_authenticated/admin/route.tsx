@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, useRouterState, Navigate } from "@tansta
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { LayoutDashboard, Users, Truck, Receipt, Wallet, ShieldAlert, History, Lock } from "lucide-react";
+import { LayoutDashboard, Users, Truck, Receipt, Wallet, ShieldAlert, History, Lock, Radio } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { canAccess, departmentLabels, type AdminSection } from "@/lib/admin-permissions";
 
@@ -34,6 +34,7 @@ function AdminLayout() {
 
   const items: { to: string; label: string; icon: typeof LayoutDashboard; section: AdminSection; exact?: boolean }[] = [
     { to: "/admin", label: "Genel Bakış", icon: LayoutDashboard, section: "overview", exact: true },
+    { to: "/admin/canli-harita", label: "Canlı Harita", icon: Radio, section: "livemap" },
     { to: "/admin/tasiyicilar", label: "Taşıyıcılar", icon: Truck, section: "carriers" },
     { to: "/admin/musteriler", label: "Müşteriler", icon: Users, section: "customers" },
     { to: "/admin/faturalar", label: "Faturalar", icon: Receipt, section: "invoices" },
