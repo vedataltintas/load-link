@@ -84,26 +84,6 @@ function AdminRegisterPage() {
   useEffect(() => { loadDepartments(); }, []);
   useEffect(() => { if (!loading && user) navigate({ to: "/panel" }); }, [user, loading, navigate]);
 
-  const createDepartment = async () => {
-    if (newLabel.trim().length < 2) return toast.error("Görev adı en az 2 karakter olmalı");
-    if (newSections.size === 0) return toast.error("En az bir yetki alanı seçin");
-    const key = slugify(newLabel);
-    if (!key) return toast.error("Geçerli bir görev adı girin");
-    setCreating(true);
-    const { error } = await supabase.from("custom_departments").insert({
-      key,
-      label: newLabel.trim(),
-      sections: Array.from(newSections),
-    });
-    setCreating(false);
-    if (error) return toast.error(error.message);
-    toast.success(`'${newLabel}' görev tanımı eklendi`);
-    setNewLabel("");
-    setNewSections(new Set(["overview"]));
-    setShowNew(false);
-    await loadDepartments();
-    setDepartmentKey(key);
-  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
