@@ -84,9 +84,9 @@
   --brand: oklch(0.62 0.2 258);              /* #3B82F6 */
   --brand-foreground: oklch(0.985 0.005 240);
   --brand-deep: oklch(0.26 0.08 258);        /* #0B1F3A */
-  --ai: oklch(0.8 0.18 145);                 /* açık yeşil (dark) */
-
   --ai: oklch(0.75 0.18 145);                /* açık yeşil */
+
+
 
 
   --border: oklch(0.9 0.015 245);
