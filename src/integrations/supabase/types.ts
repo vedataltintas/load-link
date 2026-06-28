@@ -111,6 +111,33 @@ export type Database = {
           },
         ]
       }
+      custom_departments: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          key: string
+          label: string
+          sections: string[]
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          key: string
+          label: string
+          sections?: string[]
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          key?: string
+          label?: string
+          sections?: string[]
+          updated_at?: string
+        }
+        Relationships: []
+      }
       drivers: {
         Row: {
           carrier_id: string
