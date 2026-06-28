@@ -542,6 +542,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      carrier_has_offer_on_request: {
+        Args: { _carrier_id: string; _request_id: string }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
