@@ -1,10 +1,12 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Truck, Package, MapPin, LogOut, LayoutGrid, PlusCircle, FileBox, Inbox, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/Logo";
 import { useAuth } from "@/hooks/useAuth";
 import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+
 
 export function Navbar() {
   const { user, role, fullName, signOut } = useAuth();
@@ -49,8 +51,9 @@ export function Navbar() {
           <div className="gradient-brand flex h-9 w-9 items-center justify-center rounded-lg shadow-brand">
             <Truck className="h-5 w-5 text-brand-foreground" />
           </div>
-          <span className="text-xl font-bold tracking-tight text-brand-deep">elogiai</span>
+          <Logo className="text-xl font-bold tracking-tight" />
         </Link>
+
 
         <nav className="hidden items-center gap-1 md:flex">
           {user && (
