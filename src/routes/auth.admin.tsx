@@ -7,10 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
-import { Shield, Briefcase, Calculator, Code2, Megaphone, TrendingUp, ArrowLeft, Check, Plus, Sparkles } from "lucide-react";
-import { ALL_SECTIONS, SECTION_LABELS, departmentScopes, type AdminSection } from "@/lib/admin-permissions";
+import { Shield, Briefcase, Calculator, Code2, Megaphone, TrendingUp, ArrowLeft, Check, Sparkles } from "lucide-react";
+import { SECTION_LABELS, departmentScopes, type AdminSection } from "@/lib/admin-permissions";
 
 export const Route = createFileRoute("/auth/admin")({
   head: () => ({
@@ -45,16 +44,6 @@ const schema = z.object({
   department: z.string().min(1),
 });
 
-function slugify(s: string) {
-  return s
-    .toLocaleLowerCase("tr")
-    .replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i")
-    .replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u")
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "")
-    .slice(0, 40);
-}
-
 function AdminRegisterPage() {
   const navigate = useNavigate();
   const { user, loading } = useAuth();
@@ -66,11 +55,6 @@ function AdminRegisterPage() {
   const [options, setOptions] = useState<DeptOption[]>([]);
   const [busy, setBusy] = useState(false);
 
-  // New-department mini form
-  const [showNew, setShowNew] = useState(false);
-  const [newLabel, setNewLabel] = useState("");
-  const [newSections, setNewSections] = useState<Set<AdminSection>>(new Set(["overview"]));
-  const [creating, setCreating] = useState(false);
 
   const loadDepartments = async () => {
     const { data } = await supabase
@@ -89,26 +73,6 @@ function AdminRegisterPage() {
   useEffect(() => { loadDepartments(); }, []);
   useEffect(() => { if (!loading && user) navigate({ to: "/panel" }); }, [user, loading, navigate]);
 
-  const createDepartment = async () => {
-    if (newLabel.trim().length < 2) return toast.error("Görev adı en az 2 karakter olmalı");
-    if (newSections.size === 0) return toast.error("En az bir yetki alanı seçin");
-    const key = slugify(newLabel);
-    if (!key) return toast.error("Geçerli bir görev adı girin");
-    setCreating(true);
-    const { error } = await supabase.from("custom_departments").insert({
-      key,
-      label: newLabel.trim(),
-      sections: Array.from(newSections),
-    });
-    setCreating(false);
-    if (error) return toast.error(error.message);
-    toast.success(`'${newLabel}' görev tanımı eklendi`);
-    setNewLabel("");
-    setNewSections(new Set(["overview"]));
-    setShowNew(false);
-    await loadDepartments();
-    setDepartmentKey(key);
-  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -185,66 +149,7 @@ function AdminRegisterPage() {
                     </button>
                   );
                 })}
-
-                {/* New role definition card */}
-                <button
-                  type="button"
-                  onClick={() => setShowNew((v) => !v)}
-                  className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-primary/40 bg-primary/[0.03] p-4 text-center transition hover:border-primary hover:bg-primary/10"
-                >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Plus className="h-5 w-5" />
-                  </div>
-                  <div className="text-base font-semibold">Yeni Görev Tanımı</div>
-                  <div className="text-xs text-muted-foreground">Listede olmayan bir görev ekleyin</div>
-                </button>
               </div>
-
-              {showNew && (
-                <div className="rounded-xl border border-primary/30 bg-card p-4 space-y-3">
-                  <div className="flex items-center gap-2 text-sm font-semibold">
-                    <Sparkles className="h-4 w-4 text-primary" /> Yeni Görev Tanımı
-                  </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="new-label">Görev Adı</Label>
-                    <Input
-                      id="new-label"
-                      value={newLabel}
-                      onChange={(e) => setNewLabel(e.target.value)}
-                      placeholder="örn. Operasyon Müdürü"
-                      maxLength={60}
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label className="text-xs">Erişebileceği Bölümler</Label>
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                      {ALL_SECTIONS.map((s) => (
-                        <label key={s} className="flex items-center gap-2 rounded-md border px-2 py-1.5 text-xs cursor-pointer hover:bg-muted/50">
-                          <Checkbox
-                            checked={newSections.has(s)}
-                            onCheckedChange={(v) => {
-                              setNewSections((prev) => {
-                                const next = new Set(prev);
-                                if (v) next.add(s); else next.delete(s);
-                                return next;
-                              });
-                            }}
-                          />
-                          {SECTION_LABELS[s]}
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="flex gap-2">
-                    <Button type="button" size="sm" onClick={createDepartment} disabled={creating}>
-                      {creating ? "Ekleniyor..." : "Görevi Ekle"}
-                    </Button>
-                    <Button type="button" size="sm" variant="ghost" onClick={() => setShowNew(false)}>
-                      Vazgeç
-                    </Button>
-                  </div>
-                </div>
-              )}
 
               {selected && (
                 <div className="rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-xs text-foreground">
