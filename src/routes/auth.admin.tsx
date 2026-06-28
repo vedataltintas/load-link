@@ -160,7 +160,7 @@ function AdminRegisterPage() {
                     </button>
                   );
                 })}
-
+              </div>
 
               {selected && (
                 <div className="rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-xs text-foreground">
