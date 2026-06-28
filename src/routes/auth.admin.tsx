@@ -66,11 +66,6 @@ function AdminRegisterPage() {
   const [options, setOptions] = useState<DeptOption[]>([]);
   const [busy, setBusy] = useState(false);
 
-  // New-department mini form
-  const [showNew, setShowNew] = useState(false);
-  const [newLabel, setNewLabel] = useState("");
-  const [newSections, setNewSections] = useState<Set<AdminSection>>(new Set(["overview"]));
-  const [creating, setCreating] = useState(false);
 
   const loadDepartments = async () => {
     const { data } = await supabase
