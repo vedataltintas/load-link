@@ -161,65 +161,6 @@ function AdminRegisterPage() {
                   );
                 })}
 
-                {/* New role definition card */}
-                <button
-                  type="button"
-                  onClick={() => setShowNew((v) => !v)}
-                  className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-primary/40 bg-primary/[0.03] p-4 text-center transition hover:border-primary hover:bg-primary/10"
-                >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Plus className="h-5 w-5" />
-                  </div>
-                  <div className="text-base font-semibold">Yeni Görev Tanımı</div>
-                  <div className="text-xs text-muted-foreground">Listede olmayan bir görev ekleyin</div>
-                </button>
-              </div>
-
-              {showNew && (
-                <div className="rounded-xl border border-primary/30 bg-card p-4 space-y-3">
-                  <div className="flex items-center gap-2 text-sm font-semibold">
-                    <Sparkles className="h-4 w-4 text-primary" /> Yeni Görev Tanımı
-                  </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="new-label">Görev Adı</Label>
-                    <Input
-                      id="new-label"
-                      value={newLabel}
-                      onChange={(e) => setNewLabel(e.target.value)}
-                      placeholder="örn. Operasyon Müdürü"
-                      maxLength={60}
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <Label className="text-xs">Erişebileceği Bölümler</Label>
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                      {ALL_SECTIONS.map((s) => (
-                        <label key={s} className="flex items-center gap-2 rounded-md border px-2 py-1.5 text-xs cursor-pointer hover:bg-muted/50">
-                          <Checkbox
-                            checked={newSections.has(s)}
-                            onCheckedChange={(v) => {
-                              setNewSections((prev) => {
-                                const next = new Set(prev);
-                                if (v) next.add(s); else next.delete(s);
-                                return next;
-                              });
-                            }}
-                          />
-                          {SECTION_LABELS[s]}
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="flex gap-2">
-                    <Button type="button" size="sm" onClick={createDepartment} disabled={creating}>
-                      {creating ? "Ekleniyor..." : "Görevi Ekle"}
-                    </Button>
-                    <Button type="button" size="sm" variant="ghost" onClick={() => setShowNew(false)}>
-                      Vazgeç
-                    </Button>
-                  </div>
-                </div>
-              )}
 
               {selected && (
                 <div className="rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-xs text-foreground">
