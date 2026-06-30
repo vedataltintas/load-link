@@ -7,7 +7,7 @@ import { MapTracker } from "@/components/MapTracker";
 import { MapPin } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/takip/$id")({
-  head: () => ({ meta: [{ title: "Canlı Takip — elogiai" }] }),
+  head: () => ({ meta: [{ title: "Canlı Takip — ulax" }] }),
   component: Tracking,
 });
 

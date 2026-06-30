@@ -9,7 +9,7 @@ import { STATUS_LABEL, vehicleLabel } from "@/lib/constants";
 import { Package, ArrowRight, MapPin, PlusCircle } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/ilanlarim")({
-  head: () => ({ meta: [{ title: "İlanlarım — elogiai" }] }),
+  head: () => ({ meta: [{ title: "İlanlarım — ulax" }] }),
   component: MyLoads,
 });
 

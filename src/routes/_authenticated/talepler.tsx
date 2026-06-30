@@ -10,7 +10,7 @@ import { VEHICLE_TYPES, STATUS_LABEL, vehicleLabel } from "@/lib/constants";
 import { Package, MapPin, Weight, ArrowRight, Calendar, Gavel } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/talepler")({
-  head: () => ({ meta: [{ title: "Talepler — elogiai" }] }),
+  head: () => ({ meta: [{ title: "Talepler — ulax" }] }),
   component: Requests,
 });
 

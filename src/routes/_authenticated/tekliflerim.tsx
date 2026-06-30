@@ -9,7 +9,7 @@ import { OFFER_STATUS_LABEL } from "@/lib/constants";
 import { MessageSquare } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/tekliflerim")({
-  head: () => ({ meta: [{ title: "Tekliflerim — elogiai" }] }),
+  head: () => ({ meta: [{ title: "Tekliflerim — ulax" }] }),
   component: MyOffers,
 });
 

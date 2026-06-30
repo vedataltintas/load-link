@@ -14,8 +14,8 @@ import { SECTION_LABELS, departmentScopes, type AdminSection } from "@/lib/admin
 export const Route = createFileRoute("/auth/admin")({
   head: () => ({
     meta: [
-      { title: "Admin Kayıt — elogiai" },
-      { name: "description", content: "elogiai admin hesabı oluşturun." },
+      { title: "Admin Kayıt — ulax" },
+      { name: "description", content: "ulax admin hesabı oluşturun." },
     ],
   }),
   component: AdminRegisterPage,

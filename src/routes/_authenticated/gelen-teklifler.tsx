@@ -9,7 +9,7 @@ import { OFFER_STATUS_LABEL, STATUS_LABEL } from "@/lib/constants";
 import { Inbox, MessageSquare, Activity } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/gelen-teklifler")({
-  head: () => ({ meta: [{ title: "Gelen Teklifler — elogiai" }] }),
+  head: () => ({ meta: [{ title: "Gelen Teklifler — ulax" }] }),
   component: IncomingOffers,
 });
 

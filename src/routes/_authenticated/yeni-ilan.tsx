@@ -14,7 +14,7 @@ import { toast } from "sonner";
 import { Package } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/yeni-ilan")({
-  head: () => ({ meta: [{ title: "Yük İlanı Oluştur — elogiai" }] }),
+  head: () => ({ meta: [{ title: "Yük İlanı Oluştur — ulax" }] }),
   component: CreateLoad,
 });
 

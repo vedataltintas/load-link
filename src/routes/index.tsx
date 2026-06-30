@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "elogiai — Yük & Taşıyıcı Buluşma Platformu" },
+      { title: "ulax — Yük & Taşıyıcı Buluşma Platformu" },
       { name: "description", content: "Türkiye'nin lojistik platformu. Yükünüzü dakikalar içinde uygun taşıyıcıyla buluşturun." },
     ],
   }),
@@ -25,7 +25,7 @@ function Landing() {
               Yükünüzü en uygun taşıyıcıyla <span className="text-accent">dakikalar</span> içinde buluşturun
             </h1>
             <p className="mt-6 text-lg text-white/80 md:text-xl">
-              elogiai, yük sahipleri ile taşıyıcıları gerçek zamanlı teklif ve canlı konum takibiyle aynı platformda birleştirir.
+              ulax, yük sahipleri ile taşıyıcıları gerçek zamanlı teklif ve canlı konum takibiyle aynı platformda birleştirir.
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
               <Button size="lg" variant="hero" asChild>

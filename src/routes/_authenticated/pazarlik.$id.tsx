@@ -13,7 +13,7 @@ import { toast } from "sonner";
 import { Activity, ArrowLeft, Check, X, TrendingDown, Trophy, MessageSquare, Truck, Radio } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/pazarlik/$id")({
-  head: () => ({ meta: [{ title: "Anlık Pazarlık — elogiai" }] }),
+  head: () => ({ meta: [{ title: "Anlık Pazarlık — ulax" }] }),
   component: Negotiation,
 });
 

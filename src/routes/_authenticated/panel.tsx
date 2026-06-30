@@ -33,7 +33,7 @@ function formatEta(hours: number) {
 }
 
 export const Route = createFileRoute("/_authenticated/panel")({
-  head: () => ({ meta: [{ title: "Panel — elogiai" }] }),
+  head: () => ({ meta: [{ title: "Panel — ulax" }] }),
   component: Panel,
 });
 

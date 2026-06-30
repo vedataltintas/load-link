@@ -27,7 +27,7 @@ import { toast } from "sonner";
 import { Building2, Truck, User, Plus, Trash2, Pencil, Package, IdCard } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/tasiyici")({
-  head: () => ({ meta: [{ title: "Taşıyıcı Kartım — elogiai" }] }),
+  head: () => ({ meta: [{ title: "Taşıyıcı Kartım — ulax" }] }),
   component: TasiyiciPage,
 });
 

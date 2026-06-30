@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { MapPin, Radio } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/konum")({
-  head: () => ({ meta: [{ title: "Konum Paylaşımı — elogiai" }] }),
+  head: () => ({ meta: [{ title: "Konum Paylaşımı — ulax" }] }),
   component: ShareLocation,
 });
 

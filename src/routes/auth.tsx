@@ -23,8 +23,8 @@ export const Route = createFileRoute("/auth")({
   validateSearch: authSearchSchema,
   head: () => ({
     meta: [
-      { title: "Giriş & Kayıt — elogiai" },
-      { name: "description", content: "elogiai hesabınıza giriş yapın veya yeni hesap oluşturun." },
+      { title: "Giriş & Kayıt — ulax" },
+      { name: "description", content: "ulax hesabınıza giriş yapın veya yeni hesap oluşturun." },
     ],
   }),
   component: AuthPage,
@@ -44,7 +44,7 @@ function AuthPage() {
     <div className="container mx-auto flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 py-12">
       <Card className="w-full max-w-md shadow-card">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl">elogiai Hesabı</CardTitle>
+          <CardTitle className="text-2xl">ulax Hesabı</CardTitle>
           <CardDescription>Yüklerinizi taşıtın ya da yük taşıyın</CardDescription>
         </CardHeader>
         <CardContent>
