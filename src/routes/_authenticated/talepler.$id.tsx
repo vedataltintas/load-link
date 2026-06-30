@@ -14,7 +14,7 @@ import { MapPin, ArrowRight, Weight, Ruler, Truck, MessageSquare, Check, X, Acti
 import { MapTracker } from "@/components/MapTracker";
 
 export const Route = createFileRoute("/_authenticated/talepler/$id")({
-  head: () => ({ meta: [{ title: "İlan Detayı — elogiai" }] }),
+  head: () => ({ meta: [{ title: "İlan Detayı — ulax" }] }),
   component: LoadDetail,
 });
 
