@@ -498,6 +498,7 @@ function TasksCard({ tasks, vehicles, drivers, assignments, carrierId, onChange 
                       </Select>
                     </div>
                   </div>
+                  <DeliveryCard task={t} />
                 </div>
               );
             })}
