@@ -53,6 +53,10 @@ type Task = {
   status: string;
   pickup_address: string;
   delivery_address: string;
+  recipient_name: string | null;
+  recipient_phone: string | null;
+  recipient_role: string | null;
+  delivered_at: string | null;
 };
 type Assignment = {
   id: string;
