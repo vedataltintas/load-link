@@ -53,6 +53,10 @@ type Task = {
   status: string;
   pickup_address: string;
   delivery_address: string;
+  recipient_name: string | null;
+  recipient_phone: string | null;
+  recipient_role: string | null;
+  delivered_at: string | null;
 };
 type Assignment = {
   id: string;
@@ -78,7 +82,7 @@ function TasiyiciPage() {
       supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
       supabase.from("vehicles").select("*").eq("carrier_id", user.id).order("created_at", { ascending: false }),
       supabase.from("drivers").select("*").eq("carrier_id", user.id).order("created_at", { ascending: false }),
-      supabase.from("load_requests").select("id,title,status,pickup_address,delivery_address").eq("assigned_carrier_id", user.id).order("created_at", { ascending: false }),
+      supabase.from("load_requests").select("id,title,status,pickup_address,delivery_address,recipient_name,recipient_phone,recipient_role,delivered_at").eq("assigned_carrier_id", user.id).order("created_at", { ascending: false }),
       supabase.from("assignments").select("*").eq("carrier_id", user.id),
     ]);
     setProfile(pRes.data);
@@ -494,6 +498,7 @@ function TasksCard({ tasks, vehicles, drivers, assignments, carrierId, onChange 
                       </Select>
                     </div>
                   </div>
+                  <DeliveryCard task={t} />
                 </div>
               );
             })}
@@ -501,5 +506,67 @@ function TasksCard({ tasks, vehicles, drivers, assignments, carrierId, onChange 
         )}
       </CardContent>
     </Card>
+  );
+}
+
+// ---------- Delivery Card ----------
+function DeliveryCard({ task }: { task: Task }) {
+  const delivered = task.status === "completed" || !!task.delivered_at;
+  const [form, setForm] = useState({
+    recipient_name: task.recipient_name ?? "",
+    recipient_phone: task.recipient_phone ?? "",
+    recipient_role: task.recipient_role ?? "",
+  });
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    setForm({
+      recipient_name: task.recipient_name ?? "",
+      recipient_phone: task.recipient_phone ?? "",
+      recipient_role: task.recipient_role ?? "",
+    });
+  }, [task.id, task.recipient_name, task.recipient_phone, task.recipient_role]);
+
+  const complete = async () => {
+    if (!form.recipient_name.trim()) return toast.error("Teslim alan ad soyad zorunlu");
+    if (!form.recipient_phone.trim()) return toast.error("Teslim alan telefon zorunlu");
+    setSaving(true);
+    const { error } = await supabase.from("load_requests").update({
+      recipient_name: form.recipient_name.trim(),
+      recipient_phone: form.recipient_phone.trim(),
+      recipient_role: form.recipient_role.trim() || null,
+      delivered_at: new Date().toISOString(),
+      status: "completed",
+    }).eq("id", task.id);
+    setSaving(false);
+    if (error) return toast.error(error.message);
+    toast.success("Mal teslim edildi, iş tamamlandı");
+  };
+
+  return (
+    <div className="mt-4 rounded-lg border bg-muted/30 p-3">
+      <div className="mb-2 flex items-center justify-between">
+        <div className="text-sm font-medium">Mal Teslim Bilgileri</div>
+        {delivered && <Badge variant="default">Teslim edildi</Badge>}
+      </div>
+      {delivered ? (
+        <div className="grid gap-2 sm:grid-cols-3 text-sm">
+          <Field label="Teslim Alan" value={task.recipient_name} />
+          <Field label="Telefon" value={task.recipient_phone} />
+          <Field label="Görev" value={task.recipient_role} />
+        </div>
+      ) : (
+        <>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="space-y-1"><Label className="text-xs">Ad Soyad *</Label><Input value={form.recipient_name} onChange={(e) => setForm({ ...form, recipient_name: e.target.value })} /></div>
+            <div className="space-y-1"><Label className="text-xs">Telefon *</Label><Input value={form.recipient_phone} onChange={(e) => setForm({ ...form, recipient_phone: e.target.value })} /></div>
+            <div className="space-y-1"><Label className="text-xs">Görev / Ünvan</Label><Input value={form.recipient_role} onChange={(e) => setForm({ ...form, recipient_role: e.target.value })} placeholder="Örn. Depo sorumlusu" /></div>
+          </div>
+          <div className="mt-3 flex justify-end">
+            <Button size="sm" onClick={complete} disabled={saving}>{saving ? "Kaydediliyor..." : "Malı Teslim Et ve İşi Tamamla"}</Button>
+          </div>
+        </>
+      )}
+    </div>
   );
 }
