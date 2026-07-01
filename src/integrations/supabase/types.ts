@@ -295,6 +295,7 @@ export type Database = {
           assigned_carrier_id: string | null
           created_at: string
           customer_id: string
+          delivered_at: string | null
           delivery_address: string
           delivery_lat: number | null
           delivery_lng: number | null
@@ -305,6 +306,9 @@ export type Database = {
           pickup_address: string
           pickup_lat: number | null
           pickup_lng: number | null
+          recipient_name: string | null
+          recipient_phone: string | null
+          recipient_role: string | null
           status: Database["public"]["Enums"]["load_status"]
           title: string
           updated_at: string
@@ -316,6 +320,7 @@ export type Database = {
           assigned_carrier_id?: string | null
           created_at?: string
           customer_id: string
+          delivered_at?: string | null
           delivery_address: string
           delivery_lat?: number | null
           delivery_lng?: number | null
@@ -326,6 +331,9 @@ export type Database = {
           pickup_address: string
           pickup_lat?: number | null
           pickup_lng?: number | null
+          recipient_name?: string | null
+          recipient_phone?: string | null
+          recipient_role?: string | null
           status?: Database["public"]["Enums"]["load_status"]
           title: string
           updated_at?: string
@@ -337,6 +345,7 @@ export type Database = {
           assigned_carrier_id?: string | null
           created_at?: string
           customer_id?: string
+          delivered_at?: string | null
           delivery_address?: string
           delivery_lat?: number | null
           delivery_lng?: number | null
@@ -347,6 +356,9 @@ export type Database = {
           pickup_address?: string
           pickup_lat?: number | null
           pickup_lng?: number | null
+          recipient_name?: string | null
+          recipient_phone?: string | null
+          recipient_role?: string | null
           status?: Database["public"]["Enums"]["load_status"]
           title?: string
           updated_at?: string
