@@ -82,7 +82,7 @@ function TasiyiciPage() {
       supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
       supabase.from("vehicles").select("*").eq("carrier_id", user.id).order("created_at", { ascending: false }),
       supabase.from("drivers").select("*").eq("carrier_id", user.id).order("created_at", { ascending: false }),
-      supabase.from("load_requests").select("id,title,status,pickup_address,delivery_address").eq("assigned_carrier_id", user.id).order("created_at", { ascending: false }),
+      supabase.from("load_requests").select("id,title,status,pickup_address,delivery_address,recipient_name,recipient_phone,recipient_role,delivered_at").eq("assigned_carrier_id", user.id).order("created_at", { ascending: false }),
       supabase.from("assignments").select("*").eq("carrier_id", user.id),
     ]);
     setProfile(pRes.data);
