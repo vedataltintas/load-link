@@ -17,6 +17,7 @@ import { Route as AuthenticatedYeniIlanRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedTekliflerimRouteImport } from './routes/_authenticated/tekliflerim'
 import { Route as AuthenticatedTasiyiciRouteImport } from './routes/_authenticated/tasiyici'
 import { Route as AuthenticatedTaleplerRouteImport } from './routes/_authenticated/talepler'
+import { Route as AuthenticatedSozlesmelerRouteImport } from './routes/_authenticated/sozlesmeler'
 import { Route as AuthenticatedPanelRouteImport } from './routes/_authenticated/panel'
 import { Route as AuthenticatedKonumRouteImport } from './routes/_authenticated/konum'
 import { Route as AuthenticatedIlanlarimRouteImport } from './routes/_authenticated/ilanlarim'
@@ -74,6 +75,12 @@ const AuthenticatedTaleplerRoute = AuthenticatedTaleplerRouteImport.update({
   path: '/talepler',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedSozlesmelerRoute =
+  AuthenticatedSozlesmelerRouteImport.update({
+    id: '/sozlesmeler',
+    path: '/sozlesmeler',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPanelRoute = AuthenticatedPanelRouteImport.update({
   id: '/panel',
   path: '/panel',
@@ -170,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/ilanlarim': typeof AuthenticatedIlanlarimRoute
   '/konum': typeof AuthenticatedKonumRoute
   '/panel': typeof AuthenticatedPanelRoute
+  '/sozlesmeler': typeof AuthenticatedSozlesmelerRoute
   '/talepler': typeof AuthenticatedTaleplerRouteWithChildren
   '/tasiyici': typeof AuthenticatedTasiyiciRoute
   '/tekliflerim': typeof AuthenticatedTekliflerimRoute
@@ -194,6 +202,7 @@ export interface FileRoutesByTo {
   '/ilanlarim': typeof AuthenticatedIlanlarimRoute
   '/konum': typeof AuthenticatedKonumRoute
   '/panel': typeof AuthenticatedPanelRoute
+  '/sozlesmeler': typeof AuthenticatedSozlesmelerRoute
   '/talepler': typeof AuthenticatedTaleplerRouteWithChildren
   '/tasiyici': typeof AuthenticatedTasiyiciRoute
   '/tekliflerim': typeof AuthenticatedTekliflerimRoute
@@ -221,6 +230,7 @@ export interface FileRoutesById {
   '/_authenticated/ilanlarim': typeof AuthenticatedIlanlarimRoute
   '/_authenticated/konum': typeof AuthenticatedKonumRoute
   '/_authenticated/panel': typeof AuthenticatedPanelRoute
+  '/_authenticated/sozlesmeler': typeof AuthenticatedSozlesmelerRoute
   '/_authenticated/talepler': typeof AuthenticatedTaleplerRouteWithChildren
   '/_authenticated/tasiyici': typeof AuthenticatedTasiyiciRoute
   '/_authenticated/tekliflerim': typeof AuthenticatedTekliflerimRoute
@@ -248,6 +258,7 @@ export interface FileRouteTypes {
     | '/ilanlarim'
     | '/konum'
     | '/panel'
+    | '/sozlesmeler'
     | '/talepler'
     | '/tasiyici'
     | '/tekliflerim'
@@ -272,6 +283,7 @@ export interface FileRouteTypes {
     | '/ilanlarim'
     | '/konum'
     | '/panel'
+    | '/sozlesmeler'
     | '/talepler'
     | '/tasiyici'
     | '/tekliflerim'
@@ -298,6 +310,7 @@ export interface FileRouteTypes {
     | '/_authenticated/ilanlarim'
     | '/_authenticated/konum'
     | '/_authenticated/panel'
+    | '/_authenticated/sozlesmeler'
     | '/_authenticated/talepler'
     | '/_authenticated/tasiyici'
     | '/_authenticated/tekliflerim'
@@ -378,6 +391,13 @@ declare module '@tanstack/react-router' {
       path: '/talepler'
       fullPath: '/talepler'
       preLoaderRoute: typeof AuthenticatedTaleplerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/sozlesmeler': {
+      id: '/_authenticated/sozlesmeler'
+      path: '/sozlesmeler'
+      fullPath: '/sozlesmeler'
+      preLoaderRoute: typeof AuthenticatedSozlesmelerRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/panel': {
@@ -555,6 +575,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedIlanlarimRoute: typeof AuthenticatedIlanlarimRoute
   AuthenticatedKonumRoute: typeof AuthenticatedKonumRoute
   AuthenticatedPanelRoute: typeof AuthenticatedPanelRoute
+  AuthenticatedSozlesmelerRoute: typeof AuthenticatedSozlesmelerRoute
   AuthenticatedTaleplerRoute: typeof AuthenticatedTaleplerRouteWithChildren
   AuthenticatedTasiyiciRoute: typeof AuthenticatedTasiyiciRoute
   AuthenticatedTekliflerimRoute: typeof AuthenticatedTekliflerimRoute
@@ -569,6 +590,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedIlanlarimRoute: AuthenticatedIlanlarimRoute,
   AuthenticatedKonumRoute: AuthenticatedKonumRoute,
   AuthenticatedPanelRoute: AuthenticatedPanelRoute,
+  AuthenticatedSozlesmelerRoute: AuthenticatedSozlesmelerRoute,
   AuthenticatedTaleplerRoute: AuthenticatedTaleplerRouteWithChildren,
   AuthenticatedTasiyiciRoute: AuthenticatedTasiyiciRoute,
   AuthenticatedTekliflerimRoute: AuthenticatedTekliflerimRoute,
