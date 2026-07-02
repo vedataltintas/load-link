@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Truck, Package, MapPin, LogOut, LayoutGrid, PlusCircle, FileBox, Inbox, Shield } from "lucide-react";
+import { Truck, Package, MapPin, LogOut, LayoutGrid, PlusCircle, FileBox, Inbox, Shield, FileSignature } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import { useAuth } from "@/hooks/useAuth";
@@ -75,6 +75,9 @@ export function Navbar() {
                   <Button variant="ghost" size="sm" asChild>
                     <Link to="/gelen-teklifler"><Inbox className="h-4 w-4" /> Gelen Teklifler</Link>
                   </Button>
+                  <Button variant="ghost" size="sm" asChild>
+                    <Link to="/sozlesmeler"><FileSignature className="h-4 w-4" /> Sözleşmeler</Link>
+                  </Button>
                 </>
               )}
               {role === "tasiyici" && (
@@ -87,6 +90,9 @@ export function Navbar() {
                   </Button>
                   <Button variant="ghost" size="sm" asChild>
                     <Link to="/konum"><MapPin className="h-4 w-4" /> Konum Paylaş</Link>
+                  </Button>
+                  <Button variant="ghost" size="sm" asChild>
+                    <Link to="/sozlesmeler"><FileSignature className="h-4 w-4" /> Sözleşmeler</Link>
                   </Button>
                 </>
               )}
