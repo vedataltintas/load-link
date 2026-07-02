@@ -141,6 +141,66 @@ export type Database = {
           },
         ]
       }
+      contracts: {
+        Row: {
+          carrier_approved_at: string | null
+          carrier_id: string
+          content: string
+          created_at: string
+          customer_approved_at: string | null
+          customer_id: string
+          fully_signed_at: string | null
+          id: string
+          offer_id: string
+          price: number
+          request_id: string
+          updated_at: string
+        }
+        Insert: {
+          carrier_approved_at?: string | null
+          carrier_id: string
+          content: string
+          created_at?: string
+          customer_approved_at?: string | null
+          customer_id: string
+          fully_signed_at?: string | null
+          id?: string
+          offer_id: string
+          price: number
+          request_id: string
+          updated_at?: string
+        }
+        Update: {
+          carrier_approved_at?: string | null
+          carrier_id?: string
+          content?: string
+          created_at?: string
+          customer_approved_at?: string | null
+          customer_id?: string
+          fully_signed_at?: string | null
+          id?: string
+          offer_id?: string
+          price?: number
+          request_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contracts_offer_id_fkey"
+            columns: ["offer_id"]
+            isOneToOne: false
+            referencedRelation: "offers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contracts_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: true
+            referencedRelation: "load_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       custom_departments: {
         Row: {
           created_at: string
