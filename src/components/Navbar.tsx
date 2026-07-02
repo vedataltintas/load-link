@@ -75,6 +75,9 @@ export function Navbar() {
                   <Button variant="ghost" size="sm" asChild>
                     <Link to="/gelen-teklifler"><Inbox className="h-4 w-4" /> Gelen Teklifler</Link>
                   </Button>
+                  <Button variant="ghost" size="sm" asChild>
+                    <Link to="/sozlesmeler"><FileSignature className="h-4 w-4" /> Sözleşmeler</Link>
+                  </Button>
                 </>
               )}
               {role === "tasiyici" && (
