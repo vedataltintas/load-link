@@ -85,7 +85,7 @@ function ContractDetail() {
     const patch = iAmCustomer
       ? { customer_approved_at: new Date().toISOString() }
       : { carrier_approved_at: new Date().toISOString() };
-    const { error } = await supabase.from("contracts" as never).update(patch).eq("id", c.id);
+    const { error } = await (supabase.from("contracts" as never) as any).update(patch).eq("id", c.id);
     setBusy(false);
     if (error) return toast.error(error.message);
     toast.success("Sözleşme onaylandı");

@@ -26,6 +26,7 @@ import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedTaleplerIdRouteImport } from './routes/_authenticated/talepler.$id'
 import { Route as AuthenticatedTakipIdRouteImport } from './routes/_authenticated/takip.$id'
+import { Route as AuthenticatedSozlesmelerIdRouteImport } from './routes/_authenticated/sozlesmeler.$id'
 import { Route as AuthenticatedPazarlikIdRouteImport } from './routes/_authenticated/pazarlik.$id'
 import { Route as AuthenticatedAdminTasiyicilarRouteImport } from './routes/_authenticated/admin/tasiyicilar'
 import { Route as AuthenticatedAdminMusterilerRouteImport } from './routes/_authenticated/admin/musteriler'
@@ -122,6 +123,12 @@ const AuthenticatedTakipIdRoute = AuthenticatedTakipIdRouteImport.update({
   path: '/takip/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedSozlesmelerIdRoute =
+  AuthenticatedSozlesmelerIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedSozlesmelerRoute,
+  } as any)
 const AuthenticatedPazarlikIdRoute = AuthenticatedPazarlikIdRouteImport.update({
   id: '/pazarlik/$id',
   path: '/pazarlik/$id',
@@ -177,7 +184,7 @@ export interface FileRoutesByFullPath {
   '/ilanlarim': typeof AuthenticatedIlanlarimRoute
   '/konum': typeof AuthenticatedKonumRoute
   '/panel': typeof AuthenticatedPanelRoute
-  '/sozlesmeler': typeof AuthenticatedSozlesmelerRoute
+  '/sozlesmeler': typeof AuthenticatedSozlesmelerRouteWithChildren
   '/talepler': typeof AuthenticatedTaleplerRouteWithChildren
   '/tasiyici': typeof AuthenticatedTasiyiciRoute
   '/tekliflerim': typeof AuthenticatedTekliflerimRoute
@@ -190,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/admin/musteriler': typeof AuthenticatedAdminMusterilerRoute
   '/admin/tasiyicilar': typeof AuthenticatedAdminTasiyicilarRouteWithChildren
   '/pazarlik/$id': typeof AuthenticatedPazarlikIdRoute
+  '/sozlesmeler/$id': typeof AuthenticatedSozlesmelerIdRoute
   '/takip/$id': typeof AuthenticatedTakipIdRoute
   '/talepler/$id': typeof AuthenticatedTaleplerIdRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
@@ -202,7 +210,7 @@ export interface FileRoutesByTo {
   '/ilanlarim': typeof AuthenticatedIlanlarimRoute
   '/konum': typeof AuthenticatedKonumRoute
   '/panel': typeof AuthenticatedPanelRoute
-  '/sozlesmeler': typeof AuthenticatedSozlesmelerRoute
+  '/sozlesmeler': typeof AuthenticatedSozlesmelerRouteWithChildren
   '/talepler': typeof AuthenticatedTaleplerRouteWithChildren
   '/tasiyici': typeof AuthenticatedTasiyiciRoute
   '/tekliflerim': typeof AuthenticatedTekliflerimRoute
@@ -215,6 +223,7 @@ export interface FileRoutesByTo {
   '/admin/musteriler': typeof AuthenticatedAdminMusterilerRoute
   '/admin/tasiyicilar': typeof AuthenticatedAdminTasiyicilarRouteWithChildren
   '/pazarlik/$id': typeof AuthenticatedPazarlikIdRoute
+  '/sozlesmeler/$id': typeof AuthenticatedSozlesmelerIdRoute
   '/takip/$id': typeof AuthenticatedTakipIdRoute
   '/talepler/$id': typeof AuthenticatedTaleplerIdRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
@@ -230,7 +239,7 @@ export interface FileRoutesById {
   '/_authenticated/ilanlarim': typeof AuthenticatedIlanlarimRoute
   '/_authenticated/konum': typeof AuthenticatedKonumRoute
   '/_authenticated/panel': typeof AuthenticatedPanelRoute
-  '/_authenticated/sozlesmeler': typeof AuthenticatedSozlesmelerRoute
+  '/_authenticated/sozlesmeler': typeof AuthenticatedSozlesmelerRouteWithChildren
   '/_authenticated/talepler': typeof AuthenticatedTaleplerRouteWithChildren
   '/_authenticated/tasiyici': typeof AuthenticatedTasiyiciRoute
   '/_authenticated/tekliflerim': typeof AuthenticatedTekliflerimRoute
@@ -243,6 +252,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/musteriler': typeof AuthenticatedAdminMusterilerRoute
   '/_authenticated/admin/tasiyicilar': typeof AuthenticatedAdminTasiyicilarRouteWithChildren
   '/_authenticated/pazarlik/$id': typeof AuthenticatedPazarlikIdRoute
+  '/_authenticated/sozlesmeler/$id': typeof AuthenticatedSozlesmelerIdRoute
   '/_authenticated/takip/$id': typeof AuthenticatedTakipIdRoute
   '/_authenticated/talepler/$id': typeof AuthenticatedTaleplerIdRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
@@ -271,6 +281,7 @@ export interface FileRouteTypes {
     | '/admin/musteriler'
     | '/admin/tasiyicilar'
     | '/pazarlik/$id'
+    | '/sozlesmeler/$id'
     | '/takip/$id'
     | '/talepler/$id'
     | '/admin/'
@@ -296,6 +307,7 @@ export interface FileRouteTypes {
     | '/admin/musteriler'
     | '/admin/tasiyicilar'
     | '/pazarlik/$id'
+    | '/sozlesmeler/$id'
     | '/takip/$id'
     | '/talepler/$id'
     | '/admin'
@@ -323,6 +335,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/musteriler'
     | '/_authenticated/admin/tasiyicilar'
     | '/_authenticated/pazarlik/$id'
+    | '/_authenticated/sozlesmeler/$id'
     | '/_authenticated/takip/$id'
     | '/_authenticated/talepler/$id'
     | '/_authenticated/admin/'
@@ -456,6 +469,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTakipIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/sozlesmeler/$id': {
+      id: '/_authenticated/sozlesmeler/$id'
+      path: '/$id'
+      fullPath: '/sozlesmeler/$id'
+      preLoaderRoute: typeof AuthenticatedSozlesmelerIdRouteImport
+      parentRoute: typeof AuthenticatedSozlesmelerRoute
+    }
     '/_authenticated/pazarlik/$id': {
       id: '/_authenticated/pazarlik/$id'
       path: '/pazarlik/$id'
@@ -556,6 +576,20 @@ const AuthenticatedAdminRouteRouteWithChildren =
     AuthenticatedAdminRouteRouteChildren,
   )
 
+interface AuthenticatedSozlesmelerRouteChildren {
+  AuthenticatedSozlesmelerIdRoute: typeof AuthenticatedSozlesmelerIdRoute
+}
+
+const AuthenticatedSozlesmelerRouteChildren: AuthenticatedSozlesmelerRouteChildren =
+  {
+    AuthenticatedSozlesmelerIdRoute: AuthenticatedSozlesmelerIdRoute,
+  }
+
+const AuthenticatedSozlesmelerRouteWithChildren =
+  AuthenticatedSozlesmelerRoute._addFileChildren(
+    AuthenticatedSozlesmelerRouteChildren,
+  )
+
 interface AuthenticatedTaleplerRouteChildren {
   AuthenticatedTaleplerIdRoute: typeof AuthenticatedTaleplerIdRoute
 }
@@ -575,7 +609,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedIlanlarimRoute: typeof AuthenticatedIlanlarimRoute
   AuthenticatedKonumRoute: typeof AuthenticatedKonumRoute
   AuthenticatedPanelRoute: typeof AuthenticatedPanelRoute
-  AuthenticatedSozlesmelerRoute: typeof AuthenticatedSozlesmelerRoute
+  AuthenticatedSozlesmelerRoute: typeof AuthenticatedSozlesmelerRouteWithChildren
   AuthenticatedTaleplerRoute: typeof AuthenticatedTaleplerRouteWithChildren
   AuthenticatedTasiyiciRoute: typeof AuthenticatedTasiyiciRoute
   AuthenticatedTekliflerimRoute: typeof AuthenticatedTekliflerimRoute
@@ -590,7 +624,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedIlanlarimRoute: AuthenticatedIlanlarimRoute,
   AuthenticatedKonumRoute: AuthenticatedKonumRoute,
   AuthenticatedPanelRoute: AuthenticatedPanelRoute,
-  AuthenticatedSozlesmelerRoute: AuthenticatedSozlesmelerRoute,
+  AuthenticatedSozlesmelerRoute: AuthenticatedSozlesmelerRouteWithChildren,
   AuthenticatedTaleplerRoute: AuthenticatedTaleplerRouteWithChildren,
   AuthenticatedTasiyiciRoute: AuthenticatedTasiyiciRoute,
   AuthenticatedTekliflerimRoute: AuthenticatedTekliflerimRoute,
