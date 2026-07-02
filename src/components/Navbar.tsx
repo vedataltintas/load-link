@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Truck, Package, MapPin, LogOut, LayoutGrid, PlusCircle, FileBox, Inbox, Shield } from "lucide-react";
+import { Truck, Package, MapPin, LogOut, LayoutGrid, PlusCircle, FileBox, Inbox, Shield, FileSignature } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import { useAuth } from "@/hooks/useAuth";
