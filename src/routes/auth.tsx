@@ -73,11 +73,12 @@ function AuthPage() {
           </div>
 
           <Button variant="outline" className="w-full" onClick={async () => {
-            const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/panel" });
+            const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + next });
             if (result.error) toast.error("Google ile giriş başarısız");
           }}>
             <Mail className="h-4 w-4" /> Google ile devam et
           </Button>
+
 
         </CardContent>
       </Card>
