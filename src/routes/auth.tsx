@@ -17,7 +17,14 @@ import { Truck, Package, Mail, Shield as ShieldIcon, KeyRound, CheckCircle2 } fr
 
 const authSearchSchema = z.object({
   mode: z.enum(["login", "register"]).optional(),
+  next: z.string().optional(),
 });
+
+// Only accept same-origin relative paths for post-login redirects.
+function safeNext(next: string | undefined): string {
+  if (!next || !next.startsWith("/") || next.startsWith("//")) return "/panel";
+  return next;
+}
 
 export const Route = createFileRoute("/auth")({
   validateSearch: authSearchSchema,
@@ -34,11 +41,13 @@ function AuthPage() {
   const navigate = useNavigate();
   const { user, loading } = useAuth();
   const search = Route.useSearch();
+  const next = safeNext(search.next);
   const [tab, setTab] = useState<"login" | "register">(search.mode === "register" ? "register" : "login");
 
   useEffect(() => {
-    if (!loading && user) navigate({ to: "/panel" });
-  }, [user, loading, navigate]);
+    if (!loading && user) navigate({ to: next });
+  }, [user, loading, navigate, next]);
+
 
   return (
     <div className="container mx-auto flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 py-12">
@@ -64,11 +73,12 @@ function AuthPage() {
           </div>
 
           <Button variant="outline" className="w-full" onClick={async () => {
-            const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/panel" });
+            const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + next });
             if (result.error) toast.error("Google ile giriş başarısız");
           }}>
             <Mail className="h-4 w-4" /> Google ile devam et
           </Button>
+
 
         </CardContent>
       </Card>
