@@ -38,6 +38,7 @@ import { Route as AuthenticatedAdminFaturalarRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminDenetimRouteImport } from './routes/_authenticated/admin/denetim'
 import { Route as AuthenticatedAdminCanliHaritaRouteImport } from './routes/_authenticated/admin/canli-harita'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as AuthenticatedAdminTasiyicilarIdRouteImport } from './routes/_authenticated/admin/tasiyicilar.$id'
 
 const McpRoute = McpRouteImport.update({
@@ -196,6 +197,11 @@ const Char91DotmcpChar93InvokeToolToolRoute =
     path: '/.mcp/invoke-tool/$tool',
     getParentRoute: () => rootRouteImport,
   } as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminTasiyicilarIdRoute =
   AuthenticatedAdminTasiyicilarIdRouteImport.update({
     id: '/$id',
@@ -220,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/tekliflerim': typeof AuthenticatedTekliflerimRoute
   '/yeni-ilan': typeof AuthenticatedYeniIlanRoute
   '/auth/admin': typeof AuthAdminRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/admin/canli-harita': typeof AuthenticatedAdminCanliHaritaRoute
   '/admin/denetim': typeof AuthenticatedAdminDenetimRoute
@@ -250,6 +257,7 @@ export interface FileRoutesByTo {
   '/tekliflerim': typeof AuthenticatedTekliflerimRoute
   '/yeni-ilan': typeof AuthenticatedYeniIlanRoute
   '/auth/admin': typeof AuthAdminRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/admin/canli-harita': typeof AuthenticatedAdminCanliHaritaRoute
   '/admin/denetim': typeof AuthenticatedAdminDenetimRoute
@@ -283,6 +291,7 @@ export interface FileRoutesById {
   '/_authenticated/tekliflerim': typeof AuthenticatedTekliflerimRoute
   '/_authenticated/yeni-ilan': typeof AuthenticatedYeniIlanRoute
   '/auth/admin': typeof AuthAdminRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/_authenticated/admin/canli-harita': typeof AuthenticatedAdminCanliHaritaRoute
   '/_authenticated/admin/denetim': typeof AuthenticatedAdminDenetimRoute
@@ -316,6 +325,7 @@ export interface FileRouteTypes {
     | '/tekliflerim'
     | '/yeni-ilan'
     | '/auth/admin'
+    | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/admin/canli-harita'
     | '/admin/denetim'
@@ -346,6 +356,7 @@ export interface FileRouteTypes {
     | '/tekliflerim'
     | '/yeni-ilan'
     | '/auth/admin'
+    | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/admin/canli-harita'
     | '/admin/denetim'
@@ -378,6 +389,7 @@ export interface FileRouteTypes {
     | '/_authenticated/tekliflerim'
     | '/_authenticated/yeni-ilan'
     | '/auth/admin'
+    | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/_authenticated/admin/canli-harita'
     | '/_authenticated/admin/denetim'
@@ -400,6 +412,7 @@ export interface RootRouteChildren {
   McpRoute: typeof McpRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
 }
 
@@ -608,6 +621,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin/tasiyicilar/$id': {
       id: '/_authenticated/admin/tasiyicilar/$id'
       path: '/$id'
@@ -737,6 +757,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
 }
 export const routeTree = rootRouteImport
