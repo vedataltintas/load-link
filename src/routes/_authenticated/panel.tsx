@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { MapTracker } from "@/components/MapTracker";
 import { STATUS_LABEL, vehicleLabel } from "@/lib/constants";
 import { Package, PlusCircle, Truck, MapPin, FileBox, ArrowRight, Radio, Gauge, Clock, PauseCircle, PlayCircle, Filter, ArrowUpDown } from "lucide-react";
+import { AssistantWidget } from "@/components/AssistantWidget";
 
 function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
   const toRad = (d: number) => (d * Math.PI) / 180;
@@ -265,6 +266,12 @@ function Panel() {
           </>
         )}
       </div>
+
+      {(role === "musteri" || role === "tasiyici") && (
+        <div className="mb-6">
+          <AssistantWidget role={role} />
+        </div>
+      )}
 
       <Tabs value={tab} onValueChange={(v) => { setTab(v); if (v !== "tasima") setSelectedLoad(null); }}>
         <TabsList>
