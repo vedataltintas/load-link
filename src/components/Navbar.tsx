@@ -6,6 +6,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { PushToggle } from "@/components/PushToggle";
+
 
 
 export function Navbar() {
@@ -108,6 +110,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           {user ? (
             <>
+              <PushToggle />
               <span className="hidden text-sm text-muted-foreground md:inline">
                 {fullName || user.email}
                 {role && <span className="ml-2 rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">{role === "musteri" ? "Müşteri" : role === "tasiyici" ? "Taşıyıcı" : "Admin"}</span>}

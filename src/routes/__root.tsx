@@ -13,6 +13,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "@/hooks/useAuth";
 import { Toaster } from "@/components/ui/sonner";
 import { Navbar } from "@/components/Navbar";
+import { PwaRegistrar } from "@/components/PwaRegistrar";
+
 
 function NotFoundComponent() {
   return (
@@ -77,6 +79,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      // Performance: warm up backend origin before first data fetch
+      { rel: "preconnect", href: "https://gbbrxujmclzicpatzxnv.supabase.co", crossOrigin: "anonymous" },
+      { rel: "dns-prefetch", href: "https://gbbrxujmclzicpatzxnv.supabase.co" },
     ],
   }),
   shellComponent: RootShell,
@@ -102,6 +107,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
+        <PwaRegistrar />
         <div className="flex min-h-screen flex-col bg-background">
           <Navbar />
           <main className="flex-1">
