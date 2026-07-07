@@ -7,10 +7,11 @@ export type AdminSection =
   | "invoices"
   | "ledger"
   | "audit"
-  | "livemap";
+  | "livemap"
+  | "domain";
 
 export const ALL_SECTIONS: AdminSection[] = [
-  "overview", "carriers", "customers", "invoices", "ledger", "audit", "livemap",
+  "overview", "carriers", "customers", "invoices", "ledger", "audit", "livemap", "domain",
 ];
 
 // Built-in fallback when DB-backed custom_departments is not yet loaded.
