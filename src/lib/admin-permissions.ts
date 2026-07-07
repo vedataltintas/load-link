@@ -79,4 +79,5 @@ export const SECTION_LABELS: Record<AdminSection, string> = {
   ledger: "Admin Kasa",
   audit: "Denetim Logu",
   livemap: "Canlı Harita",
+  domain: "Alan Adı",
 };
