@@ -39,6 +39,7 @@ import { Route as AuthenticatedAdminKasaRouteImport } from './routes/_authentica
 import { Route as AuthenticatedAdminFaturalarRouteImport } from './routes/_authenticated/admin/faturalar'
 import { Route as AuthenticatedAdminDenetimRouteImport } from './routes/_authenticated/admin/denetim'
 import { Route as AuthenticatedAdminCanliHaritaRouteImport } from './routes/_authenticated/admin/canli-harita'
+import { Route as AuthenticatedAdminAlanAdiRouteImport } from './routes/_authenticated/admin/alan-adi'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as AuthenticatedAdminTasiyicilarIdRouteImport } from './routes/_authenticated/admin/tasiyicilar.$id'
@@ -204,6 +205,12 @@ const AuthenticatedAdminCanliHaritaRoute =
     path: '/canli-harita',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const AuthenticatedAdminAlanAdiRoute =
+  AuthenticatedAdminAlanAdiRouteImport.update({
+    id: '/alan-adi',
+    path: '/alan-adi',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const Char91DotmcpChar93InvokeToolToolRoute =
   Char91DotmcpChar93InvokeToolToolRouteImport.update({
     id: '/.mcp/invoke-tool/$tool',
@@ -241,6 +248,7 @@ export interface FileRoutesByFullPath {
   '/auth/admin': typeof AuthAdminRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/admin/alan-adi': typeof AuthenticatedAdminAlanAdiRoute
   '/admin/canli-harita': typeof AuthenticatedAdminCanliHaritaRoute
   '/admin/denetim': typeof AuthenticatedAdminDenetimRoute
   '/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
@@ -274,6 +282,7 @@ export interface FileRoutesByTo {
   '/auth/admin': typeof AuthAdminRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/admin/alan-adi': typeof AuthenticatedAdminAlanAdiRoute
   '/admin/canli-harita': typeof AuthenticatedAdminCanliHaritaRoute
   '/admin/denetim': typeof AuthenticatedAdminDenetimRoute
   '/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
@@ -310,6 +319,7 @@ export interface FileRoutesById {
   '/auth/admin': typeof AuthAdminRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/_authenticated/admin/alan-adi': typeof AuthenticatedAdminAlanAdiRoute
   '/_authenticated/admin/canli-harita': typeof AuthenticatedAdminCanliHaritaRoute
   '/_authenticated/admin/denetim': typeof AuthenticatedAdminDenetimRoute
   '/_authenticated/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
@@ -346,6 +356,7 @@ export interface FileRouteTypes {
     | '/auth/admin'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/admin/alan-adi'
     | '/admin/canli-harita'
     | '/admin/denetim'
     | '/admin/faturalar'
@@ -379,6 +390,7 @@ export interface FileRouteTypes {
     | '/auth/admin'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/admin/alan-adi'
     | '/admin/canli-harita'
     | '/admin/denetim'
     | '/admin/faturalar'
@@ -414,6 +426,7 @@ export interface FileRouteTypes {
     | '/auth/admin'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/_authenticated/admin/alan-adi'
     | '/_authenticated/admin/canli-harita'
     | '/_authenticated/admin/denetim'
     | '/_authenticated/admin/faturalar'
@@ -655,6 +668,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminCanliHaritaRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/alan-adi': {
+      id: '/_authenticated/admin/alan-adi'
+      path: '/alan-adi'
+      fullPath: '/admin/alan-adi'
+      preLoaderRoute: typeof AuthenticatedAdminAlanAdiRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/.mcp/invoke-tool/$tool': {
       id: '/.mcp/invoke-tool/$tool'
       path: '/.mcp/invoke-tool/$tool'
@@ -694,6 +714,7 @@ const AuthenticatedAdminTasiyicilarRouteWithChildren =
   )
 
 interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminAlanAdiRoute: typeof AuthenticatedAdminAlanAdiRoute
   AuthenticatedAdminCanliHaritaRoute: typeof AuthenticatedAdminCanliHaritaRoute
   AuthenticatedAdminDenetimRoute: typeof AuthenticatedAdminDenetimRoute
   AuthenticatedAdminFaturalarRoute: typeof AuthenticatedAdminFaturalarRoute
@@ -705,6 +726,7 @@ interface AuthenticatedAdminRouteRouteChildren {
 
 const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
   {
+    AuthenticatedAdminAlanAdiRoute: AuthenticatedAdminAlanAdiRoute,
     AuthenticatedAdminCanliHaritaRoute: AuthenticatedAdminCanliHaritaRoute,
     AuthenticatedAdminDenetimRoute: AuthenticatedAdminDenetimRoute,
     AuthenticatedAdminFaturalarRoute: AuthenticatedAdminFaturalarRoute,

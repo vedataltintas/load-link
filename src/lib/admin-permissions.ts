@@ -7,16 +7,17 @@ export type AdminSection =
   | "invoices"
   | "ledger"
   | "audit"
-  | "livemap";
+  | "livemap"
+  | "domain";
 
 export const ALL_SECTIONS: AdminSection[] = [
-  "overview", "carriers", "customers", "invoices", "ledger", "audit", "livemap",
+  "overview", "carriers", "customers", "invoices", "ledger", "audit", "livemap", "domain",
 ];
 
 // Built-in fallback when DB-backed custom_departments is not yet loaded.
 export const departmentPermissions: Record<string, AdminSection[]> = {
-  mudur: ["overview", "carriers", "customers", "invoices", "ledger", "audit", "livemap"],
-  yazilim: ["overview", "carriers", "customers", "invoices", "ledger", "audit", "livemap"],
+  mudur: ["overview", "carriers", "customers", "invoices", "ledger", "audit", "livemap", "domain"],
+  yazilim: ["overview", "carriers", "customers", "invoices", "ledger", "audit", "livemap", "domain"],
   muhasebe: ["invoices", "ledger"],
   pazarlama: ["overview", "customers", "carriers", "livemap"],
   satis: ["overview", "customers", "carriers", "livemap"],
@@ -78,4 +79,5 @@ export const SECTION_LABELS: Record<AdminSection, string> = {
   ledger: "Admin Kasa",
   audit: "Denetim Logu",
   livemap: "Canlı Harita",
+  domain: "Alan Adı",
 };
