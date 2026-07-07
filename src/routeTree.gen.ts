@@ -27,6 +27,8 @@ import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } fr
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as ApiPublicVapidPublicKeyRouteImport } from './routes/api/public/vapid-public-key'
+import { Route as ApiPublicNotificationPushRouteImport } from './routes/api/public/notification-push'
 import { Route as AuthenticatedTaleplerIdRouteImport } from './routes/_authenticated/talepler.$id'
 import { Route as AuthenticatedTakipIdRouteImport } from './routes/_authenticated/takip.$id'
 import { Route as AuthenticatedSozlesmelerIdRouteImport } from './routes/_authenticated/sozlesmeler.$id'
@@ -135,6 +137,17 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRouteRoute,
 } as any)
+const ApiPublicVapidPublicKeyRoute = ApiPublicVapidPublicKeyRouteImport.update({
+  id: '/api/public/vapid-public-key',
+  path: '/api/public/vapid-public-key',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicNotificationPushRoute =
+  ApiPublicNotificationPushRouteImport.update({
+    id: '/api/public/notification-push',
+    path: '/api/public/notification-push',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedTaleplerIdRoute = AuthenticatedTaleplerIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -238,6 +251,8 @@ export interface FileRoutesByFullPath {
   '/sozlesmeler/$id': typeof AuthenticatedSozlesmelerIdRoute
   '/takip/$id': typeof AuthenticatedTakipIdRoute
   '/talepler/$id': typeof AuthenticatedTaleplerIdRoute
+  '/api/public/notification-push': typeof ApiPublicNotificationPushRoute
+  '/api/public/vapid-public-key': typeof ApiPublicVapidPublicKeyRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/tasiyicilar/$id': typeof AuthenticatedAdminTasiyicilarIdRoute
 }
@@ -269,6 +284,8 @@ export interface FileRoutesByTo {
   '/sozlesmeler/$id': typeof AuthenticatedSozlesmelerIdRoute
   '/takip/$id': typeof AuthenticatedTakipIdRoute
   '/talepler/$id': typeof AuthenticatedTaleplerIdRoute
+  '/api/public/notification-push': typeof ApiPublicNotificationPushRoute
+  '/api/public/vapid-public-key': typeof ApiPublicVapidPublicKeyRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/tasiyicilar/$id': typeof AuthenticatedAdminTasiyicilarIdRoute
 }
@@ -303,6 +320,8 @@ export interface FileRoutesById {
   '/_authenticated/sozlesmeler/$id': typeof AuthenticatedSozlesmelerIdRoute
   '/_authenticated/takip/$id': typeof AuthenticatedTakipIdRoute
   '/_authenticated/talepler/$id': typeof AuthenticatedTaleplerIdRoute
+  '/api/public/notification-push': typeof ApiPublicNotificationPushRoute
+  '/api/public/vapid-public-key': typeof ApiPublicVapidPublicKeyRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/tasiyicilar/$id': typeof AuthenticatedAdminTasiyicilarIdRoute
 }
@@ -337,6 +356,8 @@ export interface FileRouteTypes {
     | '/sozlesmeler/$id'
     | '/takip/$id'
     | '/talepler/$id'
+    | '/api/public/notification-push'
+    | '/api/public/vapid-public-key'
     | '/admin/'
     | '/admin/tasiyicilar/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -368,6 +389,8 @@ export interface FileRouteTypes {
     | '/sozlesmeler/$id'
     | '/takip/$id'
     | '/talepler/$id'
+    | '/api/public/notification-push'
+    | '/api/public/vapid-public-key'
     | '/admin'
     | '/admin/tasiyicilar/$id'
   id:
@@ -401,6 +424,8 @@ export interface FileRouteTypes {
     | '/_authenticated/sozlesmeler/$id'
     | '/_authenticated/takip/$id'
     | '/_authenticated/talepler/$id'
+    | '/api/public/notification-push'
+    | '/api/public/vapid-public-key'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/tasiyicilar/$id'
   fileRoutesById: FileRoutesById
@@ -414,6 +439,8 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
+  ApiPublicNotificationPushRoute: typeof ApiPublicNotificationPushRoute
+  ApiPublicVapidPublicKeyRoute: typeof ApiPublicVapidPublicKeyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -543,6 +570,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/'
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/api/public/vapid-public-key': {
+      id: '/api/public/vapid-public-key'
+      path: '/api/public/vapid-public-key'
+      fullPath: '/api/public/vapid-public-key'
+      preLoaderRoute: typeof ApiPublicVapidPublicKeyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/notification-push': {
+      id: '/api/public/notification-push'
+      path: '/api/public/notification-push'
+      fullPath: '/api/public/notification-push'
+      preLoaderRoute: typeof ApiPublicNotificationPushRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/talepler/$id': {
       id: '/_authenticated/talepler/$id'
@@ -759,6 +800,8 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
+  ApiPublicNotificationPushRoute: ApiPublicNotificationPushRoute,
+  ApiPublicVapidPublicKeyRoute: ApiPublicVapidPublicKeyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
