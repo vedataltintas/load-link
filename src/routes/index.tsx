@@ -18,6 +18,7 @@ import {
   Award,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { LeadForm } from "@/components/LeadForm";
 
 export const Route = createFileRoute("/")({
   head: () => ({
