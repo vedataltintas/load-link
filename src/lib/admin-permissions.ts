@@ -81,4 +81,5 @@ export const SECTION_LABELS: Record<AdminSection, string> = {
   audit: "Denetim Logu",
   livemap: "Canlı Harita",
   domain: "Alan Adı",
+  leads: "İletişim Talepleri",
 };
