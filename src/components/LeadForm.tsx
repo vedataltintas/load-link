@@ -102,7 +102,7 @@ export function LeadForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="mx-auto mt-8 grid max-w-2xl gap-4 rounded-2xl border border-white/20 bg-white/10 p-6 text-left backdrop-blur md:p-8"
+      className="relative mx-auto mt-8 grid max-w-2xl gap-4 rounded-2xl border border-white/20 bg-white/10 p-6 text-left backdrop-blur md:p-8"
     >
       {/* Honeypot — hidden from real users */}
       <div aria-hidden="true" className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden">
