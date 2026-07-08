@@ -59,6 +59,7 @@ function AdminLayout() {
     { to: "/admin/kasa", label: "Admin Kasa", icon: Wallet, section: "ledger" },
     { to: "/admin/denetim", label: "Denetim Logu", icon: History, section: "audit" },
     { to: "/admin/alan-adi", label: "Alan Adı", icon: Globe, section: "domain" },
+    { to: "/admin/lead-talepleri", label: "İletişim Talepleri", icon: Inbox, section: "leads" },
   ];
 
   const deptLabel = department
