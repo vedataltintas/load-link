@@ -35,6 +35,7 @@ import { Route as AuthenticatedSozlesmelerIdRouteImport } from './routes/_authen
 import { Route as AuthenticatedPazarlikIdRouteImport } from './routes/_authenticated/pazarlik.$id'
 import { Route as AuthenticatedAdminTasiyicilarRouteImport } from './routes/_authenticated/admin/tasiyicilar'
 import { Route as AuthenticatedAdminMusterilerRouteImport } from './routes/_authenticated/admin/musteriler'
+import { Route as AuthenticatedAdminLeadTalepleriRouteImport } from './routes/_authenticated/admin/lead-talepleri'
 import { Route as AuthenticatedAdminKasaRouteImport } from './routes/_authenticated/admin/kasa'
 import { Route as AuthenticatedAdminFaturalarRouteImport } from './routes/_authenticated/admin/faturalar'
 import { Route as AuthenticatedAdminDenetimRouteImport } from './routes/_authenticated/admin/denetim'
@@ -182,6 +183,12 @@ const AuthenticatedAdminMusterilerRoute =
     path: '/musteriler',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const AuthenticatedAdminLeadTalepleriRoute =
+  AuthenticatedAdminLeadTalepleriRouteImport.update({
+    id: '/lead-talepleri',
+    path: '/lead-talepleri',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedAdminKasaRoute = AuthenticatedAdminKasaRouteImport.update({
   id: '/kasa',
   path: '/kasa',
@@ -253,6 +260,7 @@ export interface FileRoutesByFullPath {
   '/admin/denetim': typeof AuthenticatedAdminDenetimRoute
   '/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
   '/admin/kasa': typeof AuthenticatedAdminKasaRoute
+  '/admin/lead-talepleri': typeof AuthenticatedAdminLeadTalepleriRoute
   '/admin/musteriler': typeof AuthenticatedAdminMusterilerRoute
   '/admin/tasiyicilar': typeof AuthenticatedAdminTasiyicilarRouteWithChildren
   '/pazarlik/$id': typeof AuthenticatedPazarlikIdRoute
@@ -287,6 +295,7 @@ export interface FileRoutesByTo {
   '/admin/denetim': typeof AuthenticatedAdminDenetimRoute
   '/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
   '/admin/kasa': typeof AuthenticatedAdminKasaRoute
+  '/admin/lead-talepleri': typeof AuthenticatedAdminLeadTalepleriRoute
   '/admin/musteriler': typeof AuthenticatedAdminMusterilerRoute
   '/admin/tasiyicilar': typeof AuthenticatedAdminTasiyicilarRouteWithChildren
   '/pazarlik/$id': typeof AuthenticatedPazarlikIdRoute
@@ -324,6 +333,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/denetim': typeof AuthenticatedAdminDenetimRoute
   '/_authenticated/admin/faturalar': typeof AuthenticatedAdminFaturalarRoute
   '/_authenticated/admin/kasa': typeof AuthenticatedAdminKasaRoute
+  '/_authenticated/admin/lead-talepleri': typeof AuthenticatedAdminLeadTalepleriRoute
   '/_authenticated/admin/musteriler': typeof AuthenticatedAdminMusterilerRoute
   '/_authenticated/admin/tasiyicilar': typeof AuthenticatedAdminTasiyicilarRouteWithChildren
   '/_authenticated/pazarlik/$id': typeof AuthenticatedPazarlikIdRoute
@@ -361,6 +371,7 @@ export interface FileRouteTypes {
     | '/admin/denetim'
     | '/admin/faturalar'
     | '/admin/kasa'
+    | '/admin/lead-talepleri'
     | '/admin/musteriler'
     | '/admin/tasiyicilar'
     | '/pazarlik/$id'
@@ -395,6 +406,7 @@ export interface FileRouteTypes {
     | '/admin/denetim'
     | '/admin/faturalar'
     | '/admin/kasa'
+    | '/admin/lead-talepleri'
     | '/admin/musteriler'
     | '/admin/tasiyicilar'
     | '/pazarlik/$id'
@@ -431,6 +443,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/denetim'
     | '/_authenticated/admin/faturalar'
     | '/_authenticated/admin/kasa'
+    | '/_authenticated/admin/lead-talepleri'
     | '/_authenticated/admin/musteriler'
     | '/_authenticated/admin/tasiyicilar'
     | '/_authenticated/pazarlik/$id'
@@ -640,6 +653,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminMusterilerRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/lead-talepleri': {
+      id: '/_authenticated/admin/lead-talepleri'
+      path: '/lead-talepleri'
+      fullPath: '/admin/lead-talepleri'
+      preLoaderRoute: typeof AuthenticatedAdminLeadTalepleriRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/kasa': {
       id: '/_authenticated/admin/kasa'
       path: '/kasa'
@@ -719,6 +739,7 @@ interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminDenetimRoute: typeof AuthenticatedAdminDenetimRoute
   AuthenticatedAdminFaturalarRoute: typeof AuthenticatedAdminFaturalarRoute
   AuthenticatedAdminKasaRoute: typeof AuthenticatedAdminKasaRoute
+  AuthenticatedAdminLeadTalepleriRoute: typeof AuthenticatedAdminLeadTalepleriRoute
   AuthenticatedAdminMusterilerRoute: typeof AuthenticatedAdminMusterilerRoute
   AuthenticatedAdminTasiyicilarRoute: typeof AuthenticatedAdminTasiyicilarRouteWithChildren
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
@@ -731,6 +752,7 @@ const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren
     AuthenticatedAdminDenetimRoute: AuthenticatedAdminDenetimRoute,
     AuthenticatedAdminFaturalarRoute: AuthenticatedAdminFaturalarRoute,
     AuthenticatedAdminKasaRoute: AuthenticatedAdminKasaRoute,
+    AuthenticatedAdminLeadTalepleriRoute: AuthenticatedAdminLeadTalepleriRoute,
     AuthenticatedAdminMusterilerRoute: AuthenticatedAdminMusterilerRoute,
     AuthenticatedAdminTasiyicilarRoute:
       AuthenticatedAdminTasiyicilarRouteWithChildren,
