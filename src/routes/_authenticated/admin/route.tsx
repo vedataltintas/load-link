@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, useRouterState, Navigate } from "@tansta
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { LayoutDashboard, Users, Truck, Receipt, Wallet, ShieldAlert, History, Lock, Radio, Globe } from "lucide-react";
+import { LayoutDashboard, Users, Truck, Receipt, Wallet, ShieldAlert, History, Lock, Radio, Globe, Inbox } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { canAccess, departmentLabels, type AdminSection } from "@/lib/admin-permissions";
 
