@@ -340,28 +340,49 @@ export type Database = {
       }
       leads: {
         Row: {
+          assigned_to: string | null
           created_at: string
           email: string | null
           full_name: string
           id: string
+          ip_hash: string | null
           message: string | null
+          notes: string | null
           phone: string | null
+          source: string | null
+          status: string
+          updated_at: string
+          user_agent: string | null
         }
         Insert: {
+          assigned_to?: string | null
           created_at?: string
           email?: string | null
           full_name: string
           id?: string
+          ip_hash?: string | null
           message?: string | null
+          notes?: string | null
           phone?: string | null
+          source?: string | null
+          status?: string
+          updated_at?: string
+          user_agent?: string | null
         }
         Update: {
+          assigned_to?: string | null
           created_at?: string
           email?: string | null
           full_name?: string
           id?: string
+          ip_hash?: string | null
           message?: string | null
+          notes?: string | null
           phone?: string | null
+          source?: string | null
+          status?: string
+          updated_at?: string
+          user_agent?: string | null
         }
         Relationships: []
       }

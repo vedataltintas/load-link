@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { Loader2, Send, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { submitLead } from "@/lib/leads.functions";
 
 const schema = z
   .object({
@@ -27,29 +28,49 @@ const schema = z
   });
 
 export function LeadForm() {
-  const [values, setValues] = useState({ full_name: "", email: "", phone: "", message: "" });
+  const submit = useServerFn(submitLead);
+  const [values, setValues] = useState({
+    full_name: "",
+    email: "",
+    phone: "",
+    message: "",
+    website: "", // honeypot
+  });
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
+  const mountedAt = useRef<number>(Date.now());
+
+  useEffect(() => {
+    mountedAt.current = Date.now();
+  }, []);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const parsed = schema.safeParse(values);
+    const parsed = schema.safeParse({
+      full_name: values.full_name,
+      email: values.email,
+      phone: values.phone,
+      message: values.message,
+    });
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]?.message ?? "Formu kontrol edin");
       return;
     }
     setBusy(true);
     try {
-      const payload = {
-        full_name: parsed.data.full_name,
-        email: parsed.data.email ? parsed.data.email : null,
-        phone: parsed.data.phone ? parsed.data.phone : null,
-        message: parsed.data.message ? parsed.data.message : null,
-      };
-      const { error } = await supabase.from("leads").insert(payload);
-      if (error) throw error;
+      await submit({
+        data: {
+          full_name: parsed.data.full_name,
+          email: parsed.data.email ?? "",
+          phone: parsed.data.phone ?? "",
+          message: parsed.data.message ?? "",
+          website: values.website,
+          elapsed_ms: Date.now() - mountedAt.current,
+          source: "landing",
+        },
+      });
       setDone(true);
-      setValues({ full_name: "", email: "", phone: "", message: "" });
+      setValues({ full_name: "", email: "", phone: "", message: "", website: "" });
       toast.success("Talebiniz alındı. En kısa sürede sizinle iletişime geçeceğiz.");
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Bir hata oluştu";
@@ -81,8 +102,21 @@ export function LeadForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="mx-auto mt-8 grid max-w-2xl gap-4 rounded-2xl border border-white/20 bg-white/10 p-6 text-left backdrop-blur md:p-8"
+      className="relative mx-auto mt-8 grid max-w-2xl gap-4 rounded-2xl border border-white/20 bg-white/10 p-6 text-left backdrop-blur md:p-8"
     >
+      {/* Honeypot — hidden from real users */}
+      <div aria-hidden="true" className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="lead-website">Website</label>
+        <input
+          id="lead-website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={values.website}
+          onChange={(e) => setValues((v) => ({ ...v, website: e.target.value }))}
+        />
+      </div>
+
       <div className="grid gap-4 md:grid-cols-2">
         <div className="space-y-1.5">
           <Label htmlFor="lead-name" className="text-white">
