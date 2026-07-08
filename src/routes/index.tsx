@@ -233,25 +233,13 @@ function Landing() {
         <div className="gradient-hero relative overflow-hidden rounded-3xl px-6 py-16 text-center text-brand-foreground md:px-12">
           <Building2 className="mx-auto h-12 w-12 text-accent" />
           <h2 className="mt-4 text-3xl font-bold md:text-4xl">
-            Kurumsal güven, dijital verimlilik
+            Bize ulaşın, size dönelim
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-white/85">
-            Şeffaf fiyatlandırma, sigortalı taşıma ve yasal mevzuata tam uyum. ulax ile lojistik
-            operasyonlarınızı güvenle yönetin.
+            Bilgilerinizi bırakın; ulax ekibi lojistik ihtiyaçlarınız için en uygun çözümü sunmak
+            üzere sizinle iletişime geçsin.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button size="lg" variant="hero" asChild>
-              <Link to="/auth">Hemen Başla</Link>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-white/30 bg-white/10 text-white hover:bg-white/20"
-              asChild
-            >
-              <Link to="/talepler">Platformu Keşfet</Link>
-            </Button>
-          </div>
+          <LeadForm />
         </div>
       </section>
     </>
