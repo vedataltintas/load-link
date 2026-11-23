@@ -9,46 +9,50 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as McpRouteImport } from './routes/mcp'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthAdminRouteImport } from './routes/auth.admin'
-import { Route as AuthenticatedYeniIlanRouteImport } from './routes/_authenticated/yeni-ilan'
-import { Route as AuthenticatedTekliflerimRouteImport } from './routes/_authenticated/tekliflerim'
-import { Route as AuthenticatedTasiyiciRouteImport } from './routes/_authenticated/tasiyici'
-import { Route as AuthenticatedTaleplerRouteImport } from './routes/_authenticated/talepler'
-import { Route as AuthenticatedSozlesmelerRouteImport } from './routes/_authenticated/sozlesmeler'
-import { Route as AuthenticatedPanelRouteImport } from './routes/_authenticated/panel'
-import { Route as AuthenticatedKonumRouteImport } from './routes/_authenticated/konum'
-import { Route as AuthenticatedIlanlarimRouteImport } from './routes/_authenticated/ilanlarim'
-import { Route as AuthenticatedGelenTekliflerRouteImport } from './routes/_authenticated/gelen-teklifler'
-import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
-import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
-import { Route as ApiPublicVapidPublicKeyRouteImport } from './routes/api/public/vapid-public-key'
-import { Route as ApiPublicNotificationPushRouteImport } from './routes/api/public/notification-push'
-import { Route as AuthenticatedTaleplerIdRouteImport } from './routes/_authenticated/talepler.$id'
-import { Route as AuthenticatedTakipIdRouteImport } from './routes/_authenticated/takip.$id'
-import { Route as AuthenticatedSozlesmelerIdRouteImport } from './routes/_authenticated/sozlesmeler.$id'
-import { Route as AuthenticatedPazarlikIdRouteImport } from './routes/_authenticated/pazarlik.$id'
-import { Route as AuthenticatedIsIdRouteImport } from './routes/_authenticated/is.$id'
-import { Route as AuthenticatedAdminTasiyicilarRouteImport } from './routes/_authenticated/admin/tasiyicilar'
-import { Route as AuthenticatedAdminMusterilerRouteImport } from './routes/_authenticated/admin/musteriler'
-import { Route as AuthenticatedAdminLeadTalepleriRouteImport } from './routes/_authenticated/admin/lead-talepleri'
-import { Route as AuthenticatedAdminKasaRouteImport } from './routes/_authenticated/admin/kasa'
-import { Route as AuthenticatedAdminFaturalarRouteImport } from './routes/_authenticated/admin/faturalar'
-import { Route as AuthenticatedAdminDenetimRouteImport } from './routes/_authenticated/admin/denetim'
-import { Route as AuthenticatedAdminCanliHaritaRouteImport } from './routes/_authenticated/admin/canli-harita'
-import { Route as AuthenticatedAdminAlanAdiRouteImport } from './routes/_authenticated/admin/alan-adi'
-import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as AuthenticatedGelenTekliflerRouteImport } from './routes/_authenticated/gelen-teklifler'
+import { Route as AuthenticatedIlanlarimRouteImport } from './routes/_authenticated/ilanlarim'
+import { Route as AuthenticatedKonumRouteImport } from './routes/_authenticated/konum'
+import { Route as AuthenticatedPanelRouteImport } from './routes/_authenticated/panel'
+import { Route as AuthenticatedSozlesmelerRouteImport } from './routes/_authenticated/sozlesmeler'
+import { Route as AuthenticatedTaleplerRouteImport } from './routes/_authenticated/talepler'
+import { Route as AuthenticatedTasiyiciRouteImport } from './routes/_authenticated/tasiyici'
+import { Route as AuthenticatedTekliflerimRouteImport } from './routes/_authenticated/tekliflerim'
+import { Route as AuthenticatedYeniIlanRouteImport } from './routes/_authenticated/yeni-ilan'
+import { Route as AuthAdminRouteImport } from './routes/auth.admin'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminAlanAdiRouteImport } from './routes/_authenticated/admin/alan-adi'
+import { Route as AuthenticatedAdminCanliHaritaRouteImport } from './routes/_authenticated/admin/canli-harita'
+import { Route as AuthenticatedAdminDenetimRouteImport } from './routes/_authenticated/admin/denetim'
+import { Route as AuthenticatedAdminFaturalarRouteImport } from './routes/_authenticated/admin/faturalar'
+import { Route as AuthenticatedAdminKasaRouteImport } from './routes/_authenticated/admin/kasa'
+import { Route as AuthenticatedAdminLeadTalepleriRouteImport } from './routes/_authenticated/admin/lead-talepleri'
+import { Route as AuthenticatedAdminMusterilerRouteImport } from './routes/_authenticated/admin/musteriler'
+import { Route as AuthenticatedAdminTasiyicilarRouteImport } from './routes/_authenticated/admin/tasiyicilar'
+import { Route as AuthenticatedIsIdRouteImport } from './routes/_authenticated/is.$id'
+import { Route as AuthenticatedPazarlikIdRouteImport } from './routes/_authenticated/pazarlik.$id'
+import { Route as AuthenticatedSozlesmelerIdRouteImport } from './routes/_authenticated/sozlesmeler.$id'
+import { Route as AuthenticatedTakipIdRouteImport } from './routes/_authenticated/takip.$id'
+import { Route as AuthenticatedTaleplerIdRouteImport } from './routes/_authenticated/talepler.$id'
+import { Route as ApiPublicNotificationPushRouteImport } from './routes/api/public/notification-push'
+import { Route as ApiPublicVapidPublicKeyRouteImport } from './routes/api/public/vapid-public-key'
 import { Route as AuthenticatedAdminTasiyicilarIdRouteImport } from './routes/_authenticated/admin/tasiyicilar.$id'
 
-const McpRoute = McpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -56,60 +60,26 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthAdminRoute = AuthAdminRouteImport.update({
+const Char91DotmcpChar93ListToolsRoute =
+  Char91DotmcpChar93ListToolsRouteImport.update({
+    id: '/.mcp/list-tools',
+    path: '/.mcp/list-tools',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
   id: '/admin',
   path: '/admin',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthenticatedYeniIlanRoute = AuthenticatedYeniIlanRouteImport.update({
-  id: '/yeni-ilan',
-  path: '/yeni-ilan',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedTekliflerimRoute =
-  AuthenticatedTekliflerimRouteImport.update({
-    id: '/tekliflerim',
-    path: '/tekliflerim',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedTasiyiciRoute = AuthenticatedTasiyiciRouteImport.update({
-  id: '/tasiyici',
-  path: '/tasiyici',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedTaleplerRoute = AuthenticatedTaleplerRouteImport.update({
-  id: '/talepler',
-  path: '/talepler',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedSozlesmelerRoute =
-  AuthenticatedSozlesmelerRouteImport.update({
-    id: '/sozlesmeler',
-    path: '/sozlesmeler',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedPanelRoute = AuthenticatedPanelRouteImport.update({
-  id: '/panel',
-  path: '/panel',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedKonumRoute = AuthenticatedKonumRouteImport.update({
-  id: '/konum',
-  path: '/konum',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedIlanlarimRoute = AuthenticatedIlanlarimRouteImport.update({
-  id: '/ilanlarim',
-  path: '/ilanlarim',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedGelenTekliflerRoute =
@@ -118,98 +88,73 @@ const AuthenticatedGelenTekliflerRoute =
     path: '/gelen-teklifler',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const Char91DotwellKnownChar93OauthProtectedResourceRoute =
-  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
-    id: '/.well-known/oauth-protected-resource',
-    path: '/.well-known/oauth-protected-resource',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const Char91DotmcpChar93ListToolsRoute =
-  Char91DotmcpChar93ListToolsRouteImport.update({
-    id: '/.mcp/list-tools',
-    path: '/.mcp/list-tools',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const AuthenticatedIlanlarimRoute = AuthenticatedIlanlarimRouteImport.update({
+  id: '/ilanlarim',
+  path: '/ilanlarim',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedKonumRoute = AuthenticatedKonumRouteImport.update({
+  id: '/konum',
+  path: '/konum',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPanelRoute = AuthenticatedPanelRouteImport.update({
+  id: '/panel',
+  path: '/panel',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSozlesmelerRoute =
+  AuthenticatedSozlesmelerRouteImport.update({
+    id: '/sozlesmeler',
+    path: '/sozlesmeler',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTaleplerRoute = AuthenticatedTaleplerRouteImport.update({
+  id: '/talepler',
+  path: '/talepler',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTasiyiciRoute = AuthenticatedTasiyiciRouteImport.update({
+  id: '/tasiyici',
+  path: '/tasiyici',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTekliflerimRoute =
+  AuthenticatedTekliflerimRouteImport.update({
+    id: '/tekliflerim',
+    path: '/tekliflerim',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedYeniIlanRoute = AuthenticatedYeniIlanRouteImport.update({
+  id: '/yeni-ilan',
+  path: '/yeni-ilan',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthAdminRoute = AuthAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthRoute,
+} as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char91DotmcpChar93InvokeToolToolRoute =
+  Char91DotmcpChar93InvokeToolToolRouteImport.update({
+    id: '/.mcp/invoke-tool/$tool',
+    path: '/.mcp/invoke-tool/$tool',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AuthenticatedAdminRouteRoute,
 } as any)
-const ApiPublicVapidPublicKeyRoute = ApiPublicVapidPublicKeyRouteImport.update({
-  id: '/api/public/vapid-public-key',
-  path: '/api/public/vapid-public-key',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPublicNotificationPushRoute =
-  ApiPublicNotificationPushRouteImport.update({
-    id: '/api/public/notification-push',
-    path: '/api/public/notification-push',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const AuthenticatedTaleplerIdRoute = AuthenticatedTaleplerIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AuthenticatedTaleplerRoute,
-} as any)
-const AuthenticatedTakipIdRoute = AuthenticatedTakipIdRouteImport.update({
-  id: '/takip/$id',
-  path: '/takip/$id',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedSozlesmelerIdRoute =
-  AuthenticatedSozlesmelerIdRouteImport.update({
-    id: '/$id',
-    path: '/$id',
-    getParentRoute: () => AuthenticatedSozlesmelerRoute,
-  } as any)
-const AuthenticatedPazarlikIdRoute = AuthenticatedPazarlikIdRouteImport.update({
-  id: '/pazarlik/$id',
-  path: '/pazarlik/$id',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedIsIdRoute = AuthenticatedIsIdRouteImport.update({
-  id: '/is/$id',
-  path: '/is/$id',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedAdminTasiyicilarRoute =
-  AuthenticatedAdminTasiyicilarRouteImport.update({
-    id: '/tasiyicilar',
-    path: '/tasiyicilar',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminMusterilerRoute =
-  AuthenticatedAdminMusterilerRouteImport.update({
-    id: '/musteriler',
-    path: '/musteriler',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminLeadTalepleriRoute =
-  AuthenticatedAdminLeadTalepleriRouteImport.update({
-    id: '/lead-talepleri',
-    path: '/lead-talepleri',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminKasaRoute = AuthenticatedAdminKasaRouteImport.update({
-  id: '/kasa',
-  path: '/kasa',
-  getParentRoute: () => AuthenticatedAdminRouteRoute,
-} as any)
-const AuthenticatedAdminFaturalarRoute =
-  AuthenticatedAdminFaturalarRouteImport.update({
-    id: '/faturalar',
-    path: '/faturalar',
-    getParentRoute: () => AuthenticatedAdminRouteRoute,
-  } as any)
-const AuthenticatedAdminDenetimRoute =
-  AuthenticatedAdminDenetimRouteImport.update({
-    id: '/denetim',
-    path: '/denetim',
+const AuthenticatedAdminAlanAdiRoute =
+  AuthenticatedAdminAlanAdiRouteImport.update({
+    id: '/alan-adi',
+    path: '/alan-adi',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
 const AuthenticatedAdminCanliHaritaRoute =
@@ -218,21 +163,76 @@ const AuthenticatedAdminCanliHaritaRoute =
     path: '/canli-harita',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
-const AuthenticatedAdminAlanAdiRoute =
-  AuthenticatedAdminAlanAdiRouteImport.update({
-    id: '/alan-adi',
-    path: '/alan-adi',
+const AuthenticatedAdminDenetimRoute =
+  AuthenticatedAdminDenetimRouteImport.update({
+    id: '/denetim',
+    path: '/denetim',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
-const Char91DotmcpChar93InvokeToolToolRoute =
-  Char91DotmcpChar93InvokeToolToolRouteImport.update({
-    id: '/.mcp/invoke-tool/$tool',
-    path: '/.mcp/invoke-tool/$tool',
+const AuthenticatedAdminFaturalarRoute =
+  AuthenticatedAdminFaturalarRouteImport.update({
+    id: '/faturalar',
+    path: '/faturalar',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminKasaRoute = AuthenticatedAdminKasaRouteImport.update({
+  id: '/kasa',
+  path: '/kasa',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedAdminLeadTalepleriRoute =
+  AuthenticatedAdminLeadTalepleriRouteImport.update({
+    id: '/lead-talepleri',
+    path: '/lead-talepleri',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminMusterilerRoute =
+  AuthenticatedAdminMusterilerRouteImport.update({
+    id: '/musteriler',
+    path: '/musteriler',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminTasiyicilarRoute =
+  AuthenticatedAdminTasiyicilarRouteImport.update({
+    id: '/tasiyicilar',
+    path: '/tasiyicilar',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedIsIdRoute = AuthenticatedIsIdRouteImport.update({
+  id: '/is/$id',
+  path: '/is/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPazarlikIdRoute = AuthenticatedPazarlikIdRouteImport.update({
+  id: '/pazarlik/$id',
+  path: '/pazarlik/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSozlesmelerIdRoute =
+  AuthenticatedSozlesmelerIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedSozlesmelerRoute,
+  } as any)
+const AuthenticatedTakipIdRoute = AuthenticatedTakipIdRouteImport.update({
+  id: '/takip/$id',
+  path: '/takip/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTaleplerIdRoute = AuthenticatedTaleplerIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AuthenticatedTaleplerRoute,
+} as any)
+const ApiPublicNotificationPushRoute =
+  ApiPublicNotificationPushRouteImport.update({
+    id: '/api/public/notification-push',
+    path: '/api/public/notification-push',
     getParentRoute: () => rootRouteImport,
   } as any)
-const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
-  id: '/.lovable/oauth/consent',
-  path: '/.lovable/oauth/consent',
+const ApiPublicVapidPublicKeyRoute = ApiPublicVapidPublicKeyRouteImport.update({
+  id: '/api/public/vapid-public-key',
+  path: '/api/public/vapid-public-key',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminTasiyicilarIdRoute =
@@ -483,18 +483,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/mcp': {
-      id: '/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof McpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -504,88 +497,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/admin': {
-      id: '/auth/admin'
-      path: '/admin'
-      fullPath: '/auth/admin'
-      preLoaderRoute: typeof AuthAdminRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/_authenticated/yeni-ilan': {
-      id: '/_authenticated/yeni-ilan'
-      path: '/yeni-ilan'
-      fullPath: '/yeni-ilan'
-      preLoaderRoute: typeof AuthenticatedYeniIlanRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/tekliflerim': {
-      id: '/_authenticated/tekliflerim'
-      path: '/tekliflerim'
-      fullPath: '/tekliflerim'
-      preLoaderRoute: typeof AuthenticatedTekliflerimRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/tasiyici': {
-      id: '/_authenticated/tasiyici'
-      path: '/tasiyici'
-      fullPath: '/tasiyici'
-      preLoaderRoute: typeof AuthenticatedTasiyiciRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/talepler': {
-      id: '/_authenticated/talepler'
-      path: '/talepler'
-      fullPath: '/talepler'
-      preLoaderRoute: typeof AuthenticatedTaleplerRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/sozlesmeler': {
-      id: '/_authenticated/sozlesmeler'
-      path: '/sozlesmeler'
-      fullPath: '/sozlesmeler'
-      preLoaderRoute: typeof AuthenticatedSozlesmelerRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/panel': {
-      id: '/_authenticated/panel'
-      path: '/panel'
-      fullPath: '/panel'
-      preLoaderRoute: typeof AuthenticatedPanelRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/konum': {
-      id: '/_authenticated/konum'
-      path: '/konum'
-      fullPath: '/konum'
-      preLoaderRoute: typeof AuthenticatedKonumRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/ilanlarim': {
-      id: '/_authenticated/ilanlarim'
-      path: '/ilanlarim'
-      fullPath: '/ilanlarim'
-      preLoaderRoute: typeof AuthenticatedIlanlarimRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/gelen-teklifler': {
-      id: '/_authenticated/gelen-teklifler'
-      path: '/gelen-teklifler'
-      fullPath: '/gelen-teklifler'
-      preLoaderRoute: typeof AuthenticatedGelenTekliflerRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/.well-known/oauth-protected-resource': {
-      id: '/.well-known/oauth-protected-resource'
-      path: '/.well-known/oauth-protected-resource'
-      fullPath: '/.well-known/oauth-protected-resource'
-      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.mcp/list-tools': {
@@ -595,6 +518,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
@@ -602,109 +532,95 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/gelen-teklifler': {
+      id: '/_authenticated/gelen-teklifler'
+      path: '/gelen-teklifler'
+      fullPath: '/gelen-teklifler'
+      preLoaderRoute: typeof AuthenticatedGelenTekliflerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ilanlarim': {
+      id: '/_authenticated/ilanlarim'
+      path: '/ilanlarim'
+      fullPath: '/ilanlarim'
+      preLoaderRoute: typeof AuthenticatedIlanlarimRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/konum': {
+      id: '/_authenticated/konum'
+      path: '/konum'
+      fullPath: '/konum'
+      preLoaderRoute: typeof AuthenticatedKonumRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/panel': {
+      id: '/_authenticated/panel'
+      path: '/panel'
+      fullPath: '/panel'
+      preLoaderRoute: typeof AuthenticatedPanelRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/sozlesmeler': {
+      id: '/_authenticated/sozlesmeler'
+      path: '/sozlesmeler'
+      fullPath: '/sozlesmeler'
+      preLoaderRoute: typeof AuthenticatedSozlesmelerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/talepler': {
+      id: '/_authenticated/talepler'
+      path: '/talepler'
+      fullPath: '/talepler'
+      preLoaderRoute: typeof AuthenticatedTaleplerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tasiyici': {
+      id: '/_authenticated/tasiyici'
+      path: '/tasiyici'
+      fullPath: '/tasiyici'
+      preLoaderRoute: typeof AuthenticatedTasiyiciRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tekliflerim': {
+      id: '/_authenticated/tekliflerim'
+      path: '/tekliflerim'
+      fullPath: '/tekliflerim'
+      preLoaderRoute: typeof AuthenticatedTekliflerimRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/yeni-ilan': {
+      id: '/_authenticated/yeni-ilan'
+      path: '/yeni-ilan'
+      fullPath: '/yeni-ilan'
+      preLoaderRoute: typeof AuthenticatedYeniIlanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/auth/admin': {
+      id: '/auth/admin'
+      path: '/admin'
+      fullPath: '/auth/admin'
+      preLoaderRoute: typeof AuthAdminRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.mcp/invoke-tool/$tool': {
+      id: '/.mcp/invoke-tool/$tool'
+      path: '/.mcp/invoke-tool/$tool'
+      fullPath: '/.mcp/invoke-tool/$tool'
+      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/api/public/vapid-public-key': {
-      id: '/api/public/vapid-public-key'
-      path: '/api/public/vapid-public-key'
-      fullPath: '/api/public/vapid-public-key'
-      preLoaderRoute: typeof ApiPublicVapidPublicKeyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/notification-push': {
-      id: '/api/public/notification-push'
-      path: '/api/public/notification-push'
-      fullPath: '/api/public/notification-push'
-      preLoaderRoute: typeof ApiPublicNotificationPushRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/talepler/$id': {
-      id: '/_authenticated/talepler/$id'
-      path: '/$id'
-      fullPath: '/talepler/$id'
-      preLoaderRoute: typeof AuthenticatedTaleplerIdRouteImport
-      parentRoute: typeof AuthenticatedTaleplerRoute
-    }
-    '/_authenticated/takip/$id': {
-      id: '/_authenticated/takip/$id'
-      path: '/takip/$id'
-      fullPath: '/takip/$id'
-      preLoaderRoute: typeof AuthenticatedTakipIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/sozlesmeler/$id': {
-      id: '/_authenticated/sozlesmeler/$id'
-      path: '/$id'
-      fullPath: '/sozlesmeler/$id'
-      preLoaderRoute: typeof AuthenticatedSozlesmelerIdRouteImport
-      parentRoute: typeof AuthenticatedSozlesmelerRoute
-    }
-    '/_authenticated/pazarlik/$id': {
-      id: '/_authenticated/pazarlik/$id'
-      path: '/pazarlik/$id'
-      fullPath: '/pazarlik/$id'
-      preLoaderRoute: typeof AuthenticatedPazarlikIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/is/$id': {
-      id: '/_authenticated/is/$id'
-      path: '/is/$id'
-      fullPath: '/is/$id'
-      preLoaderRoute: typeof AuthenticatedIsIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/admin/tasiyicilar': {
-      id: '/_authenticated/admin/tasiyicilar'
-      path: '/tasiyicilar'
-      fullPath: '/admin/tasiyicilar'
-      preLoaderRoute: typeof AuthenticatedAdminTasiyicilarRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/musteriler': {
-      id: '/_authenticated/admin/musteriler'
-      path: '/musteriler'
-      fullPath: '/admin/musteriler'
-      preLoaderRoute: typeof AuthenticatedAdminMusterilerRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/lead-talepleri': {
-      id: '/_authenticated/admin/lead-talepleri'
-      path: '/lead-talepleri'
-      fullPath: '/admin/lead-talepleri'
-      preLoaderRoute: typeof AuthenticatedAdminLeadTalepleriRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/kasa': {
-      id: '/_authenticated/admin/kasa'
-      path: '/kasa'
-      fullPath: '/admin/kasa'
-      preLoaderRoute: typeof AuthenticatedAdminKasaRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/faturalar': {
-      id: '/_authenticated/admin/faturalar'
-      path: '/faturalar'
-      fullPath: '/admin/faturalar'
-      preLoaderRoute: typeof AuthenticatedAdminFaturalarRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/denetim': {
-      id: '/_authenticated/admin/denetim'
-      path: '/denetim'
-      fullPath: '/admin/denetim'
-      preLoaderRoute: typeof AuthenticatedAdminDenetimRouteImport
-      parentRoute: typeof AuthenticatedAdminRouteRoute
-    }
-    '/_authenticated/admin/canli-harita': {
-      id: '/_authenticated/admin/canli-harita'
-      path: '/canli-harita'
-      fullPath: '/admin/canli-harita'
-      preLoaderRoute: typeof AuthenticatedAdminCanliHaritaRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
     '/_authenticated/admin/alan-adi': {
@@ -714,18 +630,102 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminAlanAdiRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
-    '/.mcp/invoke-tool/$tool': {
-      id: '/.mcp/invoke-tool/$tool'
-      path: '/.mcp/invoke-tool/$tool'
-      fullPath: '/.mcp/invoke-tool/$tool'
-      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
+    '/_authenticated/admin/canli-harita': {
+      id: '/_authenticated/admin/canli-harita'
+      path: '/canli-harita'
+      fullPath: '/admin/canli-harita'
+      preLoaderRoute: typeof AuthenticatedAdminCanliHaritaRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/denetim': {
+      id: '/_authenticated/admin/denetim'
+      path: '/denetim'
+      fullPath: '/admin/denetim'
+      preLoaderRoute: typeof AuthenticatedAdminDenetimRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/faturalar': {
+      id: '/_authenticated/admin/faturalar'
+      path: '/faturalar'
+      fullPath: '/admin/faturalar'
+      preLoaderRoute: typeof AuthenticatedAdminFaturalarRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/kasa': {
+      id: '/_authenticated/admin/kasa'
+      path: '/kasa'
+      fullPath: '/admin/kasa'
+      preLoaderRoute: typeof AuthenticatedAdminKasaRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/lead-talepleri': {
+      id: '/_authenticated/admin/lead-talepleri'
+      path: '/lead-talepleri'
+      fullPath: '/admin/lead-talepleri'
+      preLoaderRoute: typeof AuthenticatedAdminLeadTalepleriRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/musteriler': {
+      id: '/_authenticated/admin/musteriler'
+      path: '/musteriler'
+      fullPath: '/admin/musteriler'
+      preLoaderRoute: typeof AuthenticatedAdminMusterilerRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/tasiyicilar': {
+      id: '/_authenticated/admin/tasiyicilar'
+      path: '/tasiyicilar'
+      fullPath: '/admin/tasiyicilar'
+      preLoaderRoute: typeof AuthenticatedAdminTasiyicilarRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/is/$id': {
+      id: '/_authenticated/is/$id'
+      path: '/is/$id'
+      fullPath: '/is/$id'
+      preLoaderRoute: typeof AuthenticatedIsIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pazarlik/$id': {
+      id: '/_authenticated/pazarlik/$id'
+      path: '/pazarlik/$id'
+      fullPath: '/pazarlik/$id'
+      preLoaderRoute: typeof AuthenticatedPazarlikIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/sozlesmeler/$id': {
+      id: '/_authenticated/sozlesmeler/$id'
+      path: '/$id'
+      fullPath: '/sozlesmeler/$id'
+      preLoaderRoute: typeof AuthenticatedSozlesmelerIdRouteImport
+      parentRoute: typeof AuthenticatedSozlesmelerRoute
+    }
+    '/_authenticated/takip/$id': {
+      id: '/_authenticated/takip/$id'
+      path: '/takip/$id'
+      fullPath: '/takip/$id'
+      preLoaderRoute: typeof AuthenticatedTakipIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/talepler/$id': {
+      id: '/_authenticated/talepler/$id'
+      path: '/$id'
+      fullPath: '/talepler/$id'
+      preLoaderRoute: typeof AuthenticatedTaleplerIdRouteImport
+      parentRoute: typeof AuthenticatedTaleplerRoute
+    }
+    '/api/public/notification-push': {
+      id: '/api/public/notification-push'
+      path: '/api/public/notification-push'
+      fullPath: '/api/public/notification-push'
+      preLoaderRoute: typeof ApiPublicNotificationPushRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.lovable/oauth/consent': {
-      id: '/.lovable/oauth/consent'
-      path: '/.lovable/oauth/consent'
-      fullPath: '/.lovable/oauth/consent'
-      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+    '/api/public/vapid-public-key': {
+      id: '/api/public/vapid-public-key'
+      path: '/api/public/vapid-public-key'
+      fullPath: '/api/public/vapid-public-key'
+      preLoaderRoute: typeof ApiPublicVapidPublicKeyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/tasiyicilar/$id': {
