@@ -139,6 +139,9 @@ function LoadDetail() {
               <CardTitle className="text-2xl">{load.title}</CardTitle>
             </div>
             <div className="flex flex-wrap gap-2">
+              <Button variant="secondary" asChild>
+                <Link to="/is/$id" params={{ id: load.id }}>İş Sohbeti (Asistan)</Link>
+              </Button>
               {(isOwner || role === "tasiyici") && load.status === "open" && (
                 <Button variant="hero" asChild>
                   <Link to="/pazarlik/$id" params={{ id: load.id }}><Activity className="h-4 w-4" /> Anlık Pazarlık</Link>

@@ -338,6 +338,53 @@ export type Database = {
           },
         ]
       }
+      job_messages: {
+        Row: {
+          action: Json | null
+          action_for: string | null
+          action_status: string | null
+          content: string
+          created_at: string
+          id: string
+          kind: string
+          request_id: string
+          resolved_by: string | null
+          sender_id: string | null
+        }
+        Insert: {
+          action?: Json | null
+          action_for?: string | null
+          action_status?: string | null
+          content?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          request_id: string
+          resolved_by?: string | null
+          sender_id?: string | null
+        }
+        Update: {
+          action?: Json | null
+          action_for?: string | null
+          action_status?: string | null
+          content?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          request_id?: string
+          resolved_by?: string | null
+          sender_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_messages_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "load_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       leads: {
         Row: {
           assigned_to: string | null
@@ -749,6 +796,10 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      is_job_participant: {
+        Args: { _request_id: string; _uid: string }
         Returns: boolean
       }
       nearby_carriers: {
